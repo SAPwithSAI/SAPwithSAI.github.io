@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Termination and Rehire in SAP SuccessFactors Employee Central: Old vs New Employment Explained | SAPwithSAI
+    </title>
+    <meta name="description"
+          content="Employee Central termination and rehire explained: rehire with old vs new employment, Person ID and User ID, dates, import, permissions and common problems.">
+    <meta name="author" content="SAPwithSAI">
+    <meta name="robots" content="index, follow">
+    <link
+    rel="canonical"
+    href="https://sapwithsai.github.io/articles/employee-central/termination-and-rehire-old-vs-new-employment.html"
+>
+<!-- Open Graph -->
+    <meta
+        property="og:title"
+        content="Termination and Rehire in SAP SuccessFactors Employee Central: Old vs New Employment Explained | SAPwithSAI"
+    >
+    <meta
+        property="og:description"
+        content="Employee Central termination and rehire explained: rehire with old vs new employment, Person ID and User ID, dates, import, permissions and common problems."
+    >
+    <meta
+        property="og:type"
+        content="article"
+    >
+    <meta
+        property="og:site_name"
+        content="SAPwithSAI"
+    >
+<meta
+    property="og:url"
+    content="https://sapwithsai.github.io/articles/employee-central/termination-and-rehire-old-vs-new-employment.html"
+>
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Article Schema -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Termination and Rehire in SAP SuccessFactors Employee Central: Old vs New Employment Explained",
+    "description": "Employee Central termination and rehire explained: rehire with old vs new employment, Person ID and User ID, dates, import, permissions and common problems.",
+    "author": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "datePublished": "2026-11-18",
+    "dateModified": "2026-11-18",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sapwithsai.github.io/articles/employee-central/termination-and-rehire-old-vs-new-employment.html"
+    }
+}
+</script>
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Navigation -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation">
+            ☰
+        </button>
+
+        <div class="nav-links">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <a href="../../blog.html">
+                Blog
+            </a>
+
+            <a href="../../employee-central.html">
+                Employee Central
+            </a>
+
+            <a href="../../cpi.html">
+                SAP CPI
+            </a>
+
+            <a href="../../interview-prep.html">
+                Interview Prep
+            </a>
+
+            <a href="../../about.html">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- Article -->
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <span> / </span>
+
+            <a href="../../employee-central.html">
+                Employee Central
+            </a>
+
+            <span> / </span>
+
+            <span>
+                Termination and Rehire
+            </span>
+
+        </div>
+
+        <!-- Article Header -->
+
+        <header class="article-header">
+
+            <div class="article-category">
+                Employee Central
+            </div>
+
+            <h1>
+                Termination and Rehire in SAP SuccessFactors Employee Central: Old vs New Employment Explained
+            </h1>
+
+            <p class="article-intro">
+                Understand what happens at termination, the two ways to rehire, what changes with a new employment, and the traps to avoid in projects and interviews.
+            </p>
+
+            <div class="article-meta">
+
+                <span>
+                    By SAPwithSAI
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    November 2026
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    10 min read
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Table of Contents -->
+
+        <div class="table-of-contents">
+
+            <h3>
+                In this article
+            </h3>
+
+            <ul>
+                <li><a href="#why-it-matters">Why Termination and Rehire Matter</a></li><li><a href="#what-happens-on-termination">What Happens When You Terminate an Employee</a></li><li><a href="#two-ways-to-rehire">Two Ways to Rehire: Old Employment or New Employment</a></li><li><a href="#how-the-system-finds-the-person">How Employee Central Finds the Former Employee</a></li><li><a href="#steps-add-new-employee">Step by Step: Rehire Through Add New Employee</a></li><li><a href="#rehire-by-import">Rehire in Bulk with Import Employee Data</a></li><li><a href="#permissions">Who Is Allowed to Rehire?</a></li><li><a href="#same-day-trap">Terminate and Rehire on the Same Day: A Common Trap</a></li><li><a href="#integration-impact">What Rehire with New Employment Means for Integrations</a></li><li><a href="#common-problems">Common Problems and What to Check</a></li><li><a href="#interview-questions">Interview Questions</a></li><li><a href="#faqs">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+        <!-- Article Content -->
+
+        <div class="article-content">
+
+<h2 id="why-it-matters">Why Termination and Rehire Matter</h2>
+
+<p>
+    People leave companies, and some of them come back. Every Employee Central project has to decide what happens to
+    the employee's data when somebody is terminated, and which record is used when the same person is hired again.
+    In support, these questions turn into tickets: "Why did my payroll ID change?", "Why can I not see the old
+    job history?", "Why is the rehire not found?". In interviews, the question "What is the difference between rehire
+    with old employment and rehire with new employment?" is very common.
+</p>
+
+<p>
+    This article explains what happens at termination, the two ways to rehire, the steps in the system and the traps to avoid.
+    If the words <em>Person ID</em> and <em>User ID</em> are new to you, read our article on
+    <a href="concurrent-employment.html">Concurrent Employment</a> first. It explains why one person can have more than one employment.
+</p>
+
+
+<h2 id="what-happens-on-termination">What Happens When You Terminate an Employee</h2>
+
+<p>
+    Termination is an event that starts from the <strong>Actions</strong> menu on the employee profile and creates a record in
+    <strong>Job Information</strong>. Because Employee Central is effective-dated (see our article on
+    <a href="effective-dating.html">Effective Dating</a>), the dates matter a lot:
+</p>
+
+<ul>
+    <li><strong>The record starts the day after.</strong> According to SAP's knowledge base article 2361872, when you terminate a user with date D1, the termination record in the job history gets the date D1 + 1. The employee is active until the termination date and inactive from the next day.</li>
+    <li><strong>Termination details are stored.</strong> SAP describes the feature as tracking the termination effective date, last day worked, pay through date, next pay date, termination reason, rehire eligibility and severance, plus customisable termination checklists. Which fields you see depends on your configuration.</li>
+    <li><strong>Pay components end.</strong> According to SAP's knowledge base article 2591881, all recurring and non-recurring pay components of the user become invalid after the termination date, although they stay active as foundation objects.</li>
+</ul>
+
+<p>
+    Example (made-up dates): you terminate an employee with the termination date 1 September. The termination record in Job Information is
+    effective 2 September, and from 2 September the status is inactive.
+</p>
+
+
+<h2 id="two-ways-to-rehire">Two Ways to Rehire: Old Employment or New Employment</h2>
+
+<p>
+    When a former employee returns, Employee Central offers two options. The key difference is <strong>what happens to the
+    User ID and to the employment record</strong>. The <strong>Person ID</strong> is kept in both cases.
+</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th></th><th>Rehire with Old Employment</th><th>Rehire with New Employment</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>What it does</strong></td>
+            <td>Reactivates the previous employment record of the person.</td>
+            <td>Adds a new employment record to the same person.</td>
+        </tr>
+        <tr>
+            <td><strong>Person ID</strong></td>
+            <td>Stays the same.</td>
+            <td>Stays the same. Personal data such as the national ID continues.</td>
+        </tr>
+        <tr>
+            <td><strong>User ID</strong></td>
+            <td>Stays the same.</td>
+            <td>A <strong>new User ID</strong> is created (and a new user name, employment ID and assignment ID).</td>
+        </tr>
+        <tr>
+            <td><strong>Old employment data</strong></td>
+            <td>Continues in the same employment, including its job history.</td>
+            <td>Not visible in the new employment. The new employment does not carry the previous job and compensation information.</td>
+        </tr>
+        <tr>
+            <td><strong>Common reasons to choose it</strong></td>
+            <td>The business wants continuity of the same employee record.</td>
+            <td>A new payroll ID is required, or the old employment data should not be visible to people who work with the new one.</td>
+        </tr>
+        <tr>
+            <td><strong>Watch out for</strong></td>
+            <td>Old values may need review after the rehire, for example compensation and pay components.</td>
+            <td>The original start date is based on the rehire date, and systems that use the User ID as a key see a new worker.</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<figure class="diagram"><svg viewBox="0 0 800 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rehire with old employment reactivates the same employment; rehire with new employment adds a second employment with a new User ID under the same Person ID"><title>Rehire with old employment reactivates the same employment; rehire with new employment adds a second employment with a new User ID under the same Person ID</title><defs><marker id="mRe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0070f3"/></marker></defs><rect x="10" y="10" width="780" height="44" rx="10" fill="#f0f7ff" stroke="#0070f3" stroke-width="1.5"/><text x="400" y="37" font-size="15" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Same person in both options: Person ID P-5001</text><text x="205" y="86" font-size="15" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Option A: Rehire with Old Employment</text><text x="595" y="86" font-size="15" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Option B: Rehire with New Employment</text><rect x="20" y="100" width="370" height="170" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="205" y="126" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Employment 1 · User ID U1001</text><rect x="36" y="145" width="100" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="86.0" y="172.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Hired</text><text x="86.0" y="189.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">2019</text><rect x="156" y="145" width="100" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="206.0" y="172.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Terminated</text><text x="206.0" y="189.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">2023</text><rect x="276" y="145" width="100" height="62" rx="10" fill="#eaf3ff" stroke="#0070f3" stroke-width="1.5"/><text x="326.0" y="172.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Rehired</text><text x="326.0" y="189.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">2026</text><line x1="136" y1="176" x2="156" y2="176" stroke="#0070f3" stroke-width="2" marker-end="url(#mRe)"/><line x1="256" y1="176" x2="276" y2="176" stroke="#0070f3" stroke-width="2" marker-end="url(#mRe)"/><text x="205" y="244" font-size="13" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">the same employment record is reactivated</text><rect x="410" y="100" width="370" height="80" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="595.0" y="136.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Employment 1 · User ID U1001</text><text x="595.0" y="153.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Hired 2019 · Terminated 2023 (stays inactive)</text><rect x="410" y="190" width="370" height="80" rx="10" fill="#eaf3ff" stroke="#0070f3" stroke-width="1.5"/><text x="595.0" y="226.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Employment 2 · User ID U1087 (new)</text><text x="595.0" y="243.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Hired 2026 · new employment record</text></svg><figcaption>Figure 1: Same person, two ways to rehire. IDs and dates are made up.</figcaption></figure>
+
+<div class="info-box">
+    <strong>Consultant Tip</strong>
+    <p>
+        The choice is a <em>business</em> decision, not only a technical one. Ask early: does payroll need a new ID? Must
+        the old history stay hidden? Which systems use the User ID as a key? Document the answer, because it is hard to
+        change after people have been rehired.
+    </p>
+</div>
+
+
+<h2 id="how-the-system-finds-the-person">How Employee Central Finds the Former Employee</h2>
+
+<p>
+    In the Add New Employee process, the system checks the active and inactive employee records for a match, based on
+    identity data such as name, date of birth and national ID. In the latest hiring experience, the duplicate check lists
+    each match with its display name, job title, Person ID, status, date of birth, legal entity or location, and national ID type and number.
+    For a matched person you choose one of these actions:
+</p>
+
+<ul>
+    <li><strong>Rehire with Old Employment</strong> – keeps the existing Person ID and User ID.</li>
+    <li><strong>Rehire with New Employment</strong> – creates a new employment record. The Person ID is kept and a new User ID is created.</li>
+    <li><strong>Ignore Matches</strong> – treats the hire as a completely new person and employment. Use it only when the match is really a different human being. Otherwise you create two Person IDs for one person.</li>
+</ul>
+
+<p>
+    The older hiring experience uses slightly different names (for example "Accept Match"), but the idea is the same.
+</p>
+
+
+<h2 id="steps-add-new-employee">Step by Step: Rehire Through Add New Employee</h2>
+
+<p>Screen names differ between the hiring experiences, so use this as a guide:</p>
+
+<ol>
+    <li>Open <strong>Add New Employee</strong> in Admin Center (or search for it with the action search).</li>
+    <li>In the <strong>Identity</strong> section, enter the person's name, date of birth and national ID (as required by your configuration) and choose <strong>Continue</strong>.</li>
+    <li>Read the <strong>duplicate check</strong> result carefully. Compare the person ID, date of birth and national ID before you accept a match.</li>
+    <li>Choose <strong>Rehire with Old Employment</strong> or <strong>Rehire with New Employment</strong>.</li>
+    <li>Complete the hire details: job information, the rehire event and event reason, compensation and the other portlets that your configuration requires.</li>
+    <li>Save, and then check the result: status, Person ID, User ID, job history and compensation.</li>
+</ol>
+
+<p>
+    There is also an older <strong>Rehire Inactive Employee</strong> page. In some setups, an inactive employee only appears there
+    when the termination details exist, so check them first if somebody cannot be found.
+</p>
+
+<p>
+    If you use SAP SuccessFactors Onboarding, the rehire process also offers both options: a rehire coordinator can start a new
+    employment under the old person details, or reactivate one of the previous employments.
+</p>
+
+
+<h2 id="rehire-by-import">Rehire in Bulk with Import Employee Data</h2>
+
+<p>
+    For many people at once, SAP describes an import-based approach for rehiring with a new User ID:
+</p>
+
+<ol>
+    <li>In Admin Center, open <strong>Import Employee Data</strong>.</li>
+    <li>In the user import file, enter the person's ID in the <em>Person ID External</em> column and the new user ID in the <em>User ID</em> column. If it succeeds, new user accounts are created.</li>
+    <li>Download the <strong>Job Information</strong> template. Enter the new User ID and the <strong>event reason</strong> for rehiring (as configured in your company) to activate the new accounts.</li>
+</ol>
+
+<div class="warning-box">
+    <strong>Check the concurrent employment setting</strong>
+    <p>
+        If a user who is being rehired already has an active employment, a <strong>concurrent employment</strong> is created. SAP
+        notes that concurrent employment must then be enabled in your system, otherwise the rehire process fails.
+    </p>
+</div>
+
+<p>
+    Mass loads change many records at once, so follow the safe routine from our article on
+    <a href="import-and-export-data-full-purge-vs-incremental-load.html">Import and Export Data</a>:
+    back up first, test in a non-production system, and start with a small file.
+</p>
+
+
+<h2 id="permissions">Who Is Allowed to Rehire?</h2>
+
+<p>
+    Rehiring is controlled by role-based permissions. In SAP's documentation, the relevant administrator permissions are under
+    <em>Manage Hires</em>: <strong>Rehire Inactive Employee with New Employment</strong> and
+    <strong>Rehire Inactive Employee with New Employment (by match in New Hire)</strong>. If target populations are used for rehire on
+    old employment in your configuration, the employee must also be inside the target population of the user's role. If an option is
+    missing on the screen, check the permissions first.
+</p>
+
+
+<h2 id="same-day-trap">Terminate and Rehire on the Same Day: A Common Trap</h2>
+
+<p>
+    SAP's knowledge base article 2361872 explains that terminating and rehiring an employee on the same day is not good practice,
+    because Employee Central is an effective-dated system. Remember that the termination record starts the day after the
+    termination date. Plan the dates so that the rehire follows the termination record.
+</p>
+
+<p>
+    Example (made-up dates): termination date 1 September, termination record and inactive status from 2 September, rehire entered
+    for 3 September.
+</p>
+
+
+<h2 id="integration-impact">What Rehire with New Employment Means for Integrations</h2>
+
+<p>
+    A new User ID can cause trouble downstream. Payroll, identity management and other connected systems may treat the new
+    User ID as a new worker. Interfaces keyed on the <strong>Person ID</strong> continue to recognise the same human, while
+    interfaces keyed on the <strong>User ID</strong> do not. When you build integrations, for example with SAP CPI, decide
+    which ID is the key and test a rehire with new employment before go-live.
+</p>
+
+
+<h2 id="common-problems">Common Problems and What to Check</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Problem</th><th>Usual cause</th><th>What to check</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>The former employee is not found</td><td>The identity data does not match the old record, or termination details are missing.</td><td>Compare name, date of birth and national ID with the old record. Check that the termination details exist.</td></tr>
+        <tr><td>The wrong option was chosen</td><td>The business meaning of old versus new employment was not clear.</td><td>Correcting it can require deleting records and reloading termination details. Test the fix in a non-production system and take a backup first.</td></tr>
+        <tr><td>Old job history is not visible</td><td>It was a rehire with new employment, which does not carry the old employment data.</td><td>This is expected. If the history is needed, review the choice of option and your reporting by Person ID.</td></tr>
+        <tr><td>Original start date looks different</td><td>For a new employment, it is based on the rehire date.</td><td>Read how Hire Date and Original Start Date work (SAP KBA 2080126) and decide whether a rule is needed.</td></tr>
+        <tr><td>The rehire fails for a person who is already active</td><td>It would create a concurrent employment, which is not enabled.</td><td>Check the concurrent employment setting and whether the process is correct.</td></tr>
+        <tr><td>Work permit records are missing</td><td>Work permit data belongs to the employment, so a new employment does not show the old records.</td><td>Enter or migrate the work permit data for the new employment if the business needs it.</td></tr>
+        <tr><td>Pay or compensation looks wrong after rehire</td><td>Pay components of the old period ended at termination.</td><td>Review compensation information and pay components after every rehire.</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="interview-questions">Interview Questions</h2>
+
+<h3>1. What is the difference between Rehire with Old Employment and Rehire with New Employment?</h3>
+<p>
+    With old employment, the previous employment record is reactivated and the Person ID and User ID stay the same. With new
+    employment, a new employment record is added to the same person. The Person ID stays the same, but a new User ID is created.
+</p>
+
+<h3>2. What stays the same and what changes with a new employment?</h3>
+<p>
+    The Person ID and personal data such as the national ID stay the same. The User ID, user name, employment ID and assignment ID are
+    generated again.
+</p>
+
+<h3>3. Why does the termination record start the day after the termination date?</h3>
+<p>
+    Employee Central is effective-dated. The employee is active up to the termination date, and the termination record in Job Information
+    takes effect on the following day, from which the employee is inactive.
+</p>
+
+<h3>4. What happens to pay components after termination?</h3>
+<p>
+    The recurring and non-recurring pay components of the user become invalid after the termination date. They remain active as
+    foundation objects.
+</p>
+
+<h3>5. Which permission lets an administrator rehire with new employment?</h3>
+<p>
+    Under Manage Hires, the permission Rehire Inactive Employee with New Employment, and the variant for rehire by match in New Hire.
+</p>
+
+<h3>6. When does a rehire create a concurrent employment?</h3>
+<p>
+    When the person being rehired already has an active employment. Concurrent employment must be enabled, otherwise the rehire fails.
+</p>
+
+
+<h2 id="faqs">Frequently Asked Questions</h2>
+
+<h3>Does a rehired employee get a new Person ID?</h3>
+<p>
+    Not when you choose one of the two rehire options, because both keep the Person ID. A new Person ID is created only if the match is
+    ignored and the person is hired as a completely new person.
+</p>
+
+<h3>Is Rehire with New Employment the same as Concurrent Employment?</h3>
+<p>
+    No, but they are related. Both add a new employment record to the same person. A rehire starts after a termination. A concurrent
+    employment runs at the same time as another active employment.
+</p>
+
+<h3>Do I need Onboarding to rehire someone?</h3>
+<p>
+    No. You can rehire directly in Employee Central with Add New Employee. Onboarding also supports both options if you use it for
+    hiring.
+</p>
+
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>
+    Termination ends an employment from the next day, and rehire decides whether that employment is reused or replaced. Keep these
+    points in mind: the Person ID stays, the User ID depends on your choice, the dates follow effective-dating rules, and every
+    connected system must be tested with a rehire before go-live.
+</p>
+
+
+            <div class="author-box">
+
+                <strong>
+                    SAPwithSAI
+                </strong>
+
+                <p>
+                    Practical SAP SuccessFactors Employee Central and
+                    SAP CPI learning for consultants.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <div class="logo">
+                SAPwith<span>SAI</span>
+            </div>
+
+            <p>
+                Learn SAP. Build your expertise.
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                © 2026 SAPwithSAI. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+<button
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top">
+
+    ↑
+
+</button>
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / documentHeight) * 100;
+
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>

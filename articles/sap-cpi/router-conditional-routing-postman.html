@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        SAP CPI Router Step: Route Messages by Condition (Using Postman) | SAPwithSAI
+    </title>
+    <meta name="description"
+          content="SAP CPI Router step explained: XML and Non-XML conditions, default route, operators and a step-by-step routing flow tested with Postman.">
+    <meta name="author" content="SAPwithSAI">
+    <meta name="robots" content="index, follow">
+    <link
+    rel="canonical"
+    href="https://sapwithsai.github.io/articles/sap-cpi/router-conditional-routing-postman.html"
+>
+<!-- Open Graph -->
+    <meta
+        property="og:title"
+        content="SAP CPI Router Step: Route Messages by Condition (Using Postman) | SAPwithSAI"
+    >
+    <meta
+        property="og:description"
+        content="SAP CPI Router step explained: XML and Non-XML conditions, default route, operators and a step-by-step routing flow tested with Postman."
+    >
+    <meta
+        property="og:type"
+        content="article"
+    >
+    <meta
+        property="og:site_name"
+        content="SAPwithSAI"
+    >
+<meta
+    property="og:url"
+    content="https://sapwithsai.github.io/articles/sap-cpi/router-conditional-routing-postman.html"
+>
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Article Schema -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "SAP CPI Router Step: Route Messages by Condition (Using Postman)",
+    "description": "SAP CPI Router step explained: XML and Non-XML conditions, default route, operators and a step-by-step routing flow tested with Postman.",
+    "author": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "datePublished": "2026-11-18",
+    "dateModified": "2026-11-18",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sapwithsai.github.io/articles/sap-cpi/router-conditional-routing-postman.html"
+    }
+}
+</script>
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Navigation -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation">
+            ☰
+        </button>
+
+        <div class="nav-links">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <a href="../../blog.html">
+                Blog
+            </a>
+
+            <a href="../../employee-central.html">
+                Employee Central
+            </a>
+
+            <a href="../../cpi.html">
+                SAP CPI
+            </a>
+
+            <a href="../../interview-prep.html">
+                Interview Prep
+            </a>
+
+            <a href="../../about.html">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- Article -->
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <span> / </span>
+
+            <a href="../../cpi.html">
+                SAP CPI
+            </a>
+
+            <span> / </span>
+
+            <span>
+                Router Step Explained
+            </span>
+
+        </div>
+
+        <!-- Article Header -->
+
+        <header class="article-header">
+
+            <div class="article-category">
+                SAP CPI
+            </div>
+
+            <h1>
+                SAP CPI Router Step: Route Messages by Condition (Using Postman)
+            </h1>
+
+            <p class="article-intro">
+                Learn how the Router step works in SAP CPI, write XML and Non-XML conditions, use a default route, and test a three-way routing flow with Postman.
+            </p>
+
+            <div class="article-meta">
+
+                <span>
+                    By SAPwithSAI
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    November 2026
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    7 min read
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Table of Contents -->
+
+        <div class="table-of-contents">
+
+            <h3>
+                In this article
+            </h3>
+
+            <ul>
+                <li><a href="#what-is-a-router">What Is the Router Step?</a></li><li><a href="#router-basics">How a Router Is Configured</a></li><li><a href="#what-you-will-build">What You Will Build</a></li><li><a href="#build-the-flow">Build the Flow</a></li><li><a href="#test-with-postman">Test with Postman</a></li><li><a href="#experiments">Experiments That Teach You a Lot</a></li><li><a href="#router-or-multicast">Router or Multicast?</a></li><li><a href="#real-world-uses">Where You Will Use It in Real Projects</a></li><li><a href="#common-mistakes">Common Mistakes</a></li><li><a href="#interview-questions">Interview Questions</a></li><li><a href="#faqs">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+        <!-- Article Content -->
+
+        <div class="article-content">
+
+<h2 id="what-is-a-router">What Is the Router Step?</h2>
+
+<p>
+    Many integrations need to make a decision. An order from India must go to one system, an order from the USA to another,
+    and everything else to a third one. The <strong>Router</strong> is the step that makes this decision in SAP CPI. It looks at
+    the message, checks conditions that you define, and sends the message down <strong>one</strong> path. You can think of it
+    as an <em>if / else</em> for integration flows.
+</p>
+
+<p>
+    The Router lives in the <strong>Message Routing</strong> group of the palette. If you need to send the same message to
+    several receivers at once, you use the <strong>Multicast</strong> step instead. This article continues the series: you should
+    know how to build a flow with an HTTPS sender (<a href="first-cpi-integration-flow-sender-receiver-postman.html">article 3</a>)
+    and how headers are created in a Content Modifier (<a href="content-modifier-headers-properties-body-postman.html">article 5</a>).
+</p>
+
+
+<h2 id="router-basics">How a Router Is Configured</h2>
+
+<p>
+    Every arrow that leaves the Router is one <strong>route</strong>. In the Router's <em>Processing</em> tab, the
+    <em>Routing Condition</em> table has one row per route. For each route you set:
+</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Setting</th><th>Meaning</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Expression Type</strong></td><td><strong>XML</strong>: the condition is an XPath expression on the XML message. <strong>Non-XML</strong>: the condition uses a message header, an exchange property or an exception.</td></tr>
+        <tr><td><strong>Condition</strong></td><td>The test that must be true for the message to take this route.</td></tr>
+        <tr><td><strong>Default Route</strong></td><td>The route the message takes when none of the other conditions is true.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="warning-box">
+    <strong>Do not mix the two types</strong>
+    <p>
+        SAP recommends that all routes of one Router use the same type of condition, either XML or Non-XML. If you mix them,
+        the evaluation fails. Also note that only the route that you selected last as Default Route counts as the default.
+    </p>
+</div>
+
+<h3>Writing Non-XML conditions</h3>
+
+<p>
+    Non-XML conditions use the same Camel Simple placeholders as in the Content Modifier. The documentation lists these operators:
+</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Operator</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>=</code></td><td><code>${header.Country} = 'IN'</code></td></tr>
+        <tr><td><code>!=</code></td><td><code>${header.Country} != 'IN'</code></td></tr>
+        <tr><td><code>&gt;</code> <code>&gt;=</code> <code>&lt;</code> <code>&lt;=</code></td><td><code>${header.Amount} &gt; '1000'</code></td></tr>
+        <tr><td><code>and</code></td><td><code>${header.Country} = 'IN' and ${header.Type} = 'FT'</code></td></tr>
+        <tr><td><code>or</code></td><td><code>${header.Country} = 'IN' or ${header.Country} = 'US'</code></td></tr>
+        <tr><td><code>regex</code></td><td><code>${header.SenderId} regex '1.*'</code> (all values that start with 1)</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    Text values go in single quotes. You can also test properties, for example <code>${property.Region} = 'EU'</code>.
+</p>
+
+<h3>Writing XML conditions</h3>
+
+<p>
+    For an XML message you can use XPath directly, for example:
+</p>
+
+<pre><code>/Order/Country = 'IN'</code></pre>
+
+
+<h2 id="what-you-will-build">What You Will Build</h2>
+
+<p>
+    Postman sends a small XML order. A Content Modifier copies the country into a header. The Router then checks that header:
+</p>
+
+<figure class="diagram"><svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Router with an India route, a USA route and a default route"><title>Router with an India route, a USA route and a default route</title><defs><marker id="mRo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0070f3"/></marker></defs><rect x="10" y="120" width="100" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="60.0" y="146.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Postman</text><text x="60.0" y="163.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">sends XML</text><line x1="110" y1="150" x2="140" y2="150" stroke="#0070f3" stroke-width="2" marker-end="url(#mRo)"/><rect x="140" y="130" width="100" height="40" rx="20" fill="#eef6ff" stroke="#0070f3" stroke-width="1.5"/><text x="190.0" y="146.5" font-size="12" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">HTTPS</text><text x="190.0" y="163.5" font-size="11" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">sender adapter</text><line x1="240" y1="150" x2="270" y2="150" stroke="#0070f3" stroke-width="2" marker-end="url(#mRo)"/><rect x="270" y="115" width="110" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="325.0" y="138.0" font-size="13" font-weight="600" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Content</text><text x="325.0" y="155.0" font-size="13" font-weight="600" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Modifier</text><text x="325.0" y="172.0" font-size="11" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Country → header</text><line x1="380" y1="150" x2="420" y2="150" stroke="#0070f3" stroke-width="2" marker-end="url(#mRo)"/><polygon points="460,105 505,150 460,195 415,150" fill="#f0f7ff" stroke="#0070f3" stroke-width="2"/><text x="460" y="155" font-size="13" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Router</text><rect x="560" y="20" width="240" height="62" rx="10" fill="#eaf3ff" stroke="#0070f3" stroke-width="1.5"/><text x="680.0" y="39.0" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">India route</text><text x="680.0" y="56.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">${header.Country} = 'IN'</text><text x="680.0" y="73.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">answer: INDIA route</text><line x1="490" y1="127" x2="560" y2="51" stroke="#0070f3" stroke-width="2" marker-end="url(#mRo)"/><rect x="560" y="122" width="240" height="62" rx="10" fill="#eaf3ff" stroke="#0070f3" stroke-width="1.5"/><text x="680.0" y="141.0" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">USA route</text><text x="680.0" y="158.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">${header.Country} = 'US'</text><text x="680.0" y="175.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">answer: USA route</text><line x1="505" y1="150" x2="560" y2="153" stroke="#0070f3" stroke-width="2" marker-end="url(#mRo)"/><rect x="560" y="224" width="240" height="62" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/><text x="680.0" y="243.0" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Default route</text><text x="680.0" y="260.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">no other condition is true</text><text x="680.0" y="277.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">answer: DEFAULT route</text><line x1="490" y1="173" x2="560" y2="255" stroke="#0070f3" stroke-width="2" marker-end="url(#mRo)"/></svg><figcaption>Figure 1: The Router checks the Country header and picks one route.</figcaption></figure>
+
+<ul>
+    <li>Country <code>IN</code>: the India route.</li>
+    <li>Country <code>US</code>: the USA route.</li>
+    <li>Anything else: the default route.</li>
+</ul>
+
+
+<h2 id="build-the-flow">Build the Flow</h2>
+
+<ol>
+    <li>In your package, add a new integration flow, for example <code>Router_Demo</code>, and choose <strong>Edit</strong>.</li>
+    <li>Delete the Receiver. Connect the Sender to the Start event with an <strong>HTTPS</strong> adapter. Set <strong>Address</strong> to <code>/route</code>, keep the role <code>ESBMessaging.send</code> and untick <strong>CSRF Protected</strong> for this practice flow (as in article 3).</li>
+    <li>Add a <strong>Content Modifier</strong> after Start. On the <strong>Message Header</strong> tab create these two rows:</li>
+</ol>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Action</th><th>Name</th><th>Source Type</th><th>Source Value</th><th>Data Type</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Create</td><td><code>Country</code></td><td>XPath</td><td><code>/Order/Country</code></td><td><code>java.lang.String</code></td></tr>
+        <tr><td>Create</td><td><code>OrderId</code></td><td>XPath</td><td><code>/Order/ID</code></td><td><code>java.lang.String</code></td></tr>
+    </tbody>
+</table>
+</div>
+
+<ol start="4">
+    <li>From <strong>Message Routing</strong>, drop a <strong>Router</strong> after the Content Modifier.</li>
+    <li>Create three branches. For each one add a <strong>Content Modifier</strong> and a separate <strong>End Message</strong> event, and draw an arrow from the Router to the Content Modifier. Give each arrow a clear name first (for example <code>India</code>, <code>USA</code>, <code>Other</code>), so the rows in the routing table are easy to recognise.</li>
+    <li>In the <strong>Message Body</strong> tab of each branch Content Modifier, choose the type <strong>Expression</strong> and enter the texts below.</li>
+</ol>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Branch</th><th>Message Body (Expression)</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>India</td><td><code>INDIA route: order ${header.OrderId}</code></td></tr>
+        <tr><td>USA</td><td><code>USA route: order ${header.OrderId}</code></td></tr>
+        <tr><td>Other</td><td><code>DEFAULT route: order ${header.OrderId} (country ${header.Country})</code></td></tr>
+    </tbody>
+</table>
+</div>
+
+<ol start="7">
+    <li>Select the <strong>Router</strong> and open the <strong>Processing</strong> tab. Set the routes in the <em>Routing Condition</em> table:</li>
+</ol>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Route</th><th>Expression Type</th><th>Condition</th><th>Default Route</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>India</td><td>Non-XML</td><td><code>${header.Country} = 'IN'</code></td><td>No</td></tr>
+        <tr><td>USA</td><td>Non-XML</td><td><code>${header.Country} = 'US'</code></td><td>No</td></tr>
+        <tr><td>Other</td><td>Non-XML</td><td>(empty)</td><td>Yes</td></tr>
+    </tbody>
+</table>
+</div>
+
+<ol start="8">
+    <li><strong>Save</strong> and <strong>Deploy</strong>. Copy the endpoint from <em>Manage Integration Content</em>. It ends with <code>/http/route</code>.</li>
+</ol>
+
+
+<h2 id="test-with-postman">Test with Postman</h2>
+
+<p>
+    Use a <strong>POST</strong> request with the same OAuth 2.0 setup as in article 3, and choose <strong>raw → XML</strong> for the body. Send the
+    request three times and change only the country.
+</p>
+
+<pre><code>&lt;Order&gt;
+    &lt;ID&gt;2001&lt;/ID&gt;
+    &lt;Country&gt;IN&lt;/Country&gt;
+&lt;/Order&gt;</code></pre>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Country in the XML</th><th>Expected response</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>IN</code></td><td><code>INDIA route: order 2001</code></td></tr>
+        <tr><td><code>US</code></td><td><code>USA route: order 2001</code></td></tr>
+        <tr><td><code>DE</code></td><td><code>DEFAULT route: order 2001 (country DE)</code></td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    Then open <strong>Monitor Message Processing</strong> and look at the logs of the three messages. You will see that each message
+    took a different path through the flow.
+</p>
+
+
+<h2 id="experiments">Experiments That Teach You a Lot</h2>
+
+<ul>
+    <li>Send <code>in</code> in lower case. The condition <code>= 'IN'</code> does not match, so the message takes the default route. Conditions are case sensitive.</li>
+    <li>Remove the Default Route tick, redeploy and send <code>DE</code>. See what the caller receives, and then put the default route back.</li>
+    <li>Change the condition of the India route to <code>${header.Country} = 'IN' or ${header.Country} = 'LK'</code> and test with <code>LK</code>.</li>
+    <li>Replace the Non-XML conditions by XML conditions such as <code>/Order/Country = 'IN'</code> on <em>all</em> routes, without the Content Modifier. Compare the two designs.</li>
+</ul>
+
+
+<h2 id="router-or-multicast">Router or Multicast?</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th></th><th>Router</th><th>Multicast</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Paths taken</strong></td><td>One path, chosen by conditions.</td><td>All branches receive the message.</td></tr>
+        <tr><td><strong>Needs conditions</strong></td><td>Yes.</td><td>No.</td></tr>
+        <tr><td><strong>Typical use</strong></td><td>Orders by country, messages by type, normal path versus error path.</td><td>Send the same data to several systems, for example payroll and an archive.</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="real-world-uses">Where You Will Use It in Real Projects</h2>
+
+<p>These are common patterns, not statements about specific companies.</p>
+
+<ul>
+    <li>Employee data from a cloud HR system goes to a different payroll system for each country.</li>
+    <li>Orders go to different back-end systems depending on the order type.</li>
+    <li>A message that fails validation goes to an error path, and a valid one continues.</li>
+</ul>
+
+
+<h2 id="common-mistakes">Common Mistakes</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Problem</th><th>Usual cause</th><th>Fix</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>The Router always takes the default route</td><td>The header is empty or misspelled, or the value differs in upper and lower case.</td><td>Check the Content Modifier first. Compare the header name and the value character by character.</td></tr>
+        <tr><td>The flow fails when evaluating the conditions</td><td>XML and Non-XML conditions are mixed on one Router.</td><td>Use one type on all routes.</td></tr>
+        <tr><td>The condition has a syntax error</td><td>Missing quotes around the text, or <code>==</code> used instead of <code>=</code>.</td><td>Write <code>${header.Country} = 'IN'</code>, with single quotes.</td></tr>
+        <tr><td>The wrong route is the default</td><td>Several routes were ticked as default. Only the last one counts.</td><td>Tick Default Route on exactly one row.</td></tr>
+        <tr><td>No answer for unexpected values</td><td>There is no default route, or it leads nowhere useful.</td><td>Always define a default route and decide what it should do.</td></tr>
+        <tr><td>Changes have no effect</td><td>The new version was not deployed.</td><td>Save and deploy again.</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="interview-questions">Interview Questions</h2>
+
+<h3>1. What does the Router step do?</h3>
+<p>
+    It evaluates conditions and sends the message down one route. It works like if / else in an integration flow.
+</p>
+
+<h3>2. What is the difference between XML and Non-XML expression types?</h3>
+<p>
+    XML conditions are XPath expressions on the XML message. Non-XML conditions use message headers, exchange properties or exceptions with
+    Camel Simple placeholders such as <code>${header.Country}</code>.
+</p>
+
+<h3>3. What is the default route?</h3>
+<p>
+    The route that a message takes when none of the other conditions is true. Only the route that was selected last as default counts.
+</p>
+
+<h3>4. Can you mix XML and Non-XML conditions in one Router?</h3>
+<p>
+    No. SAP recommends one type per Router, and a mixture makes the evaluation fail.
+</p>
+
+<h3>5. What is the difference between Router and Multicast?</h3>
+<p>
+    A Router sends the message down one chosen path. A Multicast sends the message to all of its branches.
+</p>
+
+<h3>6. Why do we often use a Content Modifier before the Router?</h3>
+<p>
+    To copy the value that decides the route, for example from the XML body into a header, so that simple Non-XML conditions can use it.
+</p>
+
+
+<h2 id="faqs">Frequently Asked Questions</h2>
+
+<h3>Can I route on an exchange property?</h3>
+<p>
+    Yes. Non-XML conditions can use headers, properties or exceptions, for example <code>${property.Region} = 'EU'</code>.
+</p>
+
+<h3>Do I always need a default route?</h3>
+<p>
+    It is strongly recommended. Without it, a message with an unexpected value has no defined path.
+</p>
+
+<h3>What about JSON messages?</h3>
+<p>
+    XPath conditions need XML. For JSON, first copy the deciding value into a header or property (for example after converting the message
+    to XML, or with a script) and then use a Non-XML condition.
+</p>
+
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>
+    The Router lets one integration flow handle many cases. Copy the deciding value into a header, write clear conditions, keep to one expression
+    type, and always define a default route. In the next articles you will combine routing with error handling and mappings.
+</p>
+
+<div class="series-box"><strong>SAP CPI Beginner Series</strong><ol><li><a href="sap-btp-and-cpi-basics-palette-adapters-cockpit.html">1. SAP BTP and CPI basics: palette, adapters and the cockpit</a></li><li><a href="why-sap-cpi-is-used-use-cases-and-real-world-examples.html">2. Why SAP CPI is used: use cases and real-world examples</a></li><li><a href="first-cpi-integration-flow-sender-receiver-postman.html">3. Your first SAP CPI integration flow with Postman</a></li><li><a href="sap-cpi-encryption-decryption-pkcs7-postman.html">4. SAP CPI encryption and decryption with Postman</a></li><li><a href="content-modifier-headers-properties-body-postman.html">5. Content Modifier: headers, properties and body</a></li><li class="current"><span>6. Router: route messages by condition</span> (you are here)</li></ol><p class="series-next">Next: more SAP CPI articles are coming. Follow SAPwithSAI on Telegram to hear when they are published.</p></div>
+
+
+            <div class="author-box">
+
+                <strong>
+                    SAPwithSAI
+                </strong>
+
+                <p>
+                    Practical SAP SuccessFactors Employee Central and
+                    SAP CPI learning for consultants.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <div class="logo">
+                SAPwith<span>SAI</span>
+            </div>
+
+            <p>
+                Learn SAP. Build your expertise.
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                © 2026 SAPwithSAI. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+<button
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top">
+
+    ↑
+
+</button>
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / documentHeight) * 100;
+
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>

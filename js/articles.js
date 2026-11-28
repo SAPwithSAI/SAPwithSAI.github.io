@@ -1,5 +1,41 @@
 const articles = [
 
+    {
+        title: "Termination and Rehire in SAP SuccessFactors Employee Central: Old vs New Employment Explained",
+
+        category: "Employee Central",
+
+        description:
+            "Termination and rehire in Employee Central: old vs new employment, Person ID and User ID, dates and common problems.",
+
+        url:
+            "articles/employee-central/termination-and-rehire-old-vs-new-employment.html",
+
+        date: "November 2026",
+
+        readTime: "10 min read",
+
+        featured: false
+    },
+
+    {
+        title: "SAP CPI Router Step: Route Messages by Condition (Using Postman)",
+
+        category: "SAP CPI",
+
+        description:
+            "Learn the Router step in SAP CPI, write conditions, use a default route and test it with Postman.",
+
+        url:
+            "articles/sap-cpi/router-conditional-routing-postman.html",
+
+        date: "November 2026",
+
+        readTime: "7 min read",
+
+        featured: false
+    },
+
 
     {
         title: "Import and Export Data in SAP SuccessFactors Employee Central: Full Purge vs Incremental Load",
@@ -189,41 +225,6 @@ const articles = [
     url:
         "articles/employee-central/what-is-sap-successfactors-employee-central.html"
 }
-        {
-        title: "Termination and Rehire in SAP SuccessFactors Employee Central: Old vs New Employment Explained",
-
-        category: "Employee Central",
-
-        description:
-            "Termination and rehire in Employee Central: old vs new employment, Person ID and User ID, dates and common problems.",
-
-        url:
-            "articles/employee-central/termination-and-rehire-old-vs-new-employment.html",
-
-        date: "November 2026",
-
-        readTime: "10 min read",
-
-        featured: false
-    },
-
-    {
-        title: "SAP CPI Router Step: Route Messages by Condition (Using Postman)",
-
-        category: "SAP CPI",
-
-        description:
-            "Learn the Router step in SAP CPI, write conditions, use a default route and test it with Postman.",
-
-        url:
-            "articles/sap-cpi/router-conditional-routing-postman.html",
-
-        date: "November 2026",
-
-        readTime: "7 min read",
-
-        featured: false
-    },
 
 ];
 
