@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        SAP CPI Palette Explained: Every Step in the Integration Flow Editor (with a Real-World Example) | SAPwithSAI
+    </title>
+    <meta name="description"
+          content="SAP CPI palette explained: events, mapping, transformers, call steps, routing, security and persistence, with a cheat sheet and a real-world HR example.">
+    <meta name="author" content="SAPwithSAI">
+    <meta name="robots" content="index, follow">
+    <link
+    rel="canonical"
+    href="https://sapwithsai.github.io/articles/sap-cpi/sap-cpi-palette-every-step-explained-real-world-example.html"
+>
+<!-- Open Graph -->
+    <meta
+        property="og:title"
+        content="SAP CPI Palette Explained: Every Step in the Integration Flow Editor (with a Real-World Example) | SAPwithSAI"
+    >
+    <meta
+        property="og:description"
+        content="SAP CPI palette explained: events, mapping, transformers, call steps, routing, security and persistence, with a cheat sheet and a real-world HR example."
+    >
+    <meta
+        property="og:type"
+        content="article"
+    >
+    <meta
+        property="og:site_name"
+        content="SAPwithSAI"
+    >
+<meta
+    property="og:url"
+    content="https://sapwithsai.github.io/articles/sap-cpi/sap-cpi-palette-every-step-explained-real-world-example.html"
+>
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Article Schema -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "SAP CPI Palette Explained: Every Step in the Integration Flow Editor (with a Real-World Example)",
+    "description": "SAP CPI palette explained: events, mapping, transformers, call steps, routing, security and persistence, with a cheat sheet and a real-world HR example.",
+    "author": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sapwithsai.github.io/articles/sap-cpi/sap-cpi-palette-every-step-explained-real-world-example.html"
+    }
+}
+</script>
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Navigation -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation">
+            ☰
+        </button>
+
+        <div class="nav-links">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <a href="../../blog.html">
+                Blog
+            </a>
+
+            <a href="../../employee-central.html">
+                Employee Central
+            </a>
+
+            <a href="../../cpi.html">
+                SAP CPI
+            </a>
+
+            <a href="../../interview-prep.html">
+                Interview Prep
+            </a>
+
+            <a href="../../about.html">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- Article -->
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <span> / </span>
+
+            <a href="../../cpi.html">
+                SAP CPI
+            </a>
+
+            <span> / </span>
+
+            <span>
+                Palette Explained
+            </span>
+
+        </div>
+
+        <!-- Article Header -->
+
+        <header class="article-header">
+
+            <div class="article-category">
+                SAP CPI
+            </div>
+
+            <h1>
+                SAP CPI Palette Explained: Every Step in the Integration Flow Editor (with a Real-World Example)
+            </h1>
+
+            <p class="article-intro">
+                A complete tour of the SAP CPI palette: every step group and every step in plain words, a cheat sheet, and a real-world example that combines many of them.
+            </p>
+
+            <div class="article-meta">
+
+                <span>
+                    By SAPwithSAI
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    November 2026
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    13 min read
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Table of Contents -->
+
+        <div class="table-of-contents">
+
+            <h3>
+                In this article
+            </h3>
+
+            <ul>
+                <li><a href="#what-is-the-palette">What Is the Palette?</a></li><li><a href="#participants-and-process">Participants and Process</a></li><li><a href="#events">Events: Where a Flow Starts and Ends</a></li><li><a href="#mapping">Mapping</a></li><li><a href="#message-transformers">Message Transformers</a></li><li><a href="#call-steps">Call Steps</a></li><li><a href="#message-routing">Message Routing</a></li><li><a href="#security-elements">Security Elements</a></li><li><a href="#persistence-and-validators">Persistence and Message Validators</a></li><li><a href="#real-world-example">A Real-World Example: Employee Changes to a Payroll Vendor</a></li><li><a href="#choose-the-right-step">Cheat Sheet: Which Step for Which Job?</a></li><li><a href="#common-mistakes">Common Mistakes</a></li><li><a href="#interview-questions">Interview Questions</a></li><li><a href="#faqs">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+        <!-- Article Content -->
+
+        <div class="article-content">
+
+<h2 id="what-is-the-palette">What Is the Palette?</h2>
+
+<p>
+    When you open an integration flow in edit mode, a row of icons appears above the model. This is the
+    <strong>palette</strong> (people often write "pallet", but the correct word is palette, like an artist's palette of
+    colours). Every icon opens a group of building blocks, and you drag a block onto the model to add it to your flow.
+</p>
+
+<p>
+    There are ten groups. You do not need all of them in every flow. Most flows use a handful. But a good consultant knows
+    what is available, so that the right step is chosen instead of a long script. This article walks through every group,
+    explains each step in plain words, and ends with a realistic example that uses many of them together.
+</p>
+
+<figure class="diagram"><svg viewBox="0 0 830 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ten groups of the SAP CPI palette and the steps inside each group"><title>The ten groups of the SAP CPI palette and the steps inside each group</title><defs><marker id="mMap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0070f3"/></marker></defs><rect x="10" y="15" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="85.0" y="70.5" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Participants</text><text x="85.0" y="87.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Sender</text><text x="85.0" y="104.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Receiver</text><rect x="175" y="15" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="250.0" y="53.5" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Process</text><text x="250.0" y="70.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Integration Process</text><text x="250.0" y="87.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Local Integration</text><text x="250.0" y="104.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Process</text><text x="250.0" y="121.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Exception Subprocess</text><rect x="340" y="15" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="415.0" y="45.0" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Events</text><text x="415.0" y="62.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Start · Timer Start</text><text x="415.0" y="79.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Error Start</text><text x="415.0" y="96.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">End · Error End</text><text x="415.0" y="113.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Escalation End</text><text x="415.0" y="130.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Terminate Message</text><rect x="505" y="15" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="580.0" y="53.5" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Mapping</text><text x="580.0" y="70.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Message Mapping</text><text x="580.0" y="87.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">XSLT Mapping</text><text x="580.0" y="104.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">ID Mapping</text><text x="580.0" y="121.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Operation Mapping</text><rect x="670" y="15" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="745.0" y="45.0" font-size="12.5" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Message Transformers</text><text x="745.0" y="62.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Content Modifier</text><text x="745.0" y="79.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Converter</text><text x="745.0" y="96.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Encoder · Decoder</text><text x="745.0" y="113.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Filter · Digest</text><text x="745.0" y="130.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Script · XML Modifier</text><rect x="10" y="165" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="85.0" y="195.0" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Call</text><text x="85.0" y="212.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Request Reply</text><text x="85.0" y="229.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Send</text><text x="85.0" y="246.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Content Enricher</text><text x="85.0" y="263.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Poll Enrich</text><text x="85.0" y="280.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Process Calls (local)</text><rect x="175" y="165" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="250.0" y="203.5" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Message Routing</text><text x="250.0" y="220.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Router · Multicast</text><text x="250.0" y="237.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Splitter</text><text x="250.0" y="254.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Gather · Join</text><text x="250.0" y="271.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Aggregator</text><rect x="340" y="165" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="415.0" y="203.5" font-size="12.5" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Security Elements</text><text x="415.0" y="220.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Encryptor</text><text x="415.0" y="237.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Decryptor</text><text x="415.0" y="254.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Signer</text><text x="415.0" y="271.5" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Verifier</text><rect x="505" y="165" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="580.0" y="212.0" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Persistence</text><text x="580.0" y="229.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Data Store Operations</text><text x="580.0" y="246.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Write Variables</text><text x="580.0" y="263.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Persist Message</text><rect x="670" y="165" width="150" height="135" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="745.0" y="229.0" font-size="12.5" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Message Validators</text><text x="745.0" y="246.0" font-size="12" font-weight="400" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">XML Validator</text></svg><figcaption>Figure 1: The ten palette groups and their steps.</figcaption></figure>
+
+<p>
+    Next to the groups, the palette has a few tools: copy and paste, delete, a connector to draw lines between shapes, a search
+    for steps, and Run Simulation to test a flow. SAP adds steps from time to time, so compare this article with the palette
+    on your own tenant. For a shorter overview, see the palette section of
+    <a href="sap-btp-and-cpi-basics-palette-adapters-cockpit.html#the-palette">article 1</a>.
+</p>
+
+
+<h2 id="participants-and-process">Participants and Process</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Shape</th><th>What it is</th><th>When you use it</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Sender</strong></td><td>The external system that sends a message to CPI.</td><td>Almost every flow that is started from outside, for example by Postman or an application.</td></tr>
+        <tr><td><strong>Receiver</strong></td><td>An external system that CPI sends a message to or calls.</td><td>Every time you deliver data or call an API.</td></tr>
+        <tr><td><strong>Integration Process</strong></td><td>The main processing area. Every flow has one.</td><td>It holds the steps in the middle of the flow.</td></tr>
+        <tr><td><strong>Local Integration Process</strong></td><td>A reusable sub-flow inside the same integration flow.</td><td>When the same logic is needed in several places, or to keep a big flow readable.</td></tr>
+        <tr><td><strong>Exception Subprocess</strong></td><td>A separate area that runs when an error happens in the main process.</td><td>Error handling: send an alert, store the message, return a clear error.</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="events">Events: Where a Flow Starts and Ends</h2>
+
+<p>
+    Events mark the start and the end of a process. A new flow already has a Start Message and an End Message event.
+</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Event</th><th>What it does</th><th>Good to know</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Start Message</strong></td><td>Starts the process when a message arrives from a sender.</td><td>Added by default.</td></tr>
+        <tr><td><strong>Timer Start</strong></td><td>Starts the flow on a schedule, once or repeatedly, without a sender.</td><td>A timer creates no payload, so you usually add a Content Modifier or a call right after it.</td></tr>
+        <tr><td><strong>Error Start</strong></td><td>Starts an Exception Subprocess when an error occurs.</td><td>Only available inside an Exception Subprocess.</td></tr>
+        <tr><td><strong>End Message</strong></td><td>Ends the process and sends the message on, for example to a receiver or back to the caller.</td><td>Added by default.</td></tr>
+        <tr><td><strong>Error End</strong></td><td>Ends the process with an error. The message status becomes <em>Failed</em>.</td><td>Use it at the end of an Exception Subprocess so the failure stays visible.</td></tr>
+        <tr><td><strong>Escalation End</strong></td><td>Ends the process and sets the message status to <em>Escalated</em>.</td><td>Another way to keep a handled problem visible in monitoring.</td></tr>
+        <tr><td><strong>Terminate Message</strong></td><td>Stops further processing of the message.</td><td>Use it to stop quietly, for example when there is nothing to process.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="warning-box">
+    <strong>Terminate, Error End or Escalation End?</strong>
+    <p>
+        If an error was handled inside an Exception Subprocess and you still want the message to show as <em>Failed</em> in
+        monitoring, finish with an <strong>Error End</strong> event. An <strong>Escalation End</strong> event sets the status
+        <em>Escalated</em>. <strong>Terminate Message</strong> simply stops the message. Choose on purpose, because
+        monitoring and alerting depend on the final status.
+    </p>
+</div>
+
+
+<h2 id="mapping">Mapping</h2>
+
+<p>Mapping steps convert a message from one structure to another.</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Step</th><th>What it does</th><th>When to use</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Message Mapping</strong></td><td>Graphical mapping of source fields to target fields, with functions.</td><td>The default choice for structure changes.</td></tr>
+        <tr><td><strong>XSLT Mapping</strong></td><td>Transforms XML with an XSLT stylesheet.</td><td>When you or the project already have XSLT, or need transformations that are easier in XSLT.</td></tr>
+        <tr><td><strong>ID Mapping</strong></td><td>Manages the relation between IDs of the same object in different systems.</td><td>Special scenarios that must remember which ID in system A matches which ID in system B.</td></tr>
+        <tr><td><strong>Operation Mapping</strong></td><td>Links a message mapping to a service operation.</td><td>Rarely used. Most flows use Message Mapping directly.</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="message-transformers">Message Transformers</h2>
+
+<p>These steps change the content, format or encoding of a message.</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Step</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Content Modifier</strong></td><td>Sets or changes headers, properties and the body. See <a href="content-modifier-headers-properties-body-postman.html">the Content Modifier article</a>.</td></tr>
+        <tr><td><strong>Converter</strong></td><td>Converts between formats: XML to JSON, JSON to XML, XML to CSV, CSV to XML, XML to EDI and EDI to XML.</td></tr>
+        <tr><td><strong>Encoder</strong></td><td>Encodes or compresses a message: Base64, GZIP, ZIP or MIME multipart.</td></tr>
+        <tr><td><strong>Decoder</strong></td><td>The reverse of the encoder: Base64 decode, GZIP and ZIP decompress, MIME multipart decode.</td></tr>
+        <tr><td><strong>Filter</strong></td><td>Keeps only a specific node of an XML message, selected with an XPath expression.</td></tr>
+        <tr><td><strong>Message Digest</strong></td><td>Calculates a digest (fingerprint) of the payload, or parts of it, and stores the result in a header.</td></tr>
+        <tr><td><strong>Script</strong></td><td>Runs Groovy or JavaScript for logic that standard steps cannot do.</td></tr>
+        <tr><td><strong>XML Modifier</strong></td><td>Removes external DTDs and XML declarations from an XML message.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="info-box">
+    <strong>Consultant Tip</strong>
+    <p>
+        Prefer standard steps over scripts. A Content Modifier, a Converter or a Router is easier to read, easier to hand over
+        to a colleague and easier to troubleshoot than a script that does the same job.
+    </p>
+</div>
+
+
+<h2 id="call-steps">Call Steps</h2>
+
+<p>Call steps let a flow talk to another system or to a sub-process while the message is being processed.</p>
+
+<h3>External Call</h3>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Step</th><th>What it does</th><th>Typical use</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Request Reply</strong></td><td>Calls a receiver and waits for the answer. The answer becomes the new message.</td><td>Read data from an API, call a service that returns a result.</td></tr>
+        <tr><td><strong>Send</strong></td><td>Sends the message to a receiver and carries on without waiting for an answer.</td><td>One-way delivery, with more steps after it.</td></tr>
+        <tr><td><strong>Content Enricher</strong></td><td>Calls an external source and merges the returned data into the current message.</td><td>Add extra data, for example details for each ID in the message.</td></tr>
+        <tr><td><strong>Poll Enrich</strong></td><td>Reads a message, for example a file from an SFTP server, and merges it into the current message.</td><td>Combine a message with a file that is read during the flow.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>Local Call</h3>
+
+<ul>
+    <li><strong>Process Call</strong> – runs a Local Integration Process once, as a reusable sub-flow.</li>
+    <li><strong>Idempotent Process Call</strong> – a call that makes sure the same message is not processed twice.</li>
+    <li><strong>Looping Process Call</strong> – repeats a Local Integration Process until a condition is met.</li>
+</ul>
+
+
+<h2 id="message-routing">Message Routing</h2>
+
+<p>Routing steps decide where messages go and how they are split or combined.</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Step</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Router</strong></td><td>Sends the message down one route, based on conditions. See <a href="router-conditional-routing-postman.html">the Router article</a>.</td></tr>
+        <tr><td><strong>Multicast</strong></td><td>Sends the same message down several routes. <em>Parallel</em> starts all at once, <em>Sequential</em> in an order you define.</td></tr>
+        <tr><td><strong>Splitter</strong></td><td>Breaks one composite message into many smaller messages. Types: General, Iterating, IDoc, EDI, PKCS#7/CMS, and Tar or Zip splitters.</td></tr>
+        <tr><td><strong>Gather</strong></td><td>Merges the messages of different routes (from a Multicast or Splitter) into a single message.</td></tr>
+        <tr><td><strong>Join</strong></td><td>Brings the routes of a Multicast together again. It is used together with Gather.</td></tr>
+        <tr><td><strong>Aggregator</strong></td><td>Collects several incoming messages that belong together and combines them into one message.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>How these steps work together</h3>
+
+<ul>
+    <li><strong>Router vs Multicast:</strong> a Router picks one route. A Multicast uses all routes.</li>
+    <li><strong>Multicast, then Join, then Gather:</strong> without a Join, every branch would continue through all the steps that follow. Join brings the branches back together, and Gather merges their messages.</li>
+    <li><strong>Splitter, then Gather:</strong> split a large message, process each part, and gather the results into one answer.</li>
+    <li><strong>General vs Iterating Splitter:</strong> the General Splitter keeps the enveloping elements of the composite message in every part. The Iterating Splitter removes them.</li>
+    <li><strong>Gather vs Aggregator:</strong> Gather merges the results of routes inside one flow run. The Aggregator collects separate messages that arrive over time and belong together.</li>
+</ul>
+
+
+<h2 id="security-elements">Security Elements</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Step</th><th>Types</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Encryptor</strong></td><td>PKCS7/CMS, OpenPGP</td><td>Encrypts a message so only the receiver can read it.</td></tr>
+        <tr><td><strong>Decryptor</strong></td><td>PKCS7/CMS, OpenPGP</td><td>Decrypts a message that was encrypted for you.</td></tr>
+        <tr><td><strong>Signer</strong></td><td>PKCS7/CMS, XML digital signature</td><td>Signs a message to prove who sent it and that it was not changed.</td></tr>
+        <tr><td><strong>Verifier</strong></td><td>PKCS7/CMS, XML digital signature</td><td>Checks a signature.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    Article 4 of this series builds an encrypt flow and a decrypt flow step by step:
+    <a href="sap-cpi-encryption-decryption-pkcs7-postman.html">SAP CPI encryption and decryption with Postman</a>.
+</p>
+
+
+<h2 id="persistence-and-validators">Persistence and Message Validators</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Step</th><th>What it does</th><th>Typical use</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Data Store Operations</strong></td><td>Writes, gets, selects or deletes messages in the tenant's data store.</td><td>Keep a message for later processing, or store failed messages for a retry.</td></tr>
+        <tr><td><strong>Write Variables</strong></td><td>Saves a value so that later runs can use it. Local variables belong to one flow, global variables can be shared.</td><td>Remember the time of the last successful run for a delta load.</td></tr>
+        <tr><td><strong>Persist Message</strong></td><td>Stores a copy of the message at a point in the flow.</td><td>Keep a copy for tracing.</td></tr>
+        <tr><td><strong>XML Validator</strong></td><td>Checks an XML message against an XML schema (XSD).</td><td>Reject wrong messages early, before mapping them.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="warning-box">
+    <strong>Be careful with stored data</strong>
+    <p>
+        Data stores and persisted messages can hold real business data, such as employee information. Store only what you need,
+        for as long as you need it, and follow your company's data protection rules.
+    </p>
+</div>
+
+
+<h2 id="real-world-example">A Real-World Example: Employee Changes to a Payroll Vendor</h2>
+
+<p>
+    Here is a very common pattern in HR projects. It is a typical pattern, not a description of any specific company.
+    Every day, CPI reads the employees who changed in SAP SuccessFactors Employee Central, converts the data to a file in the
+    format that an external payroll vendor expects, encrypts it, and delivers it by SFTP. If something fails, the team gets an
+    e-mail.
+</p>
+
+<figure class="diagram"><svg viewBox="0 0 830 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Real-world example: daily employee changes from SuccessFactors to a payroll vendor, with error handling"><title>Real-world example: daily employee changes from SuccessFactors to a payroll vendor, with error handling</title><defs><marker id="mEx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0070f3"/></marker></defs><rect x="10" y="30" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="74.0" y="54.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Timer Start</text><text x="74.0" y="71.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">runs every day</text><rect x="180" y="30" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="244.0" y="54.5" font-size="13" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Content Modifier</text><text x="244.0" y="71.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">builds the request</text><rect x="350" y="30" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="414.0" y="54.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Request Reply</text><text x="414.0" y="71.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">gets changed data</text><rect x="520" y="30" width="128" height="56" rx="10" fill="#f0f7ff" stroke="#0070f3" stroke-width="1.5"/><text x="584.0" y="54.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Router</text><text x="584.0" y="71.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">any changes?</text><rect x="690" y="30" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="754.0" y="54.5" font-size="13" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Message Mapping</text><text x="754.0" y="71.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">to vendor format</text><line x1="138" y1="58" x2="180" y2="58" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><line x1="308" y1="58" x2="350" y2="58" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><line x1="478" y1="58" x2="520" y2="58" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><line x1="648" y1="58" x2="690" y2="58" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><rect x="520" y="112" width="128" height="40" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/><text x="584.0" y="137.0" font-size="12.5" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Terminate Message</text><line x1="584" y1="86" x2="584" y2="112" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><text x="660" y="136" font-size="12" font-weight="400" fill="#687282" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">no changes: stop quietly</text><path d="M754 86 V190 H74 V226" fill="none" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><rect x="10" y="230" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="74.0" y="254.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Converter</text><text x="74.0" y="271.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">XML to CSV</text><rect x="180" y="230" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="244.0" y="254.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Encryptor</text><text x="244.0" y="271.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">OpenPGP</text><rect x="350" y="230" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="414.0" y="254.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Send</text><text x="414.0" y="271.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">to the SFTP server</text><rect x="520" y="230" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="584.0" y="254.5" font-size="13" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Write Variables</text><text x="584.0" y="271.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">saves last run time</text><rect x="690" y="230" width="128" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="754.0" y="254.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">End Message</text><text x="754.0" y="271.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">run successful</text><line x1="138" y1="258" x2="180" y2="258" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><line x1="308" y1="258" x2="350" y2="258" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><line x1="478" y1="258" x2="520" y2="258" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><line x1="648" y1="258" x2="690" y2="258" stroke="#0070f3" stroke-width="2" marker-end="url(#mEx)"/><rect x="10" y="322" width="808" height="110" rx="12" fill="#fffafa" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6 4"/><text x="414" y="346" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Exception Subprocess: runs if any step fails</text><rect x="60" y="362" width="128" height="56" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/><text x="124.0" y="386.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Error Start</text><text x="124.0" y="403.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">catches the error</text><rect x="240" y="362" width="128" height="56" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/><text x="304.0" y="386.5" font-size="13" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Content Modifier</text><text x="304.0" y="403.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">builds error text</text><rect x="420" y="362" width="128" height="56" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/><text x="484.0" y="386.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Send</text><text x="484.0" y="403.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">sends e-mail alert</text><rect x="600" y="362" width="128" height="56" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/><text x="664.0" y="386.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Error End</text><text x="664.0" y="403.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">run shows as Failed</text><line x1="188" y1="390" x2="240" y2="390" stroke="#dc2626" stroke-width="2" marker-end="url(#mEx)"/><line x1="368" y1="390" x2="420" y2="390" stroke="#dc2626" stroke-width="2" marker-end="url(#mEx)"/><line x1="548" y1="390" x2="600" y2="390" stroke="#dc2626" stroke-width="2" marker-end="url(#mEx)"/></svg><figcaption>Figure 2: Daily employee changes to a payroll vendor, with an Exception Subprocess.</figcaption></figure>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Step</th><th>Palette group</th><th>Why it is used here</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Timer Start</strong></td><td>Events</td><td>Starts the flow every day. There is no sender, because CPI pulls the data.</td></tr>
+        <tr><td><strong>Content Modifier</strong></td><td>Message Transformers</td><td>The timer has no payload, so this step builds the request, for example the date from which changes are wanted, using a variable from the last run.</td></tr>
+        <tr><td><strong>Request Reply</strong></td><td>Call</td><td>Calls SuccessFactors and waits for the list of changed employees.</td></tr>
+        <tr><td><strong>Router</strong></td><td>Message Routing</td><td>If there are no changes, the flow takes the route to Terminate Message. Otherwise it takes the default route.</td></tr>
+        <tr><td><strong>Terminate Message</strong></td><td>Events</td><td>Stops quietly when there is nothing to send.</td></tr>
+        <tr><td><strong>Message Mapping</strong></td><td>Mapping</td><td>Converts SuccessFactors fields into the structure of the vendor.</td></tr>
+        <tr><td><strong>Converter (XML to CSV)</strong></td><td>Message Transformers</td><td>The vendor wants a CSV file.</td></tr>
+        <tr><td><strong>Encryptor (OpenPGP)</strong></td><td>Security Elements</td><td>The file contains personal data and the vendor requires it to be encrypted with their public key.</td></tr>
+        <tr><td><strong>Send</strong></td><td>Call</td><td>Delivers the file to the SFTP server. Send is used so the flow can continue afterwards.</td></tr>
+        <tr><td><strong>Write Variables</strong></td><td>Persistence</td><td>Saves the time of this successful run, for the next day's request. It runs only after the delivery worked.</td></tr>
+        <tr><td><strong>End Message</strong></td><td>Events</td><td>Finishes the run successfully.</td></tr>
+        <tr><td><strong>Exception Subprocess with Error Start, Content Modifier, Send (e-mail), Error End</strong></td><td>Process, Events, Call</td><td>If any step fails, an alert e-mail is sent and the run still shows as Failed, because it ends with an Error End event.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>Design decisions worth remembering</h3>
+
+<ul>
+    <li><strong>Save the variable last.</strong> Writing the "last run" time only after the delivery succeeded means that a failed run is repeated the next day instead of being skipped.</li>
+    <li><strong>Use Error End, not Terminate, in the exception path.</strong> Otherwise a failed run looks like a normal one in monitoring.</li>
+    <li><strong>Keep secrets out of the flow.</strong> SFTP credentials and keys belong in Security Material and the keystore, not in the model.</li>
+    <li><strong>Practise with made-up data.</strong> Never use real employee data in a test or in a demo.</li>
+</ul>
+
+
+<h2 id="choose-the-right-step">Cheat Sheet: Which Step for Which Job?</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>I want to...</th><th>Use</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Change a header, property or the body</td><td>Content Modifier</td></tr>
+        <tr><td>Convert JSON, XML, CSV or EDI</td><td>Converter</td></tr>
+        <tr><td>Change one structure into another</td><td>Message Mapping (or XSLT Mapping)</td></tr>
+        <tr><td>Choose one path by condition</td><td>Router</td></tr>
+        <tr><td>Send the same message to several receivers</td><td>Multicast, then Join and Gather</td></tr>
+        <tr><td>Process a large message in parts</td><td>Splitter, then Gather</td></tr>
+        <tr><td>Wait for several related messages</td><td>Aggregator</td></tr>
+        <tr><td>Call an API and use its answer</td><td>Request Reply</td></tr>
+        <tr><td>Send something and carry on</td><td>Send</td></tr>
+        <tr><td>Add data from an API to the current message</td><td>Content Enricher</td></tr>
+        <tr><td>Reuse logic or keep a flow readable</td><td>Local Integration Process and Process Call</td></tr>
+        <tr><td>Handle errors</td><td>Exception Subprocess with Error End</td></tr>
+        <tr><td>Stop quietly</td><td>Terminate Message</td></tr>
+        <tr><td>Remember a value between runs</td><td>Write Variables</td></tr>
+        <tr><td>Keep a message for later</td><td>Data Store Operations</td></tr>
+        <tr><td>Check that XML follows a schema</td><td>XML Validator</td></tr>
+        <tr><td>Encrypt or sign</td><td>Encryptor, Signer (and Decryptor, Verifier on the other side)</td></tr>
+        <tr><td>Do something no standard step can do</td><td>Script (last choice)</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="common-mistakes">Common Mistakes</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Mistake</th><th>What happens</th><th>Better approach</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Using a script for everything</td><td>The flow is hard to read and to support.</td><td>Use standard steps first, and a script only for the gap.</td></tr>
+        <tr><td>Timer Start without a payload step</td><td>The next step has nothing to work with.</td><td>Add a Content Modifier or a call right after the timer.</td></tr>
+        <tr><td>Forgetting that Request Reply replaces the message</td><td>The original body is gone.</td><td>Save what you need in a property before the call.</td></tr>
+        <tr><td>Multicast without Join</td><td>Every branch continues through all following steps.</td><td>Join (and Gather) the branches.</td></tr>
+        <tr><td>Ending an exception path with Terminate</td><td>A failed run looks successful in monitoring.</td><td>Finish with Error End or Escalation End.</td></tr>
+        <tr><td>Splitting a message and returning only the last part</td><td>The caller sees one small result instead of all.</td><td>Add a Gather step after the processing of the parts.</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="interview-questions">Interview Questions</h2>
+
+<h3>1. Name the groups of the CPI palette.</h3>
+<p>
+    Participants, Process, Events, Mapping, Message Transformers, Call, Message Routing, Security Elements, Persistence and
+    Message Validators.
+</p>
+
+<h3>2. What is the difference between Request Reply, Send and Content Enricher?</h3>
+<p>
+    Request Reply calls a receiver and uses the answer as the new message. Send delivers the message and continues without an
+    answer. Content Enricher calls a source and merges the answer into the current message.
+</p>
+
+<h3>3. What is the difference between a Router and a Multicast?</h3>
+<p>
+    A Router sends the message down one route that matches a condition. A Multicast sends copies of the message down all of its
+    routes, in parallel or in sequence.
+</p>
+
+<h3>4. What is the difference between the General Splitter and the Iterating Splitter?</h3>
+<p>
+    The General Splitter keeps the enveloping elements of the composite message in every part. The Iterating Splitter
+    removes them.
+</p>
+
+<h3>5. What is an Exception Subprocess and how do you end it?</h3>
+<p>
+    It is a separate process that runs when an error happens in the main process. It starts with an Error Start event. End it
+    with an Error End event to keep the message status Failed, or with an Escalation End event to set the status Escalated.
+</p>
+
+<h3>6. When do you use a Local Integration Process?</h3>
+<p>
+    To reuse logic in several places, to loop, or to make a large flow easier to read. It is started with a Process Call.
+</p>
+
+<h3>7. What is the difference between a data store and a variable?</h3>
+<p>
+    A data store keeps messages or larger content for later processing. A variable keeps a single value, such as a timestamp,
+    that later runs can read.
+</p>
+
+<h3>8. Why should you avoid scripts when a standard step exists?</h3>
+<p>
+    Standard steps are easier to read, hand over and troubleshoot, and they are maintained by SAP.
+</p>
+
+
+<h2 id="faqs">Frequently Asked Questions</h2>
+
+<h3>Do I need to know every step?</h3>
+<p>
+    No. Most flows use a handful: Content Modifier, Mapping, Router, Request Reply, Converter and sometimes a Script. Know
+    that the others exist, so you can choose the right one when a requirement appears.
+</p>
+
+<h3>Is the palette different in SAP Integration Suite and in older CPI?</h3>
+<p>
+    It is the same editor. SAP adds and updates steps over time, so the exact list on your tenant can differ slightly.
+</p>
+
+<h3>Can I find a step quickly?</h3>
+<p>
+    Yes. The palette has a search that helps you find a step by name.
+</p>
+
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>
+    The palette is the vocabulary of SAP CPI. Once you know which group a step belongs to and what job it does, designing a flow
+    becomes a matter of choosing the right words in the right order. Start with the steps in the cheat sheet, practise them with
+    Postman, and add the others when a project needs them.
+</p>
+
+<div class="series-box"><strong>SAP CPI Beginner Series</strong><ol><li><a href="sap-btp-and-cpi-basics-palette-adapters-cockpit.html">1. SAP BTP and CPI basics: palette, adapters and the cockpit</a></li><li><a href="why-sap-cpi-is-used-use-cases-and-real-world-examples.html">2. Why SAP CPI is used: use cases and real-world examples</a></li><li><a href="first-cpi-integration-flow-sender-receiver-postman.html">3. Your first SAP CPI integration flow with Postman</a></li><li><a href="sap-cpi-encryption-decryption-pkcs7-postman.html">4. SAP CPI encryption and decryption with Postman</a></li><li><a href="content-modifier-headers-properties-body-postman.html">5. Content Modifier: headers, properties and body</a></li><li><a href="router-conditional-routing-postman.html">6. Router: route messages by condition</a></li><li class="current"><span>7. Palette: every step explained</span> (you are here)</li></ol><p class="series-next">Next: more SAP CPI articles are coming. Follow SAPwithSAI on Telegram to hear when they are published.</p></div>
+
+
+            <div class="author-box">
+
+                <strong>
+                    SAPwithSAI
+                </strong>
+
+                <p>
+                    Practical SAP SuccessFactors Employee Central and
+                    SAP CPI learning for consultants.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <div class="logo">
+                SAPwith<span>SAI</span>
+            </div>
+
+            <p>
+                Learn SAP. Build your expertise.
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                © 2026 SAPwithSAI. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+<button
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top">
+
+    ↑
+
+</button>
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / documentHeight) * 100;
+
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>

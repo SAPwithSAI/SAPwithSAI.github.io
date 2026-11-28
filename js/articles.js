@@ -1,6 +1,24 @@
 const articles = [
 
     {
+        title: "SAP CPI Palette Explained: Every Step in the Integration Flow Editor (with a Real-World Example)",
+
+        category: "SAP CPI",
+
+        description:
+            "Every step group of the SAP CPI palette explained in plain words, with a cheat sheet and a real-world HR example.",
+
+        url:
+            "articles/sap-cpi/sap-cpi-palette-every-step-explained-real-world-example.html",
+
+        date: "November 2026",
+
+        readTime: "13 min read",
+
+        featured: false
+    },
+
+    {
         title: "Termination and Rehire in SAP SuccessFactors Employee Central: Old vs New Employment Explained",
 
         category: "Employee Central",
