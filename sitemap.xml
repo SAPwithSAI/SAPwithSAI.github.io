@@ -79,5 +79,14 @@
         <loc>https://sapwithsai.github.io/articles/sap-cpi/content-modifier-headers-properties-body-postman.html</loc>
         <lastmod>2026-11-17</lastmod>
     </url>
+        <url>
+        <loc>https://sapwithsai.github.io/articles/employee-central/termination-and-rehire-old-vs-new-employment.html</loc>
+        <lastmod>2026-11-18</lastmod>
+    </url>
+
+    <url>
+        <loc>https://sapwithsai.github.io/articles/sap-cpi/router-conditional-routing-postman.html</loc>
+        <lastmod>2026-11-18</lastmod>
+    </url>
 
 </urlset>
