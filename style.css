@@ -1465,3 +1465,27 @@ a.logo {
 a.logo:hover {
     opacity: 0.85;
 }
+
+
+/* ========================================
+   Homepage footer: large faded brand name
+======================================== */
+
+.footer-with-wordmark {
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+.footer-wordmark {
+    max-width: 1140px;
+    margin: 40px auto 0;
+    line-height: 0;
+    user-select: none;
+    pointer-events: none;
+}
+
+.footer-wordmark svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}

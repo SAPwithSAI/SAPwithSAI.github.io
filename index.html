@@ -337,7 +337,7 @@
 
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer-with-wordmark">
 
         <div class="footer-content">
 
@@ -363,6 +363,26 @@
         endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
         registered trademarks of SAP SE.
     </p>
+
+    <!-- Large faded brand name (decorative) -->
+    <div class="footer-wordmark" aria-hidden="true">
+        <svg viewBox="0 0 1140 150" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+                <linearGradient id="wmWhite" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+                </linearGradient>
+                <linearGradient id="wmBlue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0070f3" stop-opacity="0.38"/>
+                    <stop offset="1" stop-color="#0070f3" stop-opacity="0.04"/>
+                </linearGradient>
+            </defs>
+            <text x="0" y="160" font-family="Arial, Helvetica, sans-serif" font-size="206" font-weight="800"
+                  textLength="1140" lengthAdjust="spacingAndGlyphs">
+                <tspan fill="url(#wmWhite)">SAPwith</tspan><tspan fill="url(#wmBlue)">SAI</tspan>
+            </text>
+        </svg>
+    </div>
 
 </footer>
 
