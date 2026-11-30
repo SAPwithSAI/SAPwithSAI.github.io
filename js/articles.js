@@ -1,6 +1,24 @@
 const articles = [
 
     {
+        title: "Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples",
+
+        category: "Employee Central",
+
+        description:
+            "IF, THEN and ELSE, the six triggers, rule scenarios and base objects, with worked examples and common problems.",
+
+        url:
+            "articles/employee-central/business-rules-triggers-scenarios-worked-examples.html",
+
+        date: "November 2026",
+
+        readTime: "12 min read",
+
+        featured: false
+    },
+
+    {
         title: "SAP CPI Palette Explained: Every Step in the Integration Flow Editor (with a Real-World Example)",
 
         category: "SAP CPI",

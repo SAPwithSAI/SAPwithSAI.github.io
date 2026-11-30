@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples | SAPwithSAI
+    </title>
+    <meta name="description"
+          content="Employee Central business rules explained: IF THEN ELSE, triggers (onInit, onChange, onSave), rule scenarios, base objects, worked examples and common problems.">
+    <meta name="author" content="SAPwithSAI">
+    <meta name="robots" content="index, follow">
+    <link
+    rel="canonical"
+    href="https://sapwithsai.github.io/articles/employee-central/business-rules-triggers-scenarios-worked-examples.html"
+>
+<!-- Open Graph -->
+    <meta
+        property="og:title"
+        content="Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples | SAPwithSAI"
+    >
+    <meta
+        property="og:description"
+        content="Employee Central business rules explained: IF THEN ELSE, triggers (onInit, onChange, onSave), rule scenarios, base objects, worked examples and common problems."
+    >
+    <meta
+        property="og:type"
+        content="article"
+    >
+    <meta
+        property="og:site_name"
+        content="SAPwithSAI"
+    >
+<meta
+    property="og:url"
+    content="https://sapwithsai.github.io/articles/employee-central/business-rules-triggers-scenarios-worked-examples.html"
+>
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Article Schema -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples",
+    "description": "Employee Central business rules explained: IF THEN ELSE, triggers (onInit, onChange, onSave), rule scenarios, base objects, worked examples and common problems.",
+    "author": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SAPwithSAI"
+    },
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sapwithsai.github.io/articles/employee-central/business-rules-triggers-scenarios-worked-examples.html"
+    }
+}
+</script>
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Navigation -->
+
+<header>
+
+    <nav class="navbar">
+
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation">
+            ☰
+        </button>
+
+        <div class="nav-links">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <a href="../../blog.html">
+                Blog
+            </a>
+
+            <a href="../../employee-central.html">
+                Employee Central
+            </a>
+
+            <a href="../../cpi.html">
+                SAP CPI
+            </a>
+
+            <a href="../../interview-prep.html">
+                Interview Prep
+            </a>
+
+            <a href="../../about.html">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- Article -->
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+
+            <a href="../../index.html">
+                Home
+            </a>
+
+            <span> / </span>
+
+            <a href="../../employee-central.html">
+                Employee Central
+            </a>
+
+            <span> / </span>
+
+            <span>
+                Business Rules
+            </span>
+
+        </div>
+
+        <!-- Article Header -->
+
+        <header class="article-header">
+
+            <div class="article-category">
+                Employee Central
+            </div>
+
+            <h1>
+                Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples
+            </h1>
+
+            <p class="article-intro">
+                Learn how Employee Central business rules work: the IF, THEN and ELSE parts, the six triggers, rule scenarios, base objects, and how to create, assign and test a rule.
+            </p>
+
+            <div class="article-meta">
+
+                <span>
+                    By SAPwithSAI
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    November 2026
+                </span>
+
+                <span>•</span>
+
+                <span>
+                    12 min read
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Table of Contents -->
+
+        <div class="table-of-contents">
+
+            <h3>
+                In this article
+            </h3>
+
+            <ul>
+                <li><a href="#what-are-business-rules">What Are Business Rules?</a></li><li><a href="#anatomy-of-a-rule">The Anatomy of a Rule</a></li><li><a href="#triggers">When Does a Rule Run? The Triggers</a></li><li><a href="#rule-scenarios">Rule Scenarios</a></li><li><a href="#base-objects">Base Objects: Standard and Model</a></li><li><a href="#create-and-assign">Create, Assign and Test a Rule</a></li><li><a href="#worked-examples">Worked Examples</a></li><li><a href="#best-practices">Good Habits for Writing Rules</a></li><li><a href="#common-problems">Common Problems and What to Check</a></li><li><a href="#interview-questions">Interview Questions</a></li><li><a href="#faqs">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+        <!-- Article Content -->
+
+        <div class="article-content">
+
+<h2 id="what-are-business-rules">What Are Business Rules?</h2>
+
+<p>
+    Business rules add logic to Employee Central without any programming. Instead of asking a developer to change
+    the system, a consultant writes a small rule that says: <em>when this happens, and this condition is true, do that</em>.
+    Rules are used all over SAP SuccessFactors, not only in Employee Central. In Employee Central Core they automate things
+    such as:
+</p>
+
+<ul>
+    <li>filling in <strong>default values</strong> when a new employee is hired,</li>
+    <li><strong>validating</strong> data and showing an error or a warning before the user saves,</li>
+    <li><strong>deriving the event reason</strong> of a job change automatically,</li>
+    <li>deciding <strong>which workflow</strong> a change must go through,</li>
+    <li>creating <strong>alerts</strong>, for example before a contract or a work permit expires,</li>
+    <li>calculating values, such as the full-time equivalent (FTE).</li>
+</ul>
+
+<p>
+    Business rules are one of the most important tools of an Employee Central consultant, and one of the most common
+    topics in interviews. This article explains how a rule is built, when it runs, how to create and assign one, and how
+    to fix the usual problems. If you are new to the module, start with
+    <a href="what-is-sap-successfactors-employee-central.html">What Is SAP SuccessFactors Employee Central?</a>
+</p>
+
+
+<h2 id="anatomy-of-a-rule">The Anatomy of a Rule</h2>
+
+<p>Every rule is made of three parts:</p>
+
+<ul>
+    <li><strong>Trigger (rule event)</strong> – the user action that starts the rule, for example opening a screen or saving a page. Without a trigger the rule never runs.</li>
+    <li><strong>Condition (IF)</strong> – the test that must be true before anything happens. If you want the rule to apply every time, set the condition to <em>Always True</em>.</li>
+    <li><strong>Action (THEN)</strong> – what the system does when the condition is true. You can also add an <strong>ELSE</strong> part, which runs when the condition is not true, and <strong>Else If</strong> parts to combine several conditions in one rule.</li>
+</ul>
+
+<figure class="diagram"><svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A business rule: a trigger starts the rule, the IF condition is checked, and THEN or ELSE actions run"><title>A business rule: a trigger starts the rule, the IF condition is checked, and THEN or ELSE actions run</title><defs><marker id="mAn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0070f3"/></marker></defs><rect x="10" y="80" width="150" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="85.0" y="103.0" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Trigger</text><text x="85.0" y="120.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">a user action,</text><text x="85.0" y="137.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">e.g. clicking Save</text><line x1="160" y1="115" x2="195" y2="115" stroke="#0070f3" stroke-width="2" marker-end="url(#mAn)"/><rect x="195" y="80" width="160" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="275.0" y="103.0" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">IF</text><text x="275.0" y="120.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">the condition</text><text x="275.0" y="137.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">(or Always True)</text><line x1="355" y1="115" x2="388" y2="115" stroke="#0070f3" stroke-width="2" marker-end="url(#mAn)"/><polygon points="440,63 492,115 440,167 388,115" fill="#f0f7ff" stroke="#0070f3" stroke-width="1.5"/><text x="440" y="120" font-size="14" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">true?</text><rect x="560" y="22" width="250" height="78" rx="10" fill="#eaf3ff" stroke="#0070f3" stroke-width="1.5"/><text x="685.0" y="49.0" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">THEN</text><text x="685.0" y="66.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Set · Raise Message · Create</text><text x="685.0" y="83.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Delete · Execute · Add to</text><rect x="560" y="130" width="250" height="78" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="685.0" y="157.0" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">ELSE (optional)</text><text x="685.0" y="174.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">runs when the condition</text><text x="685.0" y="191.0" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">is not true</text><line x1="478" y1="90" x2="558" y2="62" stroke="#0070f3" stroke-width="2" marker-end="url(#mAn)"/><line x1="478" y1="140" x2="558" y2="168" stroke="#0070f3" stroke-width="2" marker-end="url(#mAn)"/><text x="500" y="70" font-size="12" font-weight="700" fill="#0070f3" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">yes</text><text x="500" y="164" font-size="12" font-weight="700" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">no</text></svg><figcaption>Figure 1: The parts of a business rule.</figcaption></figure>
+
+<p>
+    Conditions can be joined with <em>and</em> and <em>or</em>. Typical tests are: a certain value was chosen from a picklist, a field
+    contains specific text or a number above or below a limit, or a field value has changed.
+</p>
+
+<h3>The THEN actions</h3>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Action</th><th>What it does</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Set</strong></td><td>Fills a field with a value, based on other data or a fixed value.</td><td>Default the country of a new hire.</td></tr>
+        <tr><td><strong>Raise Message</strong></td><td>Shows a message to the user: information, a warning or an error.</td><td>Stop the save with an error when a required combination is missing.</td></tr>
+        <tr><td><strong>Create</strong></td><td>Creates a child object.</td><td>Add a pay component for an employee.</td></tr>
+        <tr><td><strong>Delete</strong></td><td>Removes data when the condition is met.</td><td>Remove a location-based pay component when an employee moves away.</td></tr>
+        <tr><td><strong>Execute</strong></td><td>Carries out a defined action.</td><td>Start a follow-up action after a change.</td></tr>
+        <tr><td><strong>Add to</strong></td><td>Adds items to a collection.</td><td>Assign several learning courses to a new hire with one rule.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    Not every scenario needs a THEN part. Some rules, for example rules that only decide which workflow applies, work with
+    the condition alone.
+</p>
+
+
+<h2 id="triggers">When Does a Rule Run? The Triggers</h2>
+
+<p>
+    The trigger decides <em>when</em> a rule is checked. For HRIS elements and fields there are six rule events:
+</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Trigger</th><th>Assigned at</th><th>Runs when</th><th>Use it to</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>onInit</strong></td><td>HRIS element</td><td>A hire or rehire starts in Add New Employee, or a new foundation record is created.</td><td>Set default values and field properties, such as making a field mandatory or hiding it.</td></tr>
+        <tr><td><strong>onChange</strong></td><td>Field</td><td>The user changes the value of a field.</td><td>React immediately, for example to fill other fields from the chosen value.</td></tr>
+        <tr><td><strong>onView</strong></td><td>HRIS element</td><td>The page shows transient fields.</td><td>Calculate values that are not stored, such as an employee's age.</td></tr>
+        <tr><td><strong>onSave</strong></td><td>HRIS element</td><td>The user saves the page.</td><td>Validate the entries and raise error messages.</td></tr>
+        <tr><td><strong>saveAlert</strong></td><td>HRIS element</td><td>A change to job, compensation, employment or work permit information is saved.</td><td>Create reminders for upcoming events such as a visa or contract expiry.</td></tr>
+        <tr><td><strong>onPostSave</strong></td><td>HRIS element</td><td>After the changes to an object are saved.</td><td>Trigger events for Intelligent Services.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<figure class="diagram"><svg viewBox="0 0 820 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Moments when each business rule trigger fires: onInit, onView, onChange, onSave, onPostSave and saveAlert"><title>Moments when each business rule trigger fires: onInit, onView, onChange, onSave, onPostSave and saveAlert</title><defs><marker id="mTr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0070f3"/></marker></defs><rect x="10" y="18" width="140" height="34" rx="17" fill="#0070f3"/><text x="80" y="40" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">onInit</text><rect x="10" y="78" width="140" height="66" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="80.0" y="107.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Hire screen opens</text><text x="80.0" y="124.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Add New Employee</text><line x1="80" y1="52" x2="80" y2="78" stroke="#0070f3" stroke-width="2"/><line x1="150" y1="111" x2="175" y2="111" stroke="#0070f3" stroke-width="2" marker-end="url(#mTr)"/><rect x="175" y="18" width="140" height="34" rx="17" fill="#0070f3"/><text x="245" y="40" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">onView</text><rect x="175" y="78" width="140" height="66" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="245.0" y="107.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Page is shown</text><text x="245.0" y="124.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">transient fields</text><line x1="245" y1="52" x2="245" y2="78" stroke="#0070f3" stroke-width="2"/><line x1="315" y1="111" x2="340" y2="111" stroke="#0070f3" stroke-width="2" marker-end="url(#mTr)"/><rect x="340" y="18" width="140" height="34" rx="17" fill="#0070f3"/><text x="410" y="40" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">onChange</text><rect x="340" y="78" width="140" height="66" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="410.0" y="107.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">A field changes</text><text x="410.0" y="124.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">the user edits</text><line x1="410" y1="52" x2="410" y2="78" stroke="#0070f3" stroke-width="2"/><line x1="480" y1="111" x2="505" y2="111" stroke="#0070f3" stroke-width="2" marker-end="url(#mTr)"/><rect x="505" y="18" width="140" height="34" rx="17" fill="#0070f3"/><text x="575" y="40" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">onSave</text><rect x="505" y="78" width="140" height="66" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="575.0" y="107.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">User clicks Save</text><text x="575.0" y="124.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">validation point</text><line x1="575" y1="52" x2="575" y2="78" stroke="#0070f3" stroke-width="2"/><line x1="645" y1="111" x2="670" y2="111" stroke="#0070f3" stroke-width="2" marker-end="url(#mTr)"/><rect x="670" y="18" width="140" height="34" rx="17" fill="#0070f3"/><text x="740" y="40" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">onPostSave · saveAlert</text><rect x="670" y="78" width="140" height="66" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="740.0" y="107.5" font-size="14" font-weight="700" fill="#172033" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Data is saved</text><text x="740.0" y="124.5" font-size="12" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">events and alerts</text><line x1="740" y1="52" x2="740" y2="78" stroke="#0070f3" stroke-width="2"/><text x="410" y="176" font-size="12.5" font-weight="400" fill="#687282" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">A typical user journey. Each trigger fires at its own moment.</text></svg><figcaption>Figure 2: When each trigger runs, in a typical user journey.</figcaption></figure>
+
+<div class="info-box">
+    <strong>Remember</strong>
+    <p>
+        The onView trigger cannot be used for changes made on the Add New Employee screen. For that screen use onInit, onChange or
+        onSave.
+    </p>
+</div>
+
+<h3>Which trigger for which job?</h3>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>I want to...</th><th>Use</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Fill default values as soon as the hire screen opens</td><td>onInit</td></tr>
+        <tr><td>Fill other fields when the user changes one field</td><td>onChange</td></tr>
+        <tr><td>Check the data and block a wrong save</td><td>onSave</td></tr>
+        <tr><td>Show a calculated value without storing it</td><td>onView</td></tr>
+        <tr><td>Remind users of an upcoming expiry</td><td>saveAlert</td></tr>
+        <tr><td>Do something after the data is safely saved</td><td>onPostSave</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="rule-scenarios">Rule Scenarios</h2>
+
+<p>
+    When you create a rule you first choose a <strong>rule scenario</strong>. The scenario fits the rule to a specific use case.
+    It limits which base objects and which trigger you can use, and it offers the right options in the rule editor. This is why
+    scenarios matter: they stop you from building a rule that could never work.
+</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Scenario (examples for Employee Central Core)</th><th>What it is for</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Rules for Hire/Rehire</strong></td><td>Any rule that should run in hire scenarios, for example default values or the visibility of fields.</td></tr>
+        <tr><td><strong>Trigger onInit Rules for Hire/Rehire</strong></td><td>Initialises HRIS elements in all hire and rehire processes, for old and new employments. Limited to onInit.</td></tr>
+        <tr><td><strong>Generate Employee ID for Hire/Rehire</strong></td><td>Creates an employee ID from a sequence during hire or rehire with a new employment.</td></tr>
+        <tr><td><strong>Trigger Event Reason Derivation</strong></td><td>Works out the event reason automatically for changes in job and compensation information.</td></tr>
+        <tr><td><strong>Trigger Workflows</strong></td><td>Decides which workflow approves a data change. In Manage Business Configuration it can only be assigned to onSave.</td></tr>
+        <tr><td><strong>Generate Employee Central Alerts</strong></td><td>Creates alerts for Employee Central data, for example for job information changes.</td></tr>
+        <tr><td><strong>Validate HRIS Elements</strong></td><td>Business validations and messages on HRIS elements.</td></tr>
+        <tr><td><strong>Trigger onChange / onSave / onView Rules for HRIS Elements</strong></td><td>Rules that run on field changes, on saving, or when transient fields are shown. Each scenario allows only its own trigger.</td></tr>
+        <tr><td><strong>Trigger onPostSave Events for Job Information</strong></td><td>Triggers events or alerts after job information is saved. Only onPostSave.</td></tr>
+        <tr><td><strong>Trigger Cross-Entity Rules</strong></td><td>A change in one entity sets values in another, for example job information changes that update compensation information. SAP documents a limit on how many of these you can have, so check the current limit.</td></tr>
+        <tr><td><strong>Enforce New Employment for Rehire</strong></td><td>Validates when a change in job information must lead to a new employment, for example a change of legal entity.</td></tr>
+        <tr><td><strong>Calculate Full-Time Equivalent (FTE)</strong></td><td>Calculates the FTE from job information.</td></tr>
+        <tr><td><strong>Save Changes to Foundation Objects</strong></td><td>Saves changes on foundation objects, for example defaulting the weekly hours for a location.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    The hire and rehire scenarios connect directly to
+    <a href="termination-and-rehire-old-vs-new-employment.html">termination and rehire</a>, where "Enforce New Employment for Rehire"
+    is a good example of a rule that protects a business decision.
+</p>
+
+<div class="warning-box">
+    <strong>Old rules with the Basic scenario</strong>
+    <p>
+        Rules created before application-specific scenarios existed often use the <em>Basic</em> scenario. SAP provides a way to
+        migrate them: one by one with <em>Change Scenario</em> in Configure Business Rules, or in bulk with the migration check
+        under <em>Check Tool</em>. When you inherit a system, look for these rules.
+    </p>
+</div>
+
+
+<h2 id="base-objects">Base Objects: Standard and Model</h2>
+
+<p>
+    The <strong>base object</strong> tells the rule editor which data the rule can read and change. Employee Central objects come in
+    two kinds: <em>standard</em> and <em>model</em> base objects. You must use a <strong>model</strong> base object when you want to change
+    how a field behaves. The base object also decides which triggers you can assign.
+</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Property (model base objects)</th><th>What you can do</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Required</strong></td><td>Make a field mandatory or optional (true or false).</td></tr>
+        <tr><td><strong>Visibility</strong></td><td>Show a field as None, Edit or View.</td></tr>
+        <tr><td><strong>Value</strong></td><td>Set or compare the value of a field, together with field properties.</td></tr>
+        <tr><td><strong>Previous Value</strong></td><td>Compare the old value with the new one, for example to react only when a value really changed.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    The <em>Previous Value</em> property is very useful. To detect any change to the FTE, for example, you can test that
+    <code>FTE.Value</code> is not equal to <code>FTE.Previous Value</code>.
+</p>
+
+
+<h2 id="create-and-assign">Create, Assign and Test a Rule</h2>
+
+<p>
+    A rule does nothing until it is <strong>assigned</strong>. Creating and assigning are two separate steps in two different tools.
+</p>
+
+<h3>Step 1: Create the rule in Configure Business Rules</h3>
+<ol>
+    <li>In Admin Center, open <strong>Configure Business Rules</strong>.</li>
+    <li>Choose <strong>Create New Rule</strong> and select the rule <strong>scenario</strong> that fits your use case.</li>
+    <li>Enter a <strong>rule name</strong> and a <strong>rule ID</strong>. Use a clear naming pattern, because you will search for these later.</li>
+    <li>Build the <strong>IF</strong> condition (or choose <em>Always True</em>), then the <strong>THEN</strong> actions, and an <strong>ELSE</strong> if you need one.</li>
+    <li>Add each <strong>Set</strong> as its own expression. The order of the expressions matters, and text values are case sensitive.</li>
+    <li><strong>Save</strong> the rule.</li>
+</ol>
+
+<h3>Step 2: Assign the rule in Manage Business Configuration</h3>
+<ol>
+    <li>Open <strong>Manage Business Configuration</strong> and select the HRIS element or field that should trigger the rule.</li>
+    <li>In the trigger rules area choose the <strong>base object</strong>, the <strong>event type</strong> (for example onInit) and the <strong>rule</strong>.</li>
+    <li><strong>Save</strong> the change and confirm the data model update.</li>
+</ol>
+
+<h3>Step 3: Test in the screen</h3>
+<p>
+    Open the screen where the rule should act, for example <em>Add New Employee</em> for an onInit rule, and check the result. Test the
+    positive case, the negative case and at least one unusual case.
+</p>
+
+
+<h2 id="worked-examples">Worked Examples</h2>
+
+<p>
+    These examples show the pattern. Field and object names depend on your own data model, so adapt them.
+</p>
+
+<h3>Example 1: Default values on hire (onInit)</h3>
+
+<p>
+    <strong>Goal:</strong> most new hires of a company are in one country and use the same primary national ID type, so the admin should not
+    have to select it every time.
+</p>
+
+<ul>
+    <li><strong>Scenario:</strong> Trigger onInit Rules for Hire/Rehire</li>
+    <li><strong>Base object:</strong> Employee Information Model</li>
+    <li><strong>IF:</strong> Always True</li>
+    <li><strong>THEN:</strong> Set the national ID country, then Is Primary, then the card type to the wanted values (one Set per field, in this order)</li>
+    <li><strong>Assign:</strong> to the national ID HRIS element with event type onInit</li>
+</ul>
+
+<h3>Example 2: Validate before saving (onSave)</h3>
+
+<p>
+    <strong>Goal:</strong> a contractor must always have a contract end date.
+</p>
+
+<pre><code>IF   Employee Class = Contractor
+ AND Contract End Date is empty
+THEN Raise Message (Error): "Please enter a contract end date for contractors."</code></pre>
+
+<p>
+    Scenario: Trigger onSave Rules for HRIS Elements. Assign to the job information element with event type onSave. The error message stops
+    the save until the user fixes the entry.
+</p>
+
+<h3>Example 3: Fill fields when another field changes (onChange)</h3>
+
+<p>
+    <strong>Goal:</strong> when the user selects a job classification, other job information fields should be filled from that classification
+    record, so people do not type them by hand.
+</p>
+
+<ul>
+    <li><strong>Scenario:</strong> Trigger onChange Rules for HRIS Elements</li>
+    <li><strong>IF:</strong> the job classification field has a value</li>
+    <li><strong>THEN:</strong> Set the related job information fields from the job classification record</li>
+    <li><strong>Assign:</strong> to the job classification field with event type onChange (onChange is assigned at field level only)</li>
+</ul>
+
+
+<h2 id="best-practices">Good Habits for Writing Rules</h2>
+
+<ul>
+    <li><strong>Use a naming pattern.</strong> For example start the ID with the trigger and the area: <code>INIT_NATID_DEFAULT</code>, <code>SAVE_CONTRACT_END_DATE</code>, <code>CHG_JOBCLASS_FIELDS</code>.</li>
+    <li><strong>One purpose per rule.</strong> Small rules are easier to test and to change.</li>
+    <li><strong>Write a description.</strong> The next consultant should understand the rule without reading every condition.</li>
+    <li><strong>Be careful with Always True.</strong> It is right for defaults and wrong for validations, because the message would appear every time.</li>
+    <li><strong>Mind the order of Set statements.</strong> Later statements can depend on earlier ones.</li>
+    <li><strong>Check the text values.</strong> Values are case sensitive.</li>
+    <li><strong>Test in a non-production system first,</strong> with different countries, legal entities and employee types.</li>
+    <li><strong>Keep a list of assignments.</strong> A rule can exist and still not run, because nobody assigned it. A simple table of rule, trigger and element saves hours of searching.</li>
+</ul>
+
+
+<h2 id="common-problems">Common Problems and What to Check</h2>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>Problem</th><th>Usual cause</th><th>What to check</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>The rule never runs</td><td>It was created but not assigned, or assigned to the wrong element or trigger.</td><td>Manage Business Configuration: element, base object, event type and rule.</td></tr>
+        <tr><td>The rule cannot be assigned</td><td>The scenario or base object does not allow that trigger.</td><td>Check the scenario limits, for example onPostSave-only or onSave-only scenarios.</td></tr>
+        <tr><td>Field properties (required, visible) do not change</td><td>A standard base object was used.</td><td>Use the model base object.</td></tr>
+        <tr><td>An onView rule does nothing on the hire screen</td><td>onView cannot be used on Add New Employee.</td><td>Use onInit, onChange or onSave there.</td></tr>
+        <tr><td>A value is not set</td><td>A wrong order of Set statements, or a text value with the wrong case.</td><td>Compare the values and the order with the picklist or the field.</td></tr>
+        <tr><td>An error message appears for everyone</td><td>The condition is too broad, or Always True was used.</td><td>Narrow the IF condition.</td></tr>
+        <tr><td>The rule works for one country but not another</td><td>The conditions or the assignment do not cover the other case.</td><td>Test with data from every country in scope.</td></tr>
+    </tbody>
+</table>
+</div>
+
+
+<h2 id="interview-questions">Interview Questions</h2>
+
+<h3>1. What are business rules in Employee Central?</h3>
+<p>
+    They add application logic without programming. A rule has a trigger, an IF condition, and THEN (and optionally ELSE)
+    actions. They are used for defaults, validations, event reason derivation, workflows and alerts.
+</p>
+
+<h3>2. What are the rule event types for HRIS elements?</h3>
+<p>
+    onInit, onChange, onView, onSave, saveAlert and onPostSave.
+</p>
+
+<h3>3. What is the difference between onInit and onSave?</h3>
+<p>
+    onInit runs when a hire starts or a new foundation record is created, and is used for defaults and field properties. onSave runs when the
+    page is saved, and is used for validation.
+</p>
+
+<h3>4. Which base object do you need to make a field mandatory by rule?</h3>
+<p>
+    A model base object. Standard base objects cannot change field properties.
+</p>
+
+<h3>5. What is a rule scenario?</h3>
+<p>
+    A scenario fits the rule to a use case. It limits the base objects and triggers, and offers the right options in the editor.
+</p>
+
+<h3>6. A rule exists but does not work. What do you check?</h3>
+<p>
+    First whether it is assigned in Manage Business Configuration, to the correct HRIS element, base object and event type. Then the
+    scenario, the IF condition, the order of Set statements and the case of text values.
+</p>
+
+<h3>7. How do you detect that a field value changed?</h3>
+<p>
+    Compare the field value with its previous value in the condition, for example FTE value is not equal to FTE previous value.
+</p>
+
+<h3>8. What is Always True?</h3>
+<p>
+    A condition that is always met. It is used when a rule should act every time it is triggered, for example to set defaults.
+</p>
+
+
+<h2 id="faqs">Frequently Asked Questions</h2>
+
+<h3>Do I need to code to write business rules?</h3>
+<p>
+    No. Rules are built in an editor with conditions and actions. Understanding the data model and the triggers is more important than
+    technical skills.
+</p>
+
+<h3>Can business rules be used outside Employee Central?</h3>
+<p>
+    Yes. Business rules are used in many SAP SuccessFactors solutions. In Employee Central there are many scenarios designed for
+    its data and processes.
+</p>
+
+<h3>What is the most common mistake?</h3>
+<p>
+    Creating a rule and forgetting to assign it, or assigning it to the wrong trigger. Always check the assignment before you debug the logic.
+</p>
+
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>
+    A business rule is a trigger, a condition and an action. Choose the right scenario and base object, assign the rule to the right element and
+    trigger, and test it with several cases. If you remember that "created" is not the same as "assigned", most rule problems become easy to solve.
+    Workflows and event reasons, which also use rules to decide who approves a change and which event reason applies, are the natural
+    topics to study next.
+</p>
+
+
+            <div class="author-box">
+
+                <strong>
+                    SAPwithSAI
+                </strong>
+
+                <p>
+                    Practical SAP SuccessFactors Employee Central and
+                    SAP CPI learning for consultants.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <div class="logo">
+                SAPwith<span>SAI</span>
+            </div>
+
+            <p>
+                Learn SAP. Build your expertise.
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                © 2026 SAPwithSAI. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+<button
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top">
+
+    ↑
+
+</button>
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / documentHeight) * 100;
+
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
