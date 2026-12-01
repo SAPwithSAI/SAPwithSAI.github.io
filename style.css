@@ -2062,3 +2062,32 @@ html[data-theme="dark"] { color-scheme: dark; }
         margin-left: 28px;
     }
 }
+
+@media (max-width: 800px) {
+
+    .navbar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .navbar .logo {
+        margin-right: auto;
+    }
+
+    .navbar .theme-toggle {
+        display: inline-flex;
+        order: 2;
+        width: 38px;
+        height: 38px;
+        margin: 0 10px 0 0;
+    }
+
+    .navbar .menu-toggle {
+        order: 3;
+    }
+
+    .navbar .nav-links {
+        order: 4;
+    }
+}
