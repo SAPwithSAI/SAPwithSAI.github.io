@@ -204,7 +204,7 @@ const articles = [
 
         readTime: "8 min read",
 
-        featured: true
+        featured: false
     },
 
 
@@ -274,7 +274,7 @@ const articles = [
 
     readTime: "7 min read",
 
-    featured: false,
+    featured: true,
 
     url:
         "articles/employee-central/what-is-cloud.html"
