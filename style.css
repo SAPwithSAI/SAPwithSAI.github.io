@@ -1696,3 +1696,130 @@ a.logo:hover {
         transition: none;
     }
 }
+
+
+/* ========================================
+   Employee Central: Learning Path
+======================================== */
+
+.learning-path {
+    max-width: 1200px;
+    margin: auto;
+    padding: 48px 30px 8px;
+}
+
+.lp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.lp-card {
+    --accent: #0070f3;
+    --tint: #f0f7ff;
+    background: var(--tint);
+    border: 1px solid var(--accent);
+    border-top-width: 4px;
+    border-radius: 12px;
+    padding: 26px 22px;
+}
+
+.lp-blue   { --accent: #2563eb; --tint: #f0f5ff; }
+.lp-teal   { --accent: #0891b2; --tint: #eefafd; }
+.lp-green  { --accent: #059669; --tint: #eefbf5; }
+.lp-orange { --accent: #d97706; --tint: #fff7ec; }
+.lp-pink   { --accent: #db2777; --tint: #fff1f7; }
+
+.lp-phase {
+    display: block;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.lp-card h3 {
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 4px 0 18px;
+    color: #172033;
+}
+
+.lp-card ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.lp-card li,
+.lp-card li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lp-card li {
+    background: #ffffff;
+    border: 1px solid #e5e8ed;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #172033;
+}
+
+.lp-card li:has(> a) {
+    padding: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp-card li:has(> a):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(23, 32, 51, 0.08);
+}
+
+.lp-card li > a {
+    flex: 1;
+    padding: 12px 14px;
+    color: #172033;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.lp-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.lp-title {
+    flex: 1;
+}
+
+.lp-go {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.lp-soon {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a93a3;
+}
+
+@media (max-width: 1000px) {
+    .lp-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .learning-path {
+        padding: 36px 20px 0;
+    }
+
+    .lp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
