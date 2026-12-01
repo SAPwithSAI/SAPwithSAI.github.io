@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>What Is Cloud? Cloud Basics for SAP SuccessFactors Beginners | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn what cloud computing is, how SaaS and multi-tenant software work, and why SAP SuccessFactors Employee Central is a cloud solution. A beginner-friendly guide with real project examples.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/what-is-cloud.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="What Is Cloud? Cloud Basics for SAP SuccessFactors Beginners | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn what cloud computing is, how SaaS and multi-tenant software work, and why SAP SuccessFactors Employee Central is a cloud solution.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/what-is-cloud.html">
+
+    <link rel="stylesheet" href="../../style.css">
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "What Is Cloud? Cloud Basics for SAP SuccessFactors Beginners",
+        "description": "Learn what cloud computing is, how SaaS and multi-tenant software work, and why SAP SuccessFactors Employee Central is a cloud solution.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/what-is-cloud.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>What Is Cloud?</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>What Is Cloud? Cloud Basics for SAP SuccessFactors Beginners</h1>
+
+            <p class="article-intro">
+                Before learning Employee Central, you need to understand what
+                "cloud" really means. This guide explains cloud computing in
+                plain words and shows how it affects the way SAP SuccessFactors
+                is delivered, updated and supported.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>7 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-cloud">What is Cloud?</a></li>
+                <li><a href="#on-premise-vs-cloud">On-Premise vs Cloud</a></li>
+                <li><a href="#service-models">IaaS, PaaS and SaaS</a></li>
+                <li><a href="#multi-tenant">Multi-Tenant Architecture</a></li>
+                <li><a href="#successfactors-cloud">SAP SuccessFactors as a Cloud Solution</a></li>
+                <li><a href="#releases">Release Cycles and Updates</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                SAP SuccessFactors is a cloud solution. That single fact
+                explains many things you will see in projects: why there is no
+                software to install, why updates arrive on a fixed schedule,
+                and why consultants configure the system instead of changing
+                its code.
+            </p>
+
+            <p>
+                This is the first article in our Employee Central learning
+                path. If you have not read it yet, you may also like
+                <a href="what-is-sap-and-successfactors.html">What Is SAP and
+                What Is SAP SuccessFactors?</a>
+            </p>
+
+
+            <h2 id="what-is-cloud">What is Cloud?</h2>
+
+            <p>
+                Cloud computing means using computing resources such as
+                servers, storage, databases and software over the internet,
+                instead of owning and running them in your own office or data
+                center. A provider owns and maintains the infrastructure, and
+                you pay to use it.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    Cloud means the software and the servers it runs on are
+                    managed by a provider, and you access them through a web
+                    browser.
+                </p>
+            </div>
+
+            <p>
+                A simple comparison is electricity. You do not build a power
+                plant at home. You plug in, use what you need and pay for it.
+                Cloud works in a similar way for IT.
+            </p>
+
+
+            <h2 id="on-premise-vs-cloud">On-Premise vs Cloud</h2>
+
+            <h3>On-Premise</h3>
+
+            <p>
+                The company buys the software, installs it on its own
+                servers and employs a team to maintain it. The company
+                decides when to upgrade, but it also carries the cost of
+                hardware, security, backups and upgrade projects.
+            </p>
+
+            <h3>Cloud</h3>
+
+            <p>
+                The provider hosts and maintains the system. The company
+                logs in through the internet and focuses on configuring the
+                solution for its business. Upgrades, backups and
+                infrastructure are the provider's responsibility.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    In an on-premise project, much of the work is technical
+                    installation and custom development. In a cloud project,
+                    most of the work is configuration, data migration and
+                    process design.
+                </p>
+            </div>
+
+
+            <h2 id="service-models">IaaS, PaaS and SaaS</h2>
+
+            <p>
+                Cloud services are usually grouped into three models. You do
+                not need to memorise every detail, but you should be able to
+                tell them apart in an interview.
+            </p>
+
+            <h3>IaaS (Infrastructure as a Service)</h3>
+
+            <p>
+                The provider gives you virtual servers, storage and networks.
+                You install and manage everything above that yourself.
+                Example: renting virtual machines.
+            </p>
+
+            <h3>PaaS (Platform as a Service)</h3>
+
+            <p>
+                The provider gives you a platform to build and run your own
+                applications, without managing the servers. Example: SAP
+                Business Technology Platform (BTP), which is where SAP CPI
+                runs.
+            </p>
+
+            <h3>SaaS (Software as a Service)</h3>
+
+            <p>
+                The provider gives you a complete, ready-to-use application.
+                You only configure it and use it. Example: SAP SuccessFactors
+                Employee Central.
+            </p>
+
+
+            <h2 id="multi-tenant">Multi-Tenant Architecture</h2>
+
+            <p>
+                Most SaaS products, including SAP SuccessFactors, are built on
+                a multi-tenant model. Many customers share the same core
+                software, but each customer's data and configuration are kept
+                separate and secure.
+            </p>
+
+            <p>
+                Think of an apartment building. Everyone shares the same
+                building, but each family has its own locked home. The
+                landlord maintains the structure for everyone at once.
+            </p>
+
+            <p>
+                This is why every customer receives the same software update
+                at the same time, and why you cannot freely modify the
+                underlying code. You extend and adjust the system through
+                configuration tools provided by the vendor.
+            </p>
+
+
+            <h2 id="successfactors-cloud">SAP SuccessFactors as a Cloud Solution</h2>
+
+            <p>
+                SAP SuccessFactors is delivered as SaaS. Your company receives
+                one or more systems, called instances, and users simply open
+                them in a browser. SAP hosts the instances in its data centers,
+                and the customer is assigned a data center that suits its
+                region.
+            </p>
+
+            <p>
+                A typical customer has separate instances for different
+                purposes, for example:
+            </p>
+
+            <ul>
+                <li><strong>Test or sandbox instance:</strong> used to configure, test and train users safely.</li>
+                <li><strong>Preview instance:</strong> used to try upcoming SAP releases before they reach production.</li>
+                <li><strong>Production instance:</strong> the live system used by real employees and HR.</li>
+            </ul>
+
+            <p>
+                Configuration is normally built and tested in a non-production
+                instance first, and only then moved to production.
+            </p>
+
+
+            <h2 id="releases">Release Cycles and Updates</h2>
+
+            <p>
+                SAP SuccessFactors follows a fixed release schedule, with two
+                major releases a year, commonly called 1H and 2H. New features
+                appear in all customer systems according to SAP's schedule, and
+                SAP publishes release information in advance.
+            </p>
+
+            <p>
+                Customers normally get a preview period to test the new
+                release before it goes live in production. Some new features
+                are switched on automatically, while others need to be enabled
+                or configured by the customer.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    Always check the "What's New" information for each release.
+                    A feature that suddenly behaves differently after an
+                    update is often explained there.
+                </p>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Imagine a manufacturing company called Sunrise Manufacturing,
+                with plants in India and the United States. In the past, it
+                ran an on-premise HR system. Each upgrade took months, needed
+                a project team and cost a large amount of money.
+            </p>
+
+            <p>
+                After moving to SAP SuccessFactors Employee Central, the HR
+                team in both countries opens the same system in a browser.
+                There are no servers to maintain. When a new release arrives,
+                the team tests it in the preview instance, then lets it go
+                live in production.
+            </p>
+
+            <p>
+                We will use Sunrise Manufacturing as the running example
+                throughout this learning path.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Configuration, Not Customization</h3>
+
+            <p>
+                Because the code is shared by all customers, you solve
+                requirements with the tools SAP provides, such as business
+                rules, MDF and role-based permissions, rather than custom
+                code.
+            </p>
+
+            <h3>Environment Strategy</h3>
+
+            <p>
+                Always know which instance you are working in. Making a
+                change in the wrong instance is one of the most common
+                project errors.
+            </p>
+
+            <h3>Release Awareness</h3>
+
+            <p>
+                Plan testing around release dates, and review release notes
+                before every major update.
+            </p>
+
+            <h3>Data Privacy and Security</h3>
+
+            <p>
+                Employee data is sensitive. Understand who can access what,
+                and where the data is hosted, as this often matters to the
+                client's legal and security teams.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Treating a cloud project like an on-premise project and asking for custom code.</li>
+                <li>Configuring directly in production instead of using a test instance first.</li>
+                <li>Ignoring release notes and being surprised by changed behaviour.</li>
+                <li>Confusing SaaS (Employee Central) with PaaS (SAP BTP).</li>
+                <li>Assuming every customer can have a different software version.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Cloud Interview Questions</h2>
+
+            <h3>What is cloud computing?</h3>
+
+            <p>
+                Cloud computing is the delivery of computing resources and
+                software over the internet, where the provider manages the
+                infrastructure and the customer uses the service.
+            </p>
+
+            <h3>What is the difference between on-premise and cloud?</h3>
+
+            <p>
+                On-premise software is installed and maintained by the
+                company on its own servers. Cloud software is hosted and
+                maintained by the provider and accessed through the internet.
+            </p>
+
+            <h3>Is SAP SuccessFactors SaaS, PaaS or IaaS?</h3>
+
+            <p>
+                SAP SuccessFactors is SaaS, a complete application delivered
+                over the cloud.
+            </p>
+
+            <h3>What is multi-tenancy?</h3>
+
+            <p>
+                Multi-tenancy means many customers share the same core
+                software while their data and configuration remain separate.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Do I need to install SAP SuccessFactors?</h3>
+
+            <p>
+                No. It runs in the cloud and users access it through a web
+                browser.
+            </p>
+
+            <h3>Can we delay an SAP SuccessFactors release?</h3>
+
+            <p>
+                Releases follow SAP's schedule for all customers. Customers
+                get time to test in preview, and some features can be
+                enabled when the customer is ready.
+            </p>
+
+            <h3>Who is responsible for backups and servers?</h3>
+
+            <p>
+                In a SaaS model, the provider manages the infrastructure,
+                while the customer is responsible for its own configuration
+                and data quality.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Cloud means the provider runs the infrastructure and the
+                customer focuses on the business. SAP SuccessFactors is a SaaS
+                solution built on a multi-tenant model, with fixed release
+                cycles and separate instances for testing and production.
+            </p>
+
+            <p>
+                Understanding this foundation makes everything else easier,
+                from configuration to testing and release planning.
+            </p>
+
+            <div class="info-box">
+                <strong>Next in the series</strong>
+                <p>
+                    Continue with
+                    <a href="successfactors-bizx-methodology.html">SuccessFactors BizX Methodology</a>,
+                    where we look at how the platform is organised.
+                </p>
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
