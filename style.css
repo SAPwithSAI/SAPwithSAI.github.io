@@ -1724,11 +1724,11 @@ a.logo:hover {
     padding: 26px 22px;
 }
 
-.lp-blue   { --accent: #2563eb; --tint: #f0f5ff; }
-.lp-teal   { --accent: #0891b2; --tint: #eefafd; }
-.lp-green  { --accent: #059669; --tint: #eefbf5; }
-.lp-orange { --accent: #d97706; --tint: #fff7ec; }
-.lp-pink   { --accent: #db2777; --tint: #fff1f7; }
+.lp-blue,
+.lp-teal,
+.lp-green,
+.lp-orange,
+.lp-pink { --accent: #0070f3; --tint: #f0f7ff; }
 
 .lp-phase {
     display: block;
