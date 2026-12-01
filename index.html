@@ -457,5 +457,81 @@
 
 </script>
 <script src="js/articles.js"></script>
+
+<script>
+
+    /* Gentle fade-up animation when sections scroll into view */
+
+    (function () {
+
+        var reduce = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!("IntersectionObserver" in window) || reduce) {
+            return;
+        }
+
+        document.documentElement.classList.add("js-reveal");
+
+        var selectors = [
+            ".categories .section-heading",
+            ".categories .category-card",
+            ".featured-content",
+            ".articles .section-heading",
+            ".articles .article-card"
+        ];
+
+        var items = [];
+
+        selectors.forEach(function (selector) {
+
+            document.querySelectorAll(selector).forEach(function (el, index) {
+                el.classList.add("reveal");
+                el.style.setProperty("--reveal-delay", (index % 3) * 90 + "ms");
+                items.push(el);
+            });
+
+        });
+
+        function show(el) {
+
+            el.classList.add("is-visible");
+
+            /* after the animation, give the element its normal behaviour back */
+            setTimeout(function () {
+                el.classList.remove("reveal", "is-visible");
+                el.style.removeProperty("--reveal-delay");
+            }, 1200);
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    observer.unobserve(entry.target);
+                    show(entry.target);
+                }
+
+            });
+
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+        items.forEach(function (el) {
+            observer.observe(el);
+        });
+
+        /* safety net: never leave content hidden */
+        setTimeout(function () {
+            items.forEach(function (el) {
+                if (el.classList.contains("reveal") && !el.classList.contains("is-visible")) {
+                    show(el);
+                }
+            });
+        }, 6000);
+
+    })();
+
+</script>
 </body>
 </html>
