@@ -1823,3 +1823,49 @@ a.logo:hover {
     }
 }
 
+/* ========================================
+   Blue glow border on hover / focus / tap
+======================================== */
+
+.category-card,
+.article-card,
+.lp-card,
+.lp-card li:has(> a) {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.category-card:hover,
+.category-card:focus-within,
+.category-card:active,
+.article-card:hover,
+.article-card:focus-within,
+.article-card:active,
+.lp-card:hover,
+.lp-card:focus-within,
+.lp-card:active {
+    border-color: #0070f3;
+    box-shadow:
+        0 0 0 1px #0070f3,
+        0 0 22px rgba(0, 112, 243, 0.35),
+        0 10px 30px rgba(23, 32, 51, 0.08);
+}
+
+/* linked article rows inside the Learning Path cards */
+.lp-card li:has(> a):hover,
+.lp-card li:has(> a):focus-within,
+.lp-card li:has(> a):active {
+    border-color: #0070f3;
+    box-shadow:
+        0 0 0 1px #0070f3,
+        0 0 16px rgba(0, 112, 243, 0.3);
+}
+
+/* remove the grey flash when tapping on phones */
+.category-card,
+.article-card,
+.lp-card {
+    -webkit-tap-highlight-color: transparent;
+}
