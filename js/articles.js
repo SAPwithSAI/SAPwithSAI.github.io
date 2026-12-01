@@ -260,7 +260,25 @@ const articles = [
 
     url:
         "articles/employee-central/what-is-sap-successfactors-employee-central.html"
-}
+    },
+
+    {
+    title: "What Is Cloud? Cloud Basics for SAP SuccessFactors Beginners",
+
+    description:
+        "Learn what cloud computing is, how SaaS and multi-tenant software work, and why SAP SuccessFactors Employee Central is a cloud solution.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "7 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/what-is-cloud.html"
+},
 
 ];
 
