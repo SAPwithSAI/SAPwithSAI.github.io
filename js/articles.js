@@ -1,4 +1,22 @@
 const articles = [
+    
+    {
+    title: "SAP SuccessFactors BizX Explained: Platform and Implementation Methodology",
+
+    description:
+        "Understand what BizX means in SAP SuccessFactors, how the shared platform works, and the implementation methodology used in Employee Central projects.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "8 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/successfactors-bizx-methodology.html"
+},
 
     {
         title: "Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples",
