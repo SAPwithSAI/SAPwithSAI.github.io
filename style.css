@@ -2046,3 +2046,19 @@ html[data-theme="dark"] { color-scheme: dark; }
     background: #1e2a3f;
     color: #ffffff;
 }
+
+/* Keep the theme toggle right next to the nav links (desktop) */
+@media (min-width: 801px) {
+
+    .navbar {
+        justify-content: flex-start;
+    }
+
+    .navbar .logo {
+        margin-right: auto;
+    }
+
+    .navbar .theme-toggle {
+        margin-left: 28px;
+    }
+}
