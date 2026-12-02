@@ -1,15 +1,15 @@
 const articles = [
     {
-    title: "SAP SuccessFactors Home Page Tour: Tiles, Menus, Action Search and Admin Center",
+    title: "SAP SuccessFactors Home Page Tour: Quick Actions, Needs Attention and Admin Center",
 
     description:
-        "A beginner's tour of the SAP SuccessFactors home page: tiles, the Home menu, Action Search, Admin Center and the profile menu, with practical tips for Employee Central consultants.",
+        "A beginner's tour of the latest SAP SuccessFactors home page: quick actions, quick links, the Needs Attention section, Organizational Updates, personalization, Action Search and Admin Center.",
 
     category: "Employee Central",
 
     date: "December 2026",
 
-    readTime: "8 min read",
+    readTime: "9 min read",
 
     featured: false,
 
