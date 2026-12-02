@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAP SuccessFactors Terminology: Key Terms Every Beginner Must Know | SAPwithSAI</title>
+
+    <meta name="description"
+        content="A beginner-friendly glossary of SAP SuccessFactors Employee Central terms: instance, foundation objects, effective dating, MDF, picklists, RBP, business rules and more, with simple examples.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/successfactors-terminology.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="SAP SuccessFactors Terminology: Key Terms Every Beginner Must Know | SAPwithSAI">
+    <meta property="og:description"
+        content="A beginner-friendly glossary of SAP SuccessFactors Employee Central terms with simple examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/successfactors-terminology.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "SAP SuccessFactors Terminology: Key Terms Every Beginner Must Know",
+        "description": "A beginner-friendly glossary of SAP SuccessFactors Employee Central terms with simple examples.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/successfactors-terminology.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>SuccessFactors Terminology</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>SAP SuccessFactors Terminology: Key Terms Every Beginner Must Know</h1>
+
+            <p class="article-intro">
+                Every SuccessFactors project, interview and support ticket uses
+                the same vocabulary. This glossary explains the most important
+                Employee Central terms in plain words, each with a simple
+                example you can remember.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>9 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#platform-terms">Platform Terms</a></li>
+                <li><a href="#organization-terms">Organization Structure Terms</a></li>
+                <li><a href="#employee-data-terms">Employee Data Terms</a></li>
+                <li><a href="#configuration-terms">Configuration Terms</a></li>
+                <li><a href="#process-security-terms">Process and Security Terms</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                So far in this series we have seen
+                <a href="what-is-cloud.html">what cloud means</a> and how the
+                <a href="successfactors-bizx-methodology.html">SuccessFactors
+                platform and project methodology</a> work. Before going into
+                screens and configuration, you need the vocabulary.
+            </p>
+
+            <p>
+                Do not try to memorise this page in one go. Read it once,
+                then come back whenever a term in a later article is unclear.
+            </p>
+
+
+            <h2 id="platform-terms">Platform Terms</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Meaning</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Instance</strong></td>
+                            <td>One complete SuccessFactors system for a customer, such as a test or production system.</td>
+                            <td>Sunrise has a test instance and a production instance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Company ID</strong></td>
+                            <td>The unique code that identifies a customer's instance, entered when logging in.</td>
+                            <td>SUNRISEPRD for production, SUNRISETST for test.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Admin Center</strong></td>
+                            <td>The main area where administrators and consultants configure the system.</td>
+                            <td>Opening Manage Data or Import and Export Data from Admin Center.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Provisioning</strong></td>
+                            <td>A back-end area used by SAP and partners for system-level settings. Customers typically do not have direct access.</td>
+                            <td>Enabling a major feature at system level.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Release (1H / 2H)</strong></td>
+                            <td>SAP's twice-yearly update that adds new features to all customers.</td>
+                            <td>Testing the new release in preview before go-live.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="organization-terms">Organization Structure Terms</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Meaning</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Foundation Object (FO)</strong></td>
+                            <td>A basic building block of the company structure that employee records point to.</td>
+                            <td>Company, Business Unit, Division, Department, Location, Cost Center.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Legal Entity (Company)</strong></td>
+                            <td>The legal company that employs people.</td>
+                            <td>Sunrise Manufacturing India Pvt Ltd and Sunrise Manufacturing Inc. (US).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Job Classification</strong></td>
+                            <td>A definition of a job type, used to describe the role an employee does.</td>
+                            <td>Production Supervisor.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Position</strong></td>
+                            <td>A seat in the organization that exists whether or not someone sits in it.</td>
+                            <td>Plant Manager, Pune, currently vacant.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <strong>Remember</strong>
+                <p>
+                    A job describes what is done. A position is a specific
+                    seat in the organization. Many positions can share the
+                    same job.
+                </p>
+            </div>
+
+
+            <h2 id="employee-data-terms">Employee Data Terms</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Meaning</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Person Information</strong></td>
+                            <td>Data about the person as an individual, which stays the same across jobs.</td>
+                            <td>Name, date of birth, address.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Employment Information</strong></td>
+                            <td>Data about the person's employment with the company.</td>
+                            <td>Hire date, job, manager, department, location.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Job Information</strong></td>
+                            <td>The part of employment data that describes the job and where it sits in the organization.</td>
+                            <td>Job title, department, manager, pay grade.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compensation Information</strong></td>
+                            <td>Pay-related data of the employee.</td>
+                            <td>Base salary and pay components.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Effective Dating</strong></td>
+                            <td>Keeping the history of changes by recording the date from which each change is valid.</td>
+                            <td>Promotion effective 1 April, with the earlier record kept.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Event and Event Reason</strong></td>
+                            <td>The type of change (event) and why it happened (reason).</td>
+                            <td>Event: Hire. Reason: New Hire.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Effective dating is so important that it has its own article:
+                <a href="effective-dating.html">Effective Dating in Employee
+                Central</a>.
+            </p>
+
+            <h3>Different kinds of IDs</h3>
+
+            <p>
+                Beginners often get confused by the different identifiers.
+                In simple terms, the <strong>user ID</strong> is what the
+                person uses to log in and identifies one employment, while the
+                <strong>person ID</strong> identifies the individual as a
+                person. One person can have more than one employment, which
+                is why both exist. Exact field names can vary by
+                configuration, so check your own instance.
+            </p>
+
+
+            <h2 id="configuration-terms">Configuration Terms</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Meaning</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Data Model</strong></td>
+                            <td>The definition of which fields and objects exist, usually maintained as XML.</td>
+                            <td>Adding a custom field to Job Information.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Picklist</strong></td>
+                            <td>A fixed list of values users choose from, instead of typing.</td>
+                            <td>Gender, Marital Status, Employee Class.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MDF (Metadata Framework)</strong></td>
+                            <td>A tool to create custom objects and data without programming.</td>
+                            <td>A custom object for company assets given to employees.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Generic Object (GO)</strong></td>
+                            <td>An object created with MDF, as opposed to a built-in one.</td>
+                            <td>Cost Center is set up as a generic object.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Business Rule</strong></td>
+                            <td>An automated rule that sets values, validates data or triggers actions when a condition is met.</td>
+                            <td>If country is India, set the notice period automatically.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="process-security-terms">Process and Security Terms</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Meaning</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Workflow</strong></td>
+                            <td>An approval route a change must follow before it is saved.</td>
+                            <td>A transfer needs manager and HR approval.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RBP (Role-Based Permissions)</strong></td>
+                            <td>The security model that decides who can see and do what.</td>
+                            <td>HR admins edit salary, managers only see their team.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Permission Group</strong></td>
+                            <td>A set of users, or a target population, that a permission applies to.</td>
+                            <td>All employees in the India plant.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Proxy</strong></td>
+                            <td>Allowing one user to act on behalf of another.</td>
+                            <td>An HR assistant updates data for a manager on leave.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Integration Center</strong></td>
+                            <td>A tool to build data exchanges between SuccessFactors and other systems.</td>
+                            <td>Sending a daily employee file to payroll.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Let us see these terms in one story at Sunrise Manufacturing.
+            </p>
+
+            <p>
+                Priya joins the Pune plant as a Production Supervisor. HR
+                creates her record in the <strong>production instance</strong>
+                using the <strong>Hire event</strong> with reason New Hire.
+                Her <strong>Person Information</strong> holds her name and
+                address, while her <strong>Employment Information</strong>
+                holds her hire date. Her <strong>Job Information</strong>
+                points to the <strong>foundation objects</strong> Department:
+                Production, Location: Pune and Cost Center: Plant Operations.
+            </p>
+
+            <p>
+                A <strong>picklist</strong> supplies the value for her
+                employee class, and a <strong>business rule</strong> sets her
+                notice period automatically. Six months later, she is
+                promoted. The change is <strong>effective dated</strong> from
+                1 October, a <strong>workflow</strong> sends it to HR for
+                approval, and <strong>RBP</strong> ensures only authorised
+                people can see her new salary.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Use the Exact Words</h3>
+
+            <p>
+                Say "foundation object" when you mean a foundation object,
+                not "master data". Precise language prevents design mistakes
+                and builds trust with the client.
+            </p>
+
+            <h3>Check Names in the Instance</h3>
+
+            <p>
+                Field labels can be renamed through configuration. The
+                term in this article may appear slightly differently in your
+                client's system.
+            </p>
+
+            <h3>Build a Project Glossary</h3>
+
+            <p>
+                Keep a short glossary for the client, since HR and IT teams
+                often use different words for the same thing.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Mixing up a job classification with a position.</li>
+                <li>Treating person data and employment data as the same thing.</li>
+                <li>Confusing a business rule with a workflow.</li>
+                <li>Assuming Foundation Objects and Generic Objects are the same.</li>
+                <li>Forgetting that a change is saved with an effective date.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Terminology Interview Questions</h2>
+
+            <h3>What is a foundation object?</h3>
+
+            <p>
+                A basic building block of the organization structure, such as
+                company, department, location or cost center, which employee
+                records reference.
+            </p>
+
+            <h3>What is the difference between a business rule and a workflow?</h3>
+
+            <p>
+                A business rule automates logic such as defaulting or
+                validating values. A workflow routes a change for approval.
+            </p>
+
+            <h3>What is the difference between a position and a job?</h3>
+
+            <p>
+                A job classification describes the type of work, while a
+                position is a specific seat in the organization that may
+                be vacant or filled.
+            </p>
+
+            <h3>What is a picklist?</h3>
+
+            <p>
+                A predefined list of values a user selects from, which keeps
+                data consistent.
+            </p>
+
+            <h3>What is MDF?</h3>
+
+            <p>
+                The Metadata Framework, a tool for creating custom objects
+                and data structures without programming.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Do I need to learn all these terms before starting?</h3>
+
+            <p>
+                No. Learn the basics first: instance, foundation object,
+                effective dating and picklist. The rest becomes familiar as
+                you practise.
+            </p>
+
+            <h3>Are these terms the same in every company?</h3>
+
+            <p>
+                The product terms are standard, but companies can rename
+                fields and labels, so always check the client's system.
+            </p>
+
+            <h3>Where can I see these in the system?</h3>
+
+            <p>
+                Most are available from the Admin Center. We will visit the
+                home page and Admin Center in the next article.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Terminology is the language of SuccessFactors. Once you know
+                the difference between a foundation object and a position, or
+                between a business rule and a workflow, the rest of
+                Employee Central becomes much easier to follow.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 1: Foundations</strong>
+
+                <ol>
+                    <li><a href="what-is-cloud.html">What is Cloud?</a></li>
+                    <li><a href="successfactors-bizx-methodology.html">SuccessFactors BizX Methodology</a></li>
+                    <li class="current">Understanding SuccessFactors Terminology</li>
+                    <li>Home-Page Acquaintance</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
