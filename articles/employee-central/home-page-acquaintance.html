@@ -7,10 +7,10 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SAP SuccessFactors Home Page Tour: Tiles, Menus, Action Search and Admin Center | SAPwithSAI</title>
+    <title>SAP SuccessFactors Home Page Tour: Quick Actions, Needs Attention and Admin Center | SAPwithSAI</title>
 
     <meta name="description"
-        content="A beginner's tour of the SAP SuccessFactors home page: tiles, the Home menu, Action Search, Admin Center and the profile menu, with practical tips for Employee Central consultants.">
+        content="A beginner's tour of the latest SAP SuccessFactors home page: quick actions, quick links, the Needs Attention section, Organizational Updates, personalization, Action Search and Admin Center.">
 
     <meta name="author" content="SAPwithSAI">
 
@@ -19,9 +19,9 @@
     <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/home-page-acquaintance.html">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="SAP SuccessFactors Home Page Tour: Tiles, Menus, Action Search and Admin Center | SAPwithSAI">
+    <meta property="og:title" content="SAP SuccessFactors Home Page Tour: Quick Actions, Needs Attention and Admin Center | SAPwithSAI">
     <meta property="og:description"
-        content="A beginner's tour of the SAP SuccessFactors home page: tiles, the Home menu, Action Search, Admin Center and the profile menu.">
+        content="A beginner's tour of the latest SAP SuccessFactors home page, and how administrators enable it.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="SAPwithSAI">
     <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/home-page-acquaintance.html">
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "SAP SuccessFactors Home Page Tour: Tiles, Menus, Action Search and Admin Center",
-        "description": "A beginner's tour of the SAP SuccessFactors home page: tiles, the Home menu, Action Search, Admin Center and the profile menu.",
+        "headline": "SAP SuccessFactors Home Page Tour: Quick Actions, Needs Attention and Admin Center",
+        "description": "A beginner's tour of the latest SAP SuccessFactors home page, and how administrators enable it.",
         "author": { "@type": "Organization", "name": "SAPwithSAI" },
         "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
         "datePublished": "2026-12-04",
@@ -103,18 +103,19 @@
 
             <div class="article-category">EMPLOYEE CENTRAL</div>
 
-            <h1>SAP SuccessFactors Home Page Tour: Tiles, Menus, Action Search and Admin Center</h1>
+            <h1>SAP SuccessFactors Home Page Tour: Quick Actions, Needs Attention and Admin Center</h1>
 
             <p class="article-intro">
                 The home page is the first screen every user sees after login.
-                This tour shows what each area is for, so you can move around
-                the system quickly and know where to start any task.
+                This tour covers the latest home page experience: what each
+                area is for, how it is personalised, and how administrators
+                switch it on.
             </p>
 
             <div class="article-meta">
                 <span>December 2026</span>
                 <span>•</span>
-                <span>8 min read</span>
+                <span>9 min read</span>
                 <span>•</span>
                 <span>SAPwithSAI</span>
             </div>
@@ -131,7 +132,10 @@
                 <li><a href="#introduction">Introduction</a></li>
                 <li><a href="#logging-in">Logging In</a></li>
                 <li><a href="#header">The Header Bar</a></li>
-                <li><a href="#tiles">Home Page Tiles</a></li>
+                <li><a href="#home-layout">The Latest Home Page Layout</a></li>
+                <li><a href="#personalization">Personalization</a></li>
+                <li><a href="#legacy">The Legacy Home Page</a></li>
+                <li><a href="#enable">How to Enable the Latest Home Page</a></li>
                 <li><a href="#action-search">Action Search</a></li>
                 <li><a href="#admin-center">Admin Center</a></li>
                 <li><a href="#profile-menu">The Profile Menu</a></li>
@@ -160,13 +164,22 @@
                 Now it is time to open the system and look at the first screen.
             </p>
 
+            <p>
+                SAP has redesigned the home page to be easier to use and more
+                personal. It uses space more efficiently, so there is less
+                scrolling, and it separates actions from links more clearly.
+                Because the change is controlled by a setting, you may meet
+                either the latest or the legacy version in a project, so we
+                cover both.
+            </p>
+
             <div class="info-box">
                 <strong>Important</strong>
                 <p>
                     What a person sees depends on their permissions and on
                     which features the company has switched on. SAP also
-                    adjusts the look of the screen in releases, so your
-                    system may differ slightly from the description below.
+                    adjusts screens in each release, so always compare this
+                    article with your own system.
                 </p>
             </div>
 
@@ -184,6 +197,7 @@
             <p>
                 Always check the Company ID before you start working. A test
                 instance and a production instance look almost identical.
+            </p>
 
             <!-- Add your own screenshot here:
             <figure class="diagram">
@@ -191,7 +205,6 @@
                 <figcaption>The SuccessFactors login page</figcaption>
             </figure>
             -->
-            </p>
 
 
             <h2 id="header">The Header Bar</h2>
@@ -210,42 +223,180 @@
             </ul>
 
 
-            <h2 id="tiles">Home Page Tiles</h2>
+            <h2 id="home-layout">The Latest Home Page Layout</h2>
 
             <p>
-                The main part of the home page is made of tiles. Each tile is
-                a small card that shows information or gives a shortcut to
-                something. Common examples are:
+                The latest home page is built from a few clear areas, from top
+                to bottom.
             </p>
 
-            <ul>
-                <li><strong>Quick Actions:</strong> shortcuts to frequent tasks.</li>
-                <li><strong>To-Do:</strong> items waiting for your attention, such as approvals.</li>
-                <li><strong>Information tiles:</strong> company news, links or numbers.</li>
-            </ul>
+            <h3>Greeting and Quick Links</h3>
 
             <p>
-                Which tiles appear, and in what order, is controlled by
-                the administrators. The tile settings are found in Admin
-                Center, and tiles can be shown only to selected groups of
-                users.
+                The page starts with a greeting message that includes your
+                preferred name. Under it are <strong>quick links</strong>,
+                shown as buttons, that take you to other pages. There is no
+                large banner image at the top any more, which saves space.
+            </p>
+
+            <h3>Quick Actions Toolbar</h3>
+
+            <p>
+                <strong>Quick actions</strong> are tasks you can finish
+                directly on the home page. They are shown in a toolbar at the
+                top of the screen, separate from the links. This is the main
+                change from the old design, where actions and links were
+                mixed together.
+            </p>
+
+            <h3>Featured Cards</h3>
+
+            <p>
+                Important or friendly messages can be featured near the top,
+                for example a card congratulating you on an award. Helpful
+                tips and reminders are also placed near the top of the page.
+            </p>
+
+            <h3>Needs Attention</h3>
+
+            <p>
+                All other system-generated cards are gathered in one
+                <strong>Needs Attention</strong> section: one consolidated
+                list of tasks and updates waiting for you. You can filter it
+                by card type, such as <em>Approvals</em> or
+                <em>For You Today</em>.
+            </p>
+
+            <h3>Organizational Updates</h3>
+
+            <p>
+                This section holds the <strong>custom cards</strong> that
+                your company creates, such as news, popular links or social
+                activities. They are all shown in a small format and can be
+                filtered by subsection titles, if the administrators have set
+                them up. Custom cards have an improved design and layout, and
+                new card types such as banner cards and analytic cards are
+                available.
             </p>
 
             <div class="info-box">
                 <strong>Consultant Tip</strong>
                 <p>
-                    A manager and an HR administrator should not see the same
-                    home page. Plan tiles per user group during the design
-                    workshops.
+                    Do not describe the new page as "the tiles". In the latest
+                    design the building blocks are called quick actions, quick
+                    links and cards.
                 </p>
             </div>
 
-            
+            <!-- Add your own screenshot here:
             <figure class="diagram">
-                <img src="../../assets/images/employee-central/home-page-tiles.png" alt="SuccessFactors home page with tiles">
-                <figcaption>The home page with tiles</figcaption>
+                <img src="../../assets/images/employee-central/home-page-latest.png" alt="Latest SuccessFactors home page">
+                <figcaption>The latest home page experience</figcaption>
             </figure>
-          
+            -->
+
+
+            <h2 id="personalization">Personalization</h2>
+
+            <p>
+                Users can personalise their own home page. These options are
+                available by default once the latest experience is on. If the
+                company does not want this, the administrator can turn off the
+                setting called <em>Allow users to personalize their home
+                page</em>.
+            </p>
+
+            <p>
+                The mobile apps for iOS and Android were updated as well.
+                When the latest home page is enabled, several mobile screens
+                change, not only the Home screen, so check SAP's release
+                documentation before you train mobile users.
+            </p>
+
+
+            <h2 id="legacy">The Legacy Home Page</h2>
+
+            <p>
+                You will still meet the older design in some systems. Knowing
+                the differences helps you explain what changed.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Area</th>
+                            <th>Legacy home page</th>
+                            <th>Latest home page</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Actions and links</strong></td>
+                            <td>Both shown as tiles in a Quick Actions section.</td>
+                            <td>Quick actions in a toolbar, quick links as buttons under the greeting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Top of the page</strong></td>
+                            <td>Large banner image.</td>
+                            <td>No large banner; tips and featured cards instead.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Greeting</strong></td>
+                            <td>Did not include your name.</td>
+                            <td>Includes your preferred name.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>System cards</strong></td>
+                            <td>Separate sections such as Approvals and For You Today.</td>
+                            <td>One Needs Attention list with filters.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Custom cards</strong></td>
+                            <td>Large or small size, in subsections.</td>
+                            <td>All small, with filterable subsection titles.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Personalization</strong></td>
+                            <td>Not available.</td>
+                            <td>Available by default.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="enable">How to Enable the Latest Home Page</h2>
+
+            <p>
+                One setting switches on all the latest home page updates
+                together, which makes testing and adoption simpler.
+            </p>
+
+            <ol>
+                <li>Open <strong>Admin Center</strong>.</li>
+                <li>Go to <strong>Company System and Logo Settings</strong>.</li>
+                <li>Select <strong>Enable the latest Home Page experience</strong> and save.</li>
+            </ol>
+
+            <p>
+                No data migration or extra configuration is required, and no
+                new role-based permissions are needed. When enabled, it is
+                available to everyone. Your existing configuration is kept,
+                so you can switch back to the legacy experience at any time.
+                You may still want to adjust some custom content so it fits
+                the new design.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    The setting affects all users of the instance. Enable it
+                    in the test instance first, review the custom content, and
+                    plan communication to users before you turn it on in
+                    production.
+                </p>
+            </div>
 
 
             <h2 id="action-search">Action Search</h2>
@@ -278,22 +429,13 @@
                 <li>Import and export of data.</li>
                 <li>Tools for business rules, workflows and picklists.</li>
                 <li>Security tools for roles and permissions.</li>
-                <li>Settings for the look of the home page.</li>
+                <li>Company system settings, including the home page setting above.</li>
             </ul>
 
             <p>
                 Admin Center also has its own search field, which is often
                 the quickest way to find a tool.
             </p>
-
-            <div class="warning-box">
-                <strong>Be Careful</strong>
-                <p>
-                    Changes made in Admin Center take effect in the instance
-                    you are logged into. Confirm that you are in the test
-                    instance before configuring.
-                </p>
-            </div>
 
 
             <h2 id="profile-menu">The Profile Menu</h2>
@@ -319,46 +461,52 @@
             <h2 id="example">Real-World Example</h2>
 
             <p>
-                At Sunrise Manufacturing, three people log in on the same day.
+                At Sunrise Manufacturing, the HR system administrator, Meena,
+                enables the latest home page in the test instance. She opens
+                Admin Center, goes to Company System and Logo Settings and
+                selects the new home page option.
             </p>
 
             <p>
-                <strong>Priya</strong>, a production supervisor, sees a simple
-                home page with her To-Do tile and a Quick Actions tile.
-                <strong>Rahul</strong>, an HR manager, sees tiles for
-                approvals and employee data tasks. <strong>Meena</strong>,
-                the HR system administrator, also sees Admin Center in her
-                menu, where she adjusts the tiles and manages data.
-            </p>
-
-            <p>
-                Same system, three different views. This is controlled by
-                permissions, which we cover later in the series.
+                <strong>Priya</strong>, a production supervisor, now sees a
+                greeting with her name, a short quick actions toolbar and a
+                Needs Attention list with her pending items. <strong>Rahul</strong>,
+                an HR manager, filters his Needs Attention list to show only
+                Approvals. Meena reviews the old large custom cards and
+                resizes the text so they fit the small card format, then
+                repeats the change in production.
             </p>
 
 
             <h2 id="consultant">What Consultants Should Consider</h2>
 
-            <h3>Learn the Keyboard Habits</h3>
+            <h3>Check Which Version the Client Has</h3>
 
             <p>
-                Practise Action Search until it is automatic. It saves
-                hours over a project.
+                Before a workshop or training, confirm whether the instance
+                uses the latest or the legacy home page, so your screenshots
+                and instructions match.
+            </p>
+
+            <h3>Review Custom Content</h3>
+
+            <p>
+                Existing custom cards keep working, but they may look
+                different. Review each one in the test instance.
+            </p>
+
+            <h3>Decide on Personalization</h3>
+
+            <p>
+                Ask the client whether users may personalise their home page,
+                and switch the setting off if they want a uniform page.
             </p>
 
             <h3>Test as Different Users</h3>
 
             <p>
-                A screen that works for you as an administrator may be
-                invisible to a manager. Always verify with a typical user.
-            </p>
-
-            <h3>Take Screenshots Early</h3>
-
-            <p>
-                Capture the home page and tiles before your changes. They are
-                useful for documentation, training material and comparisons
-                after a release.
+                A screen that works for you as an administrator may look
+                different for a manager. Always verify with a typical user.
             </p>
 
 
@@ -366,42 +514,50 @@
 
             <ul>
                 <li>Configuring in the wrong instance because the screens look the same.</li>
-                <li>Assuming every user sees the same home page.</li>
-                <li>Searching through menus instead of using Action Search.</li>
-                <li>Forgetting that the screen layout can change after a release.</li>
+                <li>Enabling the latest home page in production without testing custom content first.</li>
+                <li>Calling everything "tiles" and confusing users and documentation.</li>
+                <li>Forgetting that mobile screens also change.</li>
                 <li>Giving Admin Center access to too many people.</li>
             </ul>
 
 
             <h2 id="interview-questions">Home Page Interview Questions</h2>
 
-            <h3>What is Admin Center?</h3>
+            <h3>How do you enable the latest home page experience?</h3>
 
             <p>
-                The area where administrators and consultants configure and
-                manage the system. It is only visible to users with the
-                right permission.
+                In Admin Center, go to Company System and Logo Settings and
+                select Enable the latest Home Page experience. No migration
+                is needed and you can go back to the legacy view later.
             </p>
 
-            <h3>What are home page tiles?</h3>
+            <h3>What is the Needs Attention section?</h3>
 
             <p>
-                Cards on the home page that show information or provide
-                shortcuts, and which can be shown to selected groups of users.
+                One consolidated list of system-generated cards, such as
+                approvals, that need the user's action, which can be filtered
+                by card type.
             </p>
 
-            <h3>What is Action Search?</h3>
+            <h3>What is the difference between quick actions and quick links?</h3>
 
             <p>
-                A search field used to quickly find and open system
-                actions and people.
+                Quick actions are tasks completed on the home page, shown in
+                a toolbar. Quick links open other pages and are shown as
+                buttons under the greeting.
             </p>
 
-            <h3>Why do two users see different home pages?</h3>
+            <h3>Do you need new permissions for the latest home page?</h3>
 
             <p>
-                Because tiles and menus are controlled by permissions and
-                by the administrator's configuration for each user group.
+                No. When it is enabled, it is available to everyone.
+            </p>
+
+            <h3>How can personalization be switched off?</h3>
+
+            <p>
+                By deselecting the setting Allow users to personalize their
+                home page.
             </p>
 
 
@@ -414,28 +570,29 @@
                 needs to grant access through role-based permissions.
             </p>
 
-            <h3>Can the home page be changed for specific users?</h3>
+            <h3>Will I lose my configuration if I switch to the latest home page?</h3>
 
             <p>
-                Yes. Tiles can be configured and limited to particular groups
-                of users.
+                No. Existing configurations are saved, and you can return to
+                the legacy experience at any time.
             </p>
 
             <h3>Does the home page look the same on a phone?</h3>
 
             <p>
-                The mobile app and mobile browser show a simplified layout of
-                the same information.
+                The iOS and Android apps were updated for the latest home
+                page, and several screens change, not just the Home screen.
             </p>
 
 
             <h2 id="conclusion">Conclusion</h2>
 
             <p>
-                The home page is your starting point: tiles for daily work,
-                Action Search for speed, Admin Center for configuration and
-                the profile menu for personal settings. Knowing where things
-                are saves time in every project task.
+                The latest home page gives each user a greeting, a quick
+                actions toolbar, quick links, one Needs Attention list and
+                company updates, with personalization on top. Action Search
+                and Admin Center remain your main tools for moving around and
+                configuring the system.
             </p>
 
             <p>
