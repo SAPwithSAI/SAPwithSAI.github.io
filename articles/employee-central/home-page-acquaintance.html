@@ -199,13 +199,12 @@
                 instance and a production instance look almost identical.
             </p>
 
-            
+            <!-- Add your own screenshot here:
             <figure class="diagram">
                 <img src="../../assets/images/employee-central/login-page.png" alt="SuccessFactors login page">
                 <figcaption>The SuccessFactors login page</figcaption>
             </figure>
             -->
-            </p>
 
 
             <h2 id="header">The Header Bar</h2>
@@ -289,12 +288,115 @@
                 </p>
             </div>
 
-            
+            <!-- Add your own screenshot here:
             <figure class="diagram">
                 <img src="../../assets/images/employee-central/home-page-latest.png" alt="Latest SuccessFactors home page">
                 <figcaption>The latest home page experience</figcaption>
             </figure>
-          
+            -->
+
+
+            <h2 id="personalization">Personalization</h2>
+
+            <p>
+                Users can personalise their own home page. These options are
+                available by default once the latest experience is on. If the
+                company does not want this, the administrator can turn off the
+                setting called <em>Allow users to personalize their home
+                page</em>.
+            </p>
+
+            <p>
+                The mobile apps for iOS and Android were updated as well.
+                When the latest home page is enabled, several mobile screens
+                change, not only the Home screen, so check SAP's release
+                documentation before you train mobile users.
+            </p>
+
+
+            <h2 id="legacy">The Legacy Home Page</h2>
+
+            <p>
+                You will still meet the older design in some systems. Knowing
+                the differences helps you explain what changed.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Area</th>
+                            <th>Legacy home page</th>
+                            <th>Latest home page</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Actions and links</strong></td>
+                            <td>Both shown as tiles in a Quick Actions section.</td>
+                            <td>Quick actions in a toolbar, quick links as buttons under the greeting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Top of the page</strong></td>
+                            <td>Large banner image.</td>
+                            <td>No large banner; tips and featured cards instead.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Greeting</strong></td>
+                            <td>Did not include your name.</td>
+                            <td>Includes your preferred name.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>System cards</strong></td>
+                            <td>Separate sections such as Approvals and For You Today.</td>
+                            <td>One Needs Attention list with filters.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Custom cards</strong></td>
+                            <td>Large or small size, in subsections.</td>
+                            <td>All small, with filterable subsection titles.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Personalization</strong></td>
+                            <td>Not available.</td>
+                            <td>Available by default.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="enable">How to Enable the Latest Home Page</h2>
+
+            <p>
+                One setting switches on all the latest home page updates
+                together, which makes testing and adoption simpler.
+            </p>
+
+            <ol>
+                <li>Open <strong>Admin Center</strong>.</li>
+                <li>Go to <strong>Company System and Logo Settings</strong>.</li>
+                <li>Select <strong>Enable the latest Home Page experience</strong> and save.</li>
+            </ol>
+
+            <p>
+                No data migration or extra configuration is required, and no
+                new role-based permissions are needed. When enabled, it is
+                available to everyone. Your existing configuration is kept,
+                so you can switch back to the legacy experience at any time.
+                You may still want to adjust some custom content so it fits
+                the new design.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    The setting affects all users of the instance. Enable it
+                    in the test instance first, review the custom content, and
+                    plan communication to users before you turn it on in
+                    production.
+                </p>
+            </div>
 
 
             <h2 id="action-search">Action Search</h2>
