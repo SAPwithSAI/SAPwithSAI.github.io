@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "SAP SuccessFactors Home Page Tour: Tiles, Menus, Action Search and Admin Center",
+
+    description:
+        "A beginner's tour of the SAP SuccessFactors home page: tiles, the Home menu, Action Search, Admin Center and the profile menu, with practical tips for Employee Central consultants.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "8 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/home-page-acquaintance.html"
+},
+    {
     title: "SAP SuccessFactors Terminology: Key Terms Every Beginner Must Know",
 
     description:
