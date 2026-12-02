@@ -1,4 +1,21 @@
 const articles = [
+    {
+    title: "SAP SuccessFactors Terminology: Key Terms Every Beginner Must Know",
+
+    description:
+        "A beginner-friendly glossary of SAP SuccessFactors Employee Central terms: instance, foundation objects, effective dating, MDF, picklists, RBP, business rules and more, with simple examples.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "9 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/successfactors-terminology.html"
+},
     
     {
     title: "SAP SuccessFactors BizX Explained: Platform and Implementation Methodology",
