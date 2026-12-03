@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personalizing the SAP SuccessFactors Instance: Logo, Themes and Branding | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how to personalize an SAP SuccessFactors instance with your company logo, Theme Manager, login page branding and email logos, and what changes with the latest home page.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/personalizing-the-instance.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Personalizing the SAP SuccessFactors Instance: Logo, Themes and Branding | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how to brand an SAP SuccessFactors instance with logos and themes, step by step.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/personalizing-the-instance.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Personalizing the SAP SuccessFactors Instance: Logo, Themes and Branding",
+        "description": "Learn how to brand an SAP SuccessFactors instance with logos and themes, step by step.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/personalizing-the-instance.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Personalizing the Instance</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Personalizing the SAP SuccessFactors Instance: Logo, Themes and Branding</h1>
+
+            <p class="article-intro">
+                A system that looks like the company's own is easier to
+                trust and adopt. This article shows how to personalise a
+                SuccessFactors instance with logos and themes, and where each
+                setting lives.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>8 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-can-be-personalized">What Can Be Personalized?</a></li>
+                <li><a href="#permission">Permission You Need</a></li>
+                <li><a href="#company-logo">Step 1: Upload the Company Logo</a></li>
+                <li><a href="#theme-manager">Step 2: Use Theme Manager</a></li>
+                <li><a href="#login-page">Branding the Login Page</a></li>
+                <li><a href="#emails">Logo in Email Notifications</a></li>
+                <li><a href="#latest-home">Branding with the Latest Home Page</a></li>
+                <li><a href="#troubleshooting">Why Is My Logo Not Showing?</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                So far in Phase 2 we have seen the
+                <a href="welcome-menu-options.html">menus every user works
+                with</a>. Now we look at the appearance of the system itself.
+                Personalizing the instance does not change how HR processes
+                work. It changes the look: logos, colours and themes.
+            </p>
+
+            <p>
+                Do not confuse this with <em>user</em> personalization. Each
+                user can choose their own language and, in the latest home
+                page, personalise their own home page. Here we mean the
+                company-wide branding that administrators control.
+            </p>
+
+
+            <h2 id="what-can-be-personalized">What Can Be Personalized?</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Where it is set</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Company logo</strong></td>
+                            <td>Admin Center, Upload Company Logo</td>
+                            <td>The base logo used across the system and in email notifications.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Logo URL</strong></td>
+                            <td>Admin Center, Company System and Logo Settings</td>
+                            <td>Points the system to a logo hosted elsewhere.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Themes (header, logo, colours)</strong></td>
+                            <td>Admin Center, Theme Manager</td>
+                            <td>Controls how screens look across the company or for different groups.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Login page logo</strong></td>
+                            <td>Theme Manager, Login Styles</td>
+                            <td>The logo shown before the user signs in.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="permission">Permission You Need</h2>
+
+            <p>
+                To open these tools, an administrator needs the
+                <strong>Company System and Logo Settings</strong> permission.
+                It is granted in a permission role, under the Manage System
+                Properties section. If a colleague cannot see Theme Manager,
+                check this permission first.
+            </p>
+
+            <p>
+                A quick way to open the tool is to type its name in Action
+                Search, or in the tool search box inside Admin Center.
+            </p>
+
+
+            <h2 id="company-logo">Step 1: Upload the Company Logo</h2>
+
+            <ol>
+                <li>Open <strong>Admin Center</strong>.</li>
+                <li>Open <strong>Upload Company Logo</strong> (under Company Settings).</li>
+                <li>Choose the image file from your computer and upload it.</li>
+                <li>Click <strong>Save</strong>.</li>
+            </ol>
+
+            <p>
+                Once the logo is uploaded here, its address normally appears
+                in Company System and Logo Settings by itself. If your logo
+                is hosted on another server, you can instead enter its web
+                address in Company System and Logo Settings and click
+                <strong>Set Company Logo URL</strong>.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    Ask the client's marketing team for the official logo
+                    file before the workshop. Use a clean, correctly sized
+                    image, and keep the file small, because large files can
+                    slow down pages.
+                </p>
+            </div>
+
+
+            <h2 id="theme-manager">Step 2: Use Theme Manager</h2>
+
+            <p>
+                Theme Manager lets you select, create, edit and manage
+                themes. A theme defines how screens look, and you can apply
+                one for the whole company or show different themes to
+                different groups. You find it at
+                <strong>Admin Center, Company Settings, Theme Manager</strong>.
+            </p>
+
+            <p>
+                To adjust an existing theme, select it and use
+                <strong>Fine Tune</strong>. Typical settings include:
+            </p>
+
+            <ul>
+                <li><strong>Header background:</strong> an image or a solid colour for the top bar, carried across the suite.</li>
+                <li><strong>Logo:</strong> use the default company logo, or upload one specific to the theme.</li>
+                <li><strong>Logo background container:</strong> fills the space behind the logo, useful when the logo has a different background colour.</li>
+                <li><strong>Logo position:</strong> left, right or centre.</li>
+            </ul>
+
+            <p>
+                You can also duplicate a theme to try changes safely, and
+                delete custom themes you no longer need.
+            </p>
+
+            <!-- Add your own screenshot here:
+            <figure class="diagram img-medium">
+                <img src="../../assets/images/employee-central/theme-manager.png" alt="SuccessFactors Theme Manager">
+                <figcaption>Theme Manager, Fine Tune settings</figcaption>
+            </figure>
+            -->
+
+
+            <h2 id="login-page">Branding the Login Page</h2>
+
+            <p>
+                The login page has its own setting. In Theme Manager, open
+                your theme, go to <strong>Login Styles</strong> and then
+                <strong>Login logo</strong>. You can use your company logo or
+                upload a different one.
+            </p>
+
+            <p>
+                Remember that the login page is seen before anyone is signed
+                in, so it is the first impression of the system.
+            </p>
+
+
+            <h2 id="emails">Logo in Email Notifications</h2>
+
+            <p>
+                System email notifications can carry the company logo too.
+                The header logo comes from <strong>Upload Company Logo</strong>
+                in Admin Center. A logo in the email footer needs HTML email
+                notifications to be enabled in Company System and Logo
+                Settings.
+            </p>
+
+            <p>
+                If you upload a logo only in Theme Manager, it appears in the
+                screens but not in email headers. That is why it is best to
+                upload in both places.
+            </p>
+
+
+            <h2 id="latest-home">Branding with the Latest Home Page</h2>
+
+            <p>
+                In the <a href="home-page-acquaintance.html">latest home
+                page experience</a>, the large banner image at the top is
+                gone. The design is cleaner and focused on actions. As a
+                result, you will not find an option to upload branding on a
+                banner. Banner cards can still be used inside custom content,
+                but they are not branding for the whole page.
+            </p>
+
+            <p>
+                Brand the latest experience through the logo and Theme Manager
+                settings above, and use custom cards for company messages.
+            </p>
+
+
+            <h2 id="troubleshooting">Why Is My Logo Not Showing?</h2>
+
+            <p>
+                This is one of the most common support questions. Check these
+                points in order:
+            </p>
+
+            <ol>
+                <li>Did you upload the logo in Upload Company Logo and in Theme Manager?</li>
+                <li>In Theme Manager, is the logo set to "Use default logo" or "Upload a logo"?</li>
+                <li>Is the correct theme selected as the landing page theme?</li>
+                <li>Is the logo address in Company System and Logo Settings correct, with no typing mistake?</li>
+                <li>Does the logo appear white? Check the logo background colour in the theme.</li>
+                <li>Refresh the browser, since cached images can hide your change.</li>
+            </ol>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing wants its blue-and-orange logo on the
+                system before go-live. Meena, the administrator, uploads the
+                logo through Upload Company Logo, then opens Theme Manager,
+                duplicates the standard theme and sets the header colour to
+                the company blue.
+            </p>
+
+            <p>
+                She also changes the login logo, then sends a test email
+                notification. The logo is missing in the email header, so she
+                checks and realises she had uploaded it only in Theme Manager.
+                After uploading it in Upload Company Logo, the email shows the
+                logo correctly. She repeats all steps in production.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Build Branding in Test First</h3>
+
+            <p>
+                Create and review the theme in the test instance. A logo with
+                the wrong background looks unprofessional on a live system.
+            </p>
+
+            <h3>Check Every Place the Logo Appears</h3>
+
+            <p>
+                Review the home page, the login page, email notifications and
+                any connected modules. Each can take its logo from a
+                different setting.
+            </p>
+
+            <h3>Keep a Fallback Theme</h3>
+
+            <p>
+                Duplicate a theme before changing it, so you can return to
+                the original quickly.
+            </p>
+
+            <h3>Agree Who Owns Branding</h3>
+
+            <p>
+                Decide with the client who approves logo and colour changes,
+                to avoid repeated changes after go-live.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Uploading the logo in only one place.</li>
+                <li>Looking for a banner upload in the latest home page.</li>
+                <li>Using a very large or low-quality logo file.</li>
+                <li>Editing the only theme directly, with no copy to fall back on.</li>
+                <li>Forgetting the Company System and Logo Settings permission.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Personalization Interview Questions</h2>
+
+            <h3>Where do you upload the company logo?</h3>
+
+            <p>
+                In Admin Center under Upload Company Logo, and in Theme
+                Manager under Fine Tune for the theme's logo.
+            </p>
+
+            <h3>What is Theme Manager used for?</h3>
+
+            <p>
+                To select, create, edit and manage themes that control how
+                screens look, including header, logo and login page styles.
+            </p>
+
+            <h3>Which permission is needed to use these tools?</h3>
+
+            <p>
+                Company System and Logo Settings, under Manage System
+                Properties in a permission role.
+            </p>
+
+            <h3>Why is there no banner upload in the latest home page?</h3>
+
+            <p>
+                The latest design removed the large banner image. Banner
+                cards can be used in custom content, but not as page
+                branding.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can different groups see different themes?</h3>
+
+            <p>
+                Yes. Themes can be applied company-wide or to different
+                groups.
+            </p>
+
+            <h3>Does personalizing change employee data or processes?</h3>
+
+            <p>
+                No. It changes only appearance.
+            </p>
+
+            <h3>Why does my logo appear in the system but not in emails?</h3>
+
+            <p>
+                The email header logo comes from Upload Company Logo, so
+                upload it there as well.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Personalizing the instance means setting up the logo,
+                themes and login page so the system reflects the company's
+                brand. Upload in the right places, test in a non-production
+                instance first, and remember that the latest home page has
+                no banner upload.
+            </p>
+
+            <p>
+                Next in Phase 2, we move from appearance to structure, with
+                the organization chart.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 2: Core Concepts</strong>
+
+                <ol start="5">
+                    <li><a href="welcome-menu-options.html">Welcome Menu Options</a></li>
+                    <li class="current">Personalizing the Instance</li>
+                    <li>Introduction to Organization Chart</li>
+                    <li>Introduction to Position Org</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
