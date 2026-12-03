@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "SAP SuccessFactors Welcome Menu Options: Main Menu, Name Menu and Settings",
+
+    description:
+        "Learn the SAP SuccessFactors menus every user sees after login: the main navigation menu, the name menu and the Settings page, including password, language, notifications and proxy options.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "8 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/welcome-menu-options.html"
+},
+    {
     title: "SAP SuccessFactors Home Page Tour: Quick Actions, Needs Attention and Admin Center",
 
     description:
