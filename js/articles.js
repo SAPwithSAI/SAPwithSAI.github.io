@@ -1,4 +1,22 @@
 const articles = [
+
+    {
+    title: "Personalizing the SAP SuccessFactors Instance: Logo, Themes and Branding",
+
+    description:
+        "Learn how to personalize an SAP SuccessFactors instance with your company logo, Theme Manager, login page branding and email logos, and what changes with the latest home page.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "8 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/personalizing-the-instance.html"
+},
     {
     title: "SAP SuccessFactors Welcome Menu Options: Main Menu, Name Menu and Settings",
 
