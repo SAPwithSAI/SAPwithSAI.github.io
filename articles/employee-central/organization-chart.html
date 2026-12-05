@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAP SuccessFactors Org Chart Explained: Views, Configuration and Troubleshooting | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how the SAP SuccessFactors Org Chart works: where to find it, display options, matrix managers, Org Chart Configuration, permissions, and common problems when a manager's team does not show.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/organization-chart.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="SAP SuccessFactors Org Chart Explained: Views, Configuration and Troubleshooting | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how the SAP SuccessFactors Org Chart works, how to configure it, and how to fix common problems.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/organization-chart.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "SAP SuccessFactors Org Chart Explained: Views, Configuration and Troubleshooting",
+        "description": "Learn how the SAP SuccessFactors Org Chart works, how to configure it, and how to fix common problems.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/organization-chart.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Organization Chart</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>SAP SuccessFactors Org Chart Explained: Views, Configuration and Troubleshooting</h1>
+
+            <p class="article-intro">
+                The Org Chart shows who reports to whom. This article explains
+                how to open it, how it builds its picture from employee data,
+                how administrators configure it, and why a manager's team
+                sometimes does not appear.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>9 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-org-chart">What is the Org Chart?</a></li>
+                <li><a href="#types">Types of Org Charts</a></li>
+                <li><a href="#access">How to Open the Org Chart</a></li>
+                <li><a href="#display-options">Display Options and Matrix Managers</a></li>
+                <li><a href="#data-source">Where the Org Chart Gets Its Data</a></li>
+                <li><a href="#configuration">Org Chart Configuration</a></li>
+                <li><a href="#company-structure">Company Structure Overview</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In the last article we looked at
+                <a href="personalizing-the-instance.html">personalizing the
+                instance</a>, which is about how the system looks. Now we move
+                to structure. The Org Chart is the first place where
+                employee data becomes a picture that managers and employees use
+                every day.
+            </p>
+
+
+            <h2 id="what-is-org-chart">What is the Org Chart?</h2>
+
+            <p>
+                An org chart is a flow-chart style view of the hierarchy of
+                managers and their direct reports. Employees use it to find
+                colleagues and understand who works where, and managers use
+                it to see their teams.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    The Company Org Chart draws the reporting lines that exist
+                    in employee data. It does not store them separately.
+                </p>
+            </div>
+
+
+            <h2 id="types">Types of Org Charts</h2>
+
+            <p>
+                SuccessFactors has more than one kind of org chart, and it is
+                important not to mix them up.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chart</th>
+                            <th>What it shows</th>
+                            <th>Used for</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Company Org Chart</strong></td>
+                            <td>Direct and matrix manager reporting lines of employees.</td>
+                            <td>Everyday viewing by employees and managers.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Succession Org Chart</strong></td>
+                            <td>Positions or people with talent and succession information.</td>
+                            <td>Succession planning, part of the Succession module.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Company Structure Overview</strong></td>
+                            <td>The company's organizational framework, such as legal entity, business unit and department.</td>
+                            <td>Seeing the structure of the organization itself.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Position Org Chart</strong></td>
+                            <td>Reporting lines between positions.</td>
+                            <td>Covered in the next article, Position Org.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                The rest of this article focuses on the Company Org Chart,
+                which every Employee Central project meets first.
+            </p>
+
+
+            <h2 id="access">How to Open the Org Chart</h2>
+
+            <ol>
+                <li>Open the main menu and choose <strong>Company Info</strong>, then <strong>Org Chart</strong>.</li>
+                <li>Or type <strong>View Org Chart</strong> into Action Search.</li>
+            </ol>
+
+            <p>
+                To see the org chart, a user needs access through a
+                permission role: the General User permission
+                <strong>Company Info Access</strong>. Without it, the menu
+                entry does not appear, which is the first thing to check
+                when someone cannot find it.
+            </p>
+
+            <!-- Add your own screenshot here:
+            <figure class="diagram img-medium">
+                <img src="../../assets/images/employee-central/org-chart.png" alt="SuccessFactors Company Org Chart">
+                <figcaption>The Company Org Chart</figcaption>
+            </figure>
+            -->
+
+
+            <h2 id="display-options">Display Options and Matrix Managers</h2>
+
+            <p>
+                People viewing the chart can choose how to see reporting
+                relationships:
+            </p>
+
+            <ul>
+                <li><strong>All Reports:</strong> direct and matrix reports together.</li>
+                <li><strong>Direct Reports Only:</strong> only the people who report directly to the manager.</li>
+                <li><strong>Matrix Reports Only:</strong> only dotted-line reports.</li>
+            </ul>
+
+            <p>
+                A <strong>matrix manager</strong> is a second manager, often
+                for a project or function, in addition to the direct manager.
+                Matrix reports are connected to their matrix manager with
+                dotted lines. An administrator can also choose to hide matrix
+                manager information company-wide.
+            </p>
+
+            <p>
+                For Employee Central customers, future new hires appear as
+                direct reports of their managers, and contingent workers can be
+                included as an option. A new employee can also be added from
+                the org chart.
+            </p>
+
+            <div class="info-box">
+                <strong>Good to Know</strong>
+                <p>
+                    The Org Chart does not show every kind of relationship.
+                    Additional and custom manager relationships, and HR
+                    relationships, are not displayed in it by design.
+                </p>
+            </div>
+
+
+            <h2 id="data-source">Where the Org Chart Gets Its Data</h2>
+
+            <p>
+                The chart is built from the <strong>manager</strong> value
+                in each employee's job information. When HR records a hire or
+                a manager change, the org chart follows once the data has been
+                synchronised.
+            </p>
+
+            <p>
+                That is why a correct org chart is really a result of correct
+                employee data. If a manager is missing or wrong in Job
+                Information, no amount of org chart configuration will fix it.
+            </p>
+
+
+            <h2 id="configuration">Org Chart Configuration</h2>
+
+            <p>
+                Administrators control how the chart behaves in
+                <strong>Org Chart Configuration</strong>, which you can open
+                by typing its name in Action Search. The administrator needs
+                the Org Chart Configuration permission, which is granted under
+                Manage System Properties in a permission role.
+            </p>
+
+            <p>
+                The settings include:
+            </p>
+
+            <ul>
+                <li>Whether to display employee photos.</li>
+                <li>Whether to hide matrix manager information.</li>
+                <li>Which details appear on each card, such as title, location and department.</li>
+                <li>The default reporting relationships shown: All Reports, Direct Reports Only or Matrix Reports.</li>
+                <li>Whether to include contingent workers by default.</li>
+            </ul>
+
+            <p>
+                Note that these defaults decide what users see first. Users
+                can still change the display options for themselves, so a
+                default that "does not apply" is often just a user's own
+                choice.
+            </p>
+
+
+            <h2 id="company-structure">Company Structure Overview</h2>
+
+            <p>
+                The Company Structure Overview is a different chart that
+                displays your entire organizational framework. To set it up,
+                an administrator typically turns it on in
+                <strong>Manage Employee Central Settings</strong>, grants the
+                matching permissions to a role, and then builds the structure
+                with a <strong>Company Structure Definition</strong> created in
+                Manage Data.
+            </p>
+
+            <p>
+                It builds on foundation objects, which we cover in a later
+                article, so do not worry about the details yet.
+            </p>
+
+
+            <h2 id="troubleshooting">Troubleshooting</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Things to check</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Org Chart menu entry is missing.</td>
+                            <td>Is the Company Info Access permission granted in the user's role?</td>
+                        </tr>
+                        <tr>
+                            <td>A manager does not see some or all of the team.</td>
+                            <td>Check the manager value in each employee's job information, the display option selected (All or Direct Reports Only), and whether the data has synchronised.</td>
+                        </tr>
+                        <tr>
+                            <td>Titles do not show for some people.</td>
+                            <td>Does the role have View permission for the Title field under Employee Data?</td>
+                        </tr>
+                        <tr>
+                            <td>Defaults in Org Chart Configuration seem ignored.</td>
+                            <td>Users can change their own display settings, which override the default.</td>
+                        </tr>
+                        <tr>
+                            <td>Org chart missing in a person's profile.</td>
+                            <td>Is the org chart portlet configured for a section of the profile?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing goes live with Employee Central. In the
+                first week, Rahul, an HR manager, tells the team that the
+                production manager in Pune cannot see two of his new
+                supervisors in the org chart.
+            </p>
+
+            <p>
+                Meena checks the Job Information of both supervisors and finds
+                that the manager field was left empty during the data load.
+                She corrects the records with an import, waits for the
+                synchronisation, and the supervisors appear under the right
+                manager. The configuration was never the problem. The data
+                was.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Check the Manager Field in Data Loads</h3>
+
+            <p>
+                Verify that every employee has a valid manager (except the
+                top of the hierarchy) before go-live.
+            </p>
+
+            <h3>Agree Display Defaults</h3>
+
+            <p>
+                Decide with the client whether photos, matrix managers and
+                contingent workers should be visible by default.
+            </p>
+
+            <h3>Mind Privacy</h3>
+
+            <p>
+                Photos, titles and locations are personal data. Confirm with
+                the client what may be shown and to whom, with the help of
+                permissions.
+            </p>
+
+            <h3>Explain What the Chart Does Not Show</h3>
+
+            <p>
+                Set expectations: some relationships are not displayed in the
+                company org chart by design.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Trying to fix a data problem with configuration.</li>
+                <li>Forgetting the Company Info Access permission.</li>
+                <li>Mixing up the company org chart with the position org chart.</li>
+                <li>Expecting additional or custom managers to appear.</li>
+                <li>Loading employees without a manager.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Org Chart Interview Questions</h2>
+
+            <h3>Where does the org chart get its data?</h3>
+
+            <p>
+                From the manager information in employees' job information.
+            </p>
+
+            <h3>What is a matrix manager?</h3>
+
+            <p>
+                A second manager, in addition to the direct manager. Matrix
+                reports are shown with dotted lines.
+            </p>
+
+            <h3>Which permission is needed to view the org chart?</h3>
+
+            <p>
+                Company Info Access, under General User Permission.
+            </p>
+
+            <h3>How do you configure the org chart?</h3>
+
+            <p>
+                Through Org Chart Configuration in Admin Center, which needs
+                the Org Chart Configuration administrator permission.
+            </p>
+
+            <h3>Why does a manager not see a team member?</h3>
+
+            <p>
+                Usually because of the manager value in job information, the
+                display option selected, or a data synchronisation issue.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can employees add new people from the org chart?</h3>
+
+            <p>
+                In Employee Central, a new employee can be added from the
+                org chart by users who have the right access.
+            </p>
+
+            <h3>Is the org chart the same as position management?</h3>
+
+            <p>
+                No. The company org chart shows people and managers. Position
+                management deals with positions, which we cover next.
+            </p>
+
+            <h3>Can we hide employee photos?</h3>
+
+            <p>
+                Yes. Photo display is an option in Org Chart Configuration.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                The Org Chart turns reporting lines into a picture. It depends
+                on correct manager data, is controlled by Org Chart
+                Configuration, and is visible only to users with the right
+                permission. When it looks wrong, check the data first.
+            </p>
+
+            <p>
+                Next, we look at the other way to structure an organization:
+                positions and the position org chart.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 2: Core Concepts</strong>
+
+                <ol start="5">
+                    <li><a href="welcome-menu-options.html">Welcome Menu Options</a></li>
+                    <li><a href="personalizing-the-instance.html">Personalizing the Instance</a></li>
+                    <li class="current">Introduction to Organization Chart</li>
+                    <li>Introduction to Position Org</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
