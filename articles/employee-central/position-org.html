@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Position Management in SuccessFactors Employee Central: Positions, Hierarchy and Position Org Chart | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Understand Position Management in SAP SuccessFactors Employee Central: what a position is, how it differs from a job and an employee, the position hierarchy, and how to use the Position Org Chart.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/position-org.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Position Management in SuccessFactors Employee Central: Positions, Hierarchy and Position Org Chart | SAPwithSAI">
+    <meta property="og:description"
+        content="Understand positions, the position hierarchy and the Position Org Chart in SAP SuccessFactors Employee Central.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/position-org.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Position Management in SuccessFactors Employee Central: Positions, Hierarchy and Position Org Chart",
+        "description": "Understand positions, the position hierarchy and the Position Org Chart in SAP SuccessFactors Employee Central.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/position-org.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Position Org</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Position Management in SuccessFactors Employee Central: Positions, Hierarchy and Position Org Chart</h1>
+
+            <p class="article-intro">
+                A position is a seat in the organization, whether or not
+                someone is sitting in it. This article explains how positions
+                differ from jobs and employees, how the position hierarchy
+                works, and how to use the Position Org Chart.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-position">What is a Position?</a></li>
+                <li><a href="#three-things">Job Classification, Position and Employee</a></li>
+                <li><a href="#position-fields">What a Position Holds</a></li>
+                <li><a href="#hierarchy">The Position Hierarchy</a></li>
+                <li><a href="#position-org-chart">The Position Org Chart</a></li>
+                <li><a href="#assigning">Assigning Employees to Positions</a></li>
+                <li><a href="#integration">Links to Other Modules</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In the <a href="organization-chart.html">previous
+                article</a> we saw the Company Org Chart, which is built from
+                people and their managers. This article looks at the second
+                way to describe an organization: by <em>positions</em>. If
+                you read the
+                <a href="successfactors-terminology.html">terminology
+                article</a>, you will remember that a position is a seat, not
+                a person. Now we go deeper.
+            </p>
+
+            <div class="info-box">
+                <strong>Note</strong>
+                <p>
+                    Position Management is an optional capability. It is
+                    switched on at system level, so not every Employee
+                    Central customer uses it. Check with your project team
+                    whether the client needs it.
+                </p>
+            </div>
+
+
+            <h2 id="what-is-position">What is a Position?</h2>
+
+            <p>
+                A position represents a specific place in the organization,
+                with its own code, title, department, location and reporting
+                line. It exists independently of whoever holds it. When the
+                person leaves, the position remains, and becomes
+                <strong>vacant</strong> until someone else is assigned.
+            </p>
+
+            <p>
+                In the system, the Position object is effective dated. That
+                means its history is kept, just like employee data. A position
+                is linked to a <strong>parent position</strong>, and the
+                person in that parent position becomes the direct manager of
+                the person in the child position.
+            </p>
+
+
+            <h2 id="three-things">Job Classification, Position and Employee</h2>
+
+            <p>
+                Three ideas are easy to confuse, so keep them apart:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Object</th>
+                            <th>What it is</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Job Classification</strong></td>
+                            <td>The type of job, with common attributes such as level and pay grade. Defined once for the whole company.</td>
+                            <td>Production Supervisor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Position</strong></td>
+                            <td>A specific seat, based on a job classification, with its own place in the hierarchy.</td>
+                            <td>Production Supervisor, Pune Line 2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Employee</strong></td>
+                            <td>The person who holds the position, recorded in Job Information.</td>
+                            <td>Priya</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                A simple way to remember it: many positions can use the same
+                job classification, and one position is held by an employee
+                (or is vacant). An employee's Job Information holds both the
+                job classification and the position they are assigned to.
+            </p>
+
+            <div class="info-box">
+                <strong>Remember</strong>
+                <p>
+                    A position is a specific instance of a job classification.
+                    The job says what kind of work it is. The position says
+                    which seat it is.
+                </p>
+            </div>
+
+
+            <h2 id="position-fields">What a Position Holds</h2>
+
+            <p>
+                A position carries fields that describe the seat. Many of
+                them are the same as in an employee's job information, such
+                as business unit, legal entity (company), department, job
+                classification, employee class and standard hours. Typical
+                fields include:
+            </p>
+
+            <ul>
+                <li>Position code and title.</li>
+                <li>Parent position.</li>
+                <li>Job classification (job code), level, pay grade and regular or temporary.</li>
+                <li>Organization fields such as company, business unit and department.</li>
+                <li>FTE (full-time equivalent) and standard hours.</li>
+                <li>Status, such as active or inactive.</li>
+            </ul>
+
+            <p>
+                When you select a job classification in a position, its
+                job-related fields can be filled in automatically. This copying
+                of data is not automatic by default: it is set up with a
+                business rule.
+            </p>
+
+
+            <h2 id="hierarchy">The Position Hierarchy</h2>
+
+            <p>
+                Because every position can have a parent position, positions
+                form a tree. This tree is called the <strong>position
+                hierarchy</strong>, and it is what the Position Org Chart
+                displays.
+            </p>
+
+            <p>
+                It is different from the reporting hierarchy you saw in the
+                Company Org Chart, which links people to people. In a position
+                hierarchy, several engineers could sit in positions that all
+                have the same parent position, such as Senior Engineer, no
+                matter who currently holds it.
+            </p>
+
+            <h3>Why companies use it</h3>
+
+            <ul>
+                <li>They plan headcount, budgets and approved seats before hiring.</li>
+                <li>A vacant position stays visible, so open roles are not forgotten.</li>
+                <li>When a manager leaves, the structure stays correct.</li>
+            </ul>
+
+
+            <h2 id="position-org-chart">The Position Org Chart</h2>
+
+            <p>
+                The Position Org Chart is where administrators view and
+                maintain the position hierarchy. You reach it from the main
+                menu under <strong>Company Info</strong>. From there, users
+                with the right permissions can:
+            </p>
+
+            <ul>
+                <li>See the whole hierarchy of positions and who holds each one.</li>
+                <li>Create new positions, including peer positions and lower-level positions.</li>
+                <li>Change a position's parent, which moves it in the hierarchy.</li>
+                <li>Copy positions, including mass-copying up to 100 positions from a chosen one.</li>
+                <li>Open the incumbent's profile or Job Information straight from the chart.</li>
+            </ul>
+
+            <!-- Add your own screenshot here:
+            <figure class="diagram img-medium">
+                <img src="../../assets/images/employee-central/position-org-chart.png" alt="SuccessFactors Position Org Chart">
+                <figcaption>The Position Org Chart</figcaption>
+            </figure>
+            -->
+
+
+            <h2 id="assigning">Assigning Employees to Positions</h2>
+
+            <p>
+                The link between a person and a seat is made in
+                <strong>Job Information</strong>, in the Position field. When
+                you select a position, values from the position, such as job
+                classification, job title and pay grade, can be copied into
+                the employee's Job Information.
+            </p>
+
+            <p>
+                You can hire directly from the Position Org Chart, for example
+                with the <strong>Add New Employee</strong> option on a vacant
+                position. That is handy for an administrator who sees an open
+                seat that needs to be filled.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful: Manager Changes</strong>
+                <p>
+                    If you change a position's parent, the employee's manager
+                    changes with it. But if you change the manager directly in
+                    an employee's Job Information, the position hierarchy is
+                    not updated, and the position org chart and reporting
+                    structure no longer match. Decide one way to change
+                    reporting lines and train users on it.
+                </p>
+            </div>
+
+
+            <h2 id="integration">Links to Other Modules</h2>
+
+            <ul>
+                <li><strong>Recruiting:</strong> a job requisition can be created from a vacant position, using its data.</li>
+                <li><strong>Succession:</strong> the Succession Org Chart can use position data for planning, so positions are managed in Employee Central.</li>
+            </ul>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing creates a position for the Pune plant:
+                <em>Plant Manager, Pune</em>, based on the job classification
+                Plant Manager, with the parent position
+                <em>VP Operations</em>. The seat is vacant, so it shows as
+                open in the Position Org Chart.
+            </p>
+
+            <p>
+                Rahul, the HR manager, uses the position to start a job
+                requisition in Recruiting. When a candidate is hired, Meena
+                assigns the new employee to the position in Job Information,
+                and the job title, pay grade and manager follow from the
+                position. Later, when the plant manager leaves, the position
+                simply becomes vacant again and the structure around it stays
+                intact.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Ask Whether Position Management Is Needed</h3>
+
+            <p>
+                Companies that plan headcount by seat benefit most. Others
+                can run Employee Central well using only the company org
+                chart.
+            </p>
+
+            <h3>Define the Position Data Model Early</h3>
+
+            <p>
+                Decide which fields positions carry and which are copied to
+                Job Information. Changing this late means reworking data and
+                rules.
+            </p>
+
+            <h3>Agree One Way to Change Reporting Lines</h3>
+
+            <p>
+                Mixed methods cause the mismatch described above.
+            </p>
+
+            <h3>Plan Position Data Migration</h3>
+
+            <p>
+                Positions must exist before employees can be assigned to
+                them, so load positions first and employees second.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Confusing a job classification with a position.</li>
+                <li>Loading employees before the positions they belong to.</li>
+                <li>Changing the manager in Job Information instead of the parent position.</li>
+                <li>Expecting job fields to copy to the position without a business rule.</li>
+                <li>Using Position Management when the client does not need it.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Position Management Interview Questions</h2>
+
+            <h3>What is the difference between a position and a job classification?</h3>
+
+            <p>
+                A job classification describes a type of job. A position is a
+                specific seat based on it, with its own place in the
+                hierarchy.
+            </p>
+
+            <h3>What happens to a position when the employee leaves?</h3>
+
+            <p>
+                The position remains and becomes vacant.
+            </p>
+
+            <h3>How is the manager determined in Position Management?</h3>
+
+            <p>
+                The incumbent of the parent position becomes the direct
+                manager.
+            </p>
+
+            <h3>Where do you maintain the position hierarchy?</h3>
+
+            <p>
+                In the Position Org Chart, under Company Info in the main
+                menu.
+            </p>
+
+            <h3>How do positions connect to Recruiting?</h3>
+
+            <p>
+                A job requisition can be created from a vacant position and
+                filled with its data.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Is Position Management mandatory in Employee Central?</h3>
+
+            <p>
+                No. It is optional and is used when the company manages
+                its organization by positions.
+            </p>
+
+            <h3>Does a position keep history?</h3>
+
+            <p>
+                Yes. The Position object is effective dated.
+            </p>
+
+            <h3>Can one position have more than one employee?</h3>
+
+            <p>
+                A position can be set up to allow more than one person
+                depending on its configuration, which is a topic for a later
+                article.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                A position is a seat in the organization. It is based on a
+                job classification, linked to a parent position to form a
+                hierarchy, and filled by an employee through Job Information.
+                The Position Org Chart is where you see and maintain it.
+            </p>
+
+            <p>
+                That completes Phase 2, Core Concepts. In Phase 3 we begin
+                working with data, starting with CSV files.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 2: Core Concepts</strong>
+
+                <ol start="5">
+                    <li><a href="welcome-menu-options.html">Welcome Menu Options</a></li>
+                    <li><a href="personalizing-the-instance.html">Personalizing the Instance</a></li>
+                    <li><a href="organization-chart.html">Introduction to Organization Chart</a></li>
+                    <li class="current">Introduction to Position Org</li>
+                </ol>
+
+                <p class="series-next">
+                    Next: Phase 3, Data &amp; Configuration. See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
