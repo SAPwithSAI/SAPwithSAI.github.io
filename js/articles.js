@@ -1,4 +1,21 @@
 const articles = [
+    {
+    title: "SAP SuccessFactors Org Chart Explained: Views, Configuration and Troubleshooting",
+
+    description:
+        "Learn how the SAP SuccessFactors Org Chart works: where to find it, display options, matrix managers, Org Chart Configuration, permissions, and common problems when a manager's team does not show.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "9 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/organization-chart.html"
+},
 
     {
     title: "Personalizing the SAP SuccessFactors Instance: Logo, Themes and Branding",
