@@ -1444,13 +1444,13 @@ html {
     margin: 0;
     font-size: 16px;
 }
-
+/*
 @media (max-width: 700px) {
     .diagram figcaption::after {
         content: " (swipe sideways to see the whole diagram)";
     }
 }
-
+*/
 
 /* ========================================
    Logo in the header links to the home page
