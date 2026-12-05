@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Position Management in SuccessFactors Employee Central: Positions, Hierarchy and Position Org Chart",
+
+    description:
+        "Understand Position Management in SAP SuccessFactors Employee Central: what a position is, how it differs from a job and an employee, the position hierarchy, and how to use the Position Org Chart.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/position-org.html"
+},
+    {
     title: "SAP SuccessFactors Org Chart Explained: Views, Configuration and Troubleshooting",
 
     description:
