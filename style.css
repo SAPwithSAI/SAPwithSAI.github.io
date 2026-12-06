@@ -2098,3 +2098,10 @@ html[data-theme="dark"] { color-scheme: dark; }
     height: auto;
     border-radius: 8px;
 }
+
+.lp-violet { --accent: #0070f3; --tint: #f0f7ff; }
+
+[data-theme="dark"] .lp-violet {
+    --accent: #3b8cff;
+    --tint: #0f1b33;
+}
