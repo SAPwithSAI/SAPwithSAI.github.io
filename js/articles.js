@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Introduction to CSV Files in SAP SuccessFactors Employee Central: Templates, Encoding and Import Errors",
+
+    description:
+        "Learn how CSV files are used to load data into SAP SuccessFactors Employee Central: downloading templates, UTF-8 encoding, date formats, full purge vs incremental load, and common import errors.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/data-csv-files.html"
+},
+    {
     title: "Position Management in SuccessFactors Employee Central: Positions, Hierarchy and Position Org Chart",
 
     description:
