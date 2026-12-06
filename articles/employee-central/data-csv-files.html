@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Introduction to CSV Files in SAP SuccessFactors Employee Central: Templates, Encoding and Import Errors | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how CSV files are used to load data into SAP SuccessFactors Employee Central: downloading templates, UTF-8 encoding, date formats, full purge vs incremental load, and common import errors.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/data-csv-files.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Introduction to CSV Files in SAP SuccessFactors Employee Central: Templates, Encoding and Import Errors | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how CSV files are used to load data into SAP SuccessFactors Employee Central, and how to avoid common import errors.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/data-csv-files.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Introduction to CSV Files in SAP SuccessFactors Employee Central: Templates, Encoding and Import Errors",
+        "description": "Learn how CSV files are used to load data into SAP SuccessFactors Employee Central, and how to avoid common import errors.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/data-csv-files.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>CSV Files</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Introduction to CSV Files in SAP SuccessFactors Employee Central: Templates, Encoding and Import Errors</h1>
+
+            <p class="article-intro">
+                Almost all bulk data in Employee Central travels in CSV
+                files. This article explains what a CSV file is, why templates
+                matter, how to avoid the encoding and date mistakes that break
+                imports, and how to read an error message.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-csv">What is a CSV File?</a></li>
+                <li><a href="#where-used">Where CSV Files Are Used</a></li>
+                <li><a href="#templates">Always Start with the Template</a></li>
+                <li><a href="#business-keys">Business Keys and Effective Dates</a></li>
+                <li><a href="#encoding-dates">Encoding, Locale and Date Formats</a></li>
+                <li><a href="#load-types">Full Purge vs Incremental Load</a></li>
+                <li><a href="#import-order">Import Order Matters</a></li>
+                <li><a href="#errors">Common Import Errors</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                Phase 2 showed us how an organization is described, through the
+                <a href="organization-chart.html">org chart</a> and
+                <a href="position-org.html">positions</a>. Phase 3 is about
+                putting real data into the system. Whether you are loading
+                company structure or thousands of employees, the vehicle is
+                usually the same: a CSV file.
+            </p>
+
+            <p>
+                This article is the introduction. The complete walkthrough of
+                importing and exporting data, step by step, comes later in the
+                series.
+            </p>
+
+
+            <h2 id="what-is-csv">What is a CSV File?</h2>
+
+            <p>
+                CSV stands for Comma-Separated Values. It is a plain-text file
+                where each line is one record, and the values in the line are
+                separated by commas. The first line holds the column names.
+            </p>
+
+            <p>
+                Here is an illustration. This is only an example to show the
+                shape of a file. The real column names for your data always
+                come from your own downloaded template.
+            </p>
+
+<pre><code>user-id,start-date,department,location
+1001,01/04/2026,Production,Pune
+1002,01/04/2026,Finance,Chicago</code></pre>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    A CSV file is a spreadsheet saved as plain text. Excel can
+                    open and edit it, but the file itself is only text.
+                </p>
+            </div>
+
+
+            <h2 id="where-used">Where CSV Files Are Used</h2>
+
+            <ul>
+                <li><strong>Employee data:</strong> person, employment, job and compensation information, loaded through <em>Import Employee Data</em>.</li>
+                <li><strong>Foundation objects and MDF objects:</strong> company structure and custom objects, loaded through <em>Import and Export Data</em>.</li>
+                <li><strong>Picklists, rules and other configuration:</strong> many can also be exported and imported as files.</li>
+                <li><strong>Scheduled integrations:</strong> files can also be exchanged automatically on a schedule.</li>
+            </ul>
+
+            <p>
+                Both tools are reached from Admin Center, or by typing their
+                names in Action Search.
+            </p>
+
+
+            <h2 id="templates">Always Start with the Template</h2>
+
+            <p>
+                Never build an import file from memory or from an old
+                project. The structure of a file depends on your data model
+                configuration, so the safe way is to download the template
+                from the system.
+            </p>
+
+            <ol>
+                <li>Open the import tool in Admin Center.</li>
+                <li>Choose <strong>Download Template</strong> as the action.</li>
+                <li>Select the entity, such as Job Information or a particular object.</li>
+                <li>Download the file and fill it in.</li>
+            </ol>
+
+            <p>
+                The template contains the right columns, in the right order,
+                including required fields. When you download an import template
+                for employee data, you can choose which columns to include, but
+                the system forces the mandatory ones, for example the user ID
+                and start date for Job History. For some objects, a file
+                named <code>Import_Sequence.csv</code> is also generated. It
+                tells you the order in which the files must be imported.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Download a fresh template whenever the data model changes.
+                    An old template with missing or extra columns is a very
+                    common cause of failed imports.
+                </p>
+            </div>
+
+
+            <h2 id="business-keys">Business Keys and Effective Dates</h2>
+
+            <p>
+                Each row must be uniquely identified by a <strong>business
+                key</strong>. For effective-dated data, the key includes the
+                start date, and sometimes a sequence number. For example,
+                addresses are part of the person's data and are effective
+                dated, so a unique address row is identified by the person ID,
+                the effective start date and the address type.
+            </p>
+
+            <p>
+                That is why you cannot simply "add a row": the system
+                needs the right combination of key values to know what
+                you mean. If you have forgotten what effective dating is, see
+                <a href="effective-dating.html">our article on Effective
+                Dating</a>.
+            </p>
+
+
+            <h2 id="encoding-dates">Encoding, Locale and Date Formats</h2>
+
+            <h3>Encoding: use UTF-8</h3>
+
+            <p>
+                Save your file as UTF-8, so names with accents or non-English
+                characters are stored correctly. If you do not, special
+                characters can turn into question marks. In Excel, choose
+                <strong>CSV UTF-8 (Comma delimited)</strong> when saving. If
+                that option is missing, save the file, open it in Notepad and
+                save again with UTF-8 encoding.
+            </p>
+
+            <h3>File locale</h3>
+
+            <p>
+                The <strong>file locale</strong> you choose when importing
+                affects how dates, numbers and picklist values are read.
+                If your file uses day-month-year but the locale expects
+                month-day-year, the import may fail or, worse, load wrong
+                dates without an error.
+            </p>
+
+            <h3>Excel can change your data</h3>
+
+            <p>
+                Excel likes to "help". It can drop leading zeros from IDs,
+                change a date into another format, or turn long numbers into
+                scientific notation. Format sensitive columns as text before
+                saving, and check the file in a plain text editor.
+            </p>
+
+
+            <h2 id="load-types">Full Purge vs Incremental Load</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mode</th>
+                            <th>What it does</th>
+                            <th>Use it when</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Incremental Load</strong></td>
+                            <td>Adds new records and corrects or updates existing ones, leaving other data alone.</td>
+                            <td>Normal updates, and most day-to-day loads.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Full Purge</strong></td>
+                            <td>Overwrites the matching records with what is in the file.</td>
+                            <td>Only when you really want to replace data, and you have a backup.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Full Purge can delete data that is not in your file. Use
+                    it only in a test instance until you fully understand
+                    its effect.
+                </p>
+            </div>
+
+            <p>
+                Before importing, use the <strong>Validate Import File</strong>
+                option. For large files, or when something fails, follow the
+                progress in <strong>Monitor Jobs</strong>, where you can
+                download the result file with the error messages.
+            </p>
+
+
+            <h2 id="import-order">Import Order Matters</h2>
+
+            <p>
+                Data refers to other data, so the order of loading is
+                important. As a rule:
+            </p>
+
+            <ol>
+                <li>Picklists and configuration first.</li>
+                <li>Foundation objects (company, department, location and so on).</li>
+                <li>Positions, if you use Position Management.</li>
+                <li>Employees and their job, compensation and personal data.</li>
+            </ol>
+
+            <p>
+                A job information row that points to a department which does
+                not exist yet will be rejected.
+            </p>
+
+
+            <h2 id="errors">Common Import Errors</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symptom</th>
+                            <th>Likely cause</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A required field is reported as empty.</td>
+                            <td>The column is missing or blank. Compare with a fresh template.</td>
+                        </tr>
+                        <tr>
+                            <td>A referenced object "does not exist".</td>
+                            <td>It was not loaded yet, or does not exist on the row's start date.</td>
+                        </tr>
+                        <tr>
+                            <td>A picklist value is invalid.</td>
+                            <td>The value is spelled differently from the picklist option, or the field is not linked to that picklist.</td>
+                        </tr>
+                        <tr>
+                            <td>An end date error on one row.</td>
+                            <td>The end date in the file differs from the end date already in the system.</td>
+                        </tr>
+                        <tr>
+                            <td>Question marks instead of special characters.</td>
+                            <td>The file was not saved as UTF-8.</td>
+                        </tr>
+                        <tr>
+                            <td>Wrong or rejected dates.</td>
+                            <td>The file locale and the file's date format do not match.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing needs to load 400 employees from its old
+                HR system. Meena downloads the Job Information template and
+                her colleague fills it in using Excel. The first import fails
+                for 35 rows.
+            </p>
+
+            <p>
+                Meena opens the result file in Monitor Jobs. The error says
+                the department does not exist on the start date. She finds
+                that the departments were created with a start date later than
+                the employees' hire dates. She corrects the department start
+                dates, loads them again, and then re-imports the employee
+                file. The same 35 rows now load without errors.
+            </p>
+
+            <p>
+                Another problem showed up in the Pune plant data: employee
+                names with accents appeared as question marks. The file had
+                not been saved as UTF-8, so she saved it again in the right
+                format and re-imported.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Always Test with a Small File</h3>
+
+            <p>
+                Load five or ten rows first. Errors are easier to understand
+                in a small file.
+            </p>
+
+            <h3>Keep a Copy of Every File</h3>
+
+            <p>
+                Save each file you import, with the date and the instance
+                name. It is your proof and your restore point.
+            </p>
+
+            <h3>Automate Data Checks</h3>
+
+            <p>
+                Check duplicates, missing managers and invalid dates in
+                Excel before you import, so the system does not have to find
+                them for you.
+            </p>
+
+            <h3>Protect Personal Data</h3>
+
+            <p>
+                CSV files contain sensitive employee data. Store them in a
+                secure place, and delete them from shared folders and
+                emails.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Building the file without downloading the latest template.</li>
+                <li>Saving in the wrong encoding.</li>
+                <li>Ignoring the file locale setting.</li>
+                <li>Using Full Purge when Incremental Load was meant.</li>
+                <li>Loading employees before the foundation objects.</li>
+                <li>Letting Excel change dates and remove leading zeros.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">CSV and Import Interview Questions</h2>
+
+            <h3>Why should you download a template before importing?</h3>
+
+            <p>
+                Because the columns depend on your data model configuration,
+                and the template always matches the current system.
+            </p>
+
+            <h3>What is the difference between Full Purge and Incremental Load?</h3>
+
+            <p>
+                Incremental Load inserts and corrects records. Full Purge
+                overwrites matching records with the file's content.
+            </p>
+
+            <h3>What file encoding should be used?</h3>
+
+            <p>
+                UTF-8, so special characters are stored correctly.
+            </p>
+
+            <h3>What is a business key?</h3>
+
+            <p>
+                The unique combination of fields that identifies a record,
+                which for effective-dated data includes the start date.
+            </p>
+
+            <h3>Where do you check why an import failed?</h3>
+
+            <p>
+                In Monitor Jobs, where the result file contains the error
+                messages for each row.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I open a CSV file in Excel?</h3>
+
+            <p>
+                Yes, but take care that Excel does not change dates and IDs,
+                and save as CSV UTF-8.
+            </p>
+
+            <h3>Do I have to import every column?</h3>
+
+            <p>
+                No. For some imports you can download a template with only the
+                columns you need, as long as the required ones are included.
+                This is called a partial import.
+            </p>
+
+            <h3>Can imports be scheduled?</h3>
+
+            <p>
+                Yes. Files can be imported on a schedule using the system's
+                job tools, which we will cover in the article on imports and
+                exports.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                CSV files are the workhorse of data loading in Employee
+                Central. Use a fresh template, respect business keys and
+                effective dates, save in UTF-8, choose the right locale and
+                load mode, and import in the right order. When something
+                fails, the result file in Monitor Jobs tells you why.
+            </p>
+
+            <p>
+                Next we look at the structure those files must fit: the data
+                model.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 3: Data &amp; Configuration</strong>
+
+                <ol start="9">
+                    <li class="current">Introduction to Data (.csv) Files</li>
+                    <li>Data Models: Corporate Data Model</li>
+                    <li>Foundation Objects Configuration</li>
+                    <li>Manage Business Configuration</li>
+                </ol>
+
+                <p class="series-next">
+                    Previous: <a href="position-org.html">Introduction to Position Org</a>.
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
