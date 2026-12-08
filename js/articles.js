@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "SuccessFactors Data Models Explained: Corporate Data Model, Succession Data Model and Country-Specific Models",
+
+    description:
+        "Understand the four data models in SAP SuccessFactors Employee Central: Corporate Data Model, Succession Data Model and their country-specific versions. Learn what each controls, where to find it and how to change it safely.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/data-models-corporate-data-model.html"
+},
+    {
     title: "Introduction to CSV Files in SAP SuccessFactors Employee Central: Templates, Encoding and Import Errors",
 
     description:
