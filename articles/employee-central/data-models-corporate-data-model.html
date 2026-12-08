@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SuccessFactors Data Models Explained: Corporate Data Model, Succession Data Model and Country-Specific Models | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Understand the four data models in SAP SuccessFactors Employee Central: Corporate Data Model, Succession Data Model and their country-specific versions. Learn what each controls, where to find it and how to change it safely.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/data-models-corporate-data-model.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="SuccessFactors Data Models Explained: Corporate Data Model, Succession Data Model and Country-Specific Models | SAPwithSAI">
+    <meta property="og:description"
+        content="Understand the four data models in SAP SuccessFactors Employee Central and how to change them safely.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/data-models-corporate-data-model.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "SuccessFactors Data Models Explained: Corporate Data Model, Succession Data Model and Country-Specific Models",
+        "description": "Understand the four data models in SAP SuccessFactors Employee Central and how to change them safely.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/data-models-corporate-data-model.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Data Models</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>SuccessFactors Data Models Explained: Corporate Data Model, Succession Data Model and Country-Specific Models</h1>
+
+            <p class="article-intro">
+                The data model decides which fields exist, what they are
+                called and who sees them. This article explains the four data
+                models in Employee Central, what each one controls, and how
+                to change them without breaking the system.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-data-model">What is a Data Model?</a></li>
+                <li><a href="#four-models">The Four Data Models</a></li>
+                <li><a href="#hris-elements">HRIS Elements and Fields</a></li>
+                <li><a href="#country-specific">Why Country-Specific Models Exist</a></li>
+                <li><a href="#where-to-find">Where to Find and Change Them</a></li>
+                <li><a href="#xml-example">A Look Inside the XML</a></li>
+                <li><a href="#safe-changes">How to Change a Data Model Safely</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In the <a href="data-csv-files.html">previous article</a> we
+                saw that every CSV template matches your system's
+                configuration. The data model is where that configuration is
+                defined. If a field does not appear in a template, a screen
+                or an import, the first place to look is the data model.
+            </p>
+
+
+            <h2 id="what-is-data-model">What is a Data Model?</h2>
+
+            <p>
+                A data model is the blueprint of the data stored in the
+                system. It defines which objects and fields exist, their
+                labels, their length and whether they are visible. In
+                Employee Central, data models are maintained as XML files.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    The data model is the list of fields the system offers,
+                    and the rules about how each field is shown.
+                </p>
+            </div>
+
+
+            <h2 id="four-models">The Four Data Models</h2>
+
+            <p>
+                There are four data models in Employee Central, which come as
+                two pairs: a general model and a country-specific version of
+                it.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data model</th>
+                            <th>What it mainly controls</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Corporate Data Model (CDM)</strong></td>
+                            <td>The foundation objects defined in XML, with their fields and labels. It is the first data model set up in a new instance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Country/Region-Specific Corporate Data Model (CSF-CDM)</strong></td>
+                            <td>Country-specific fields for the corporate data, such as the fields of a corporate address in a given country.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Succession Data Model (SDM)</strong></td>
+                            <td>The employee data itself: person information, job information, compensation and other HRIS elements.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Country/Region-Specific Succession Data Model (CSF-SDM)</strong></td>
+                            <td>Country-specific versions of employee data, for example extra job information fields for one country.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <strong>Remember</strong>
+                <p>
+                    The Corporate Data Model describes the company structure.
+                    The Succession Data Model describes the employee. The name
+                    "Succession" is historical and does not mean it is only
+                    used for succession planning.
+                </p>
+            </div>
+
+            <p>
+                The country-specific corporate model is a legacy area. Many
+                items that used to live there have since moved to the
+                Metadata Framework (MDF), and little remains, such as
+                corporate addresses. We will cover MDF later in the series.
+            </p>
+
+
+            <h2 id="hris-elements">HRIS Elements and Fields</h2>
+
+            <p>
+                Inside a data model, data is organised into
+                <strong>HRIS elements</strong>. Each element is a block of
+                related data, and it contains <strong>HRIS fields</strong>.
+                Examples of employee data elements are:
+            </p>
+
+            <ul>
+                <li><code>personInfo</code>: personal information such as names and dates of birth.</li>
+                <li><code>jobInfo</code>: job information such as job classification, manager and location.</li>
+                <li><code>compInfo</code>: compensation information.</li>
+            </ul>
+
+            <p>
+                A field has an ID, a label, a maximum length and a
+                visibility setting that decides whether and where it is
+                shown.
+            </p>
+
+
+            <h2 id="country-specific">Why Country-Specific Models Exist</h2>
+
+            <p>
+                A company that operates in several countries needs different
+                data in each. A US employee has information that makes no
+                sense for an employee in India, and the other way round. The
+                country-specific models let you add or hide fields for one
+                country without changing the others.
+            </p>
+
+            <p>
+                The general model holds the base fields used everywhere, and
+                the country-specific model adds fields on top for each
+                country, identified by a country code in the file.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    A mismatch between the base element and its country
+                    versions can cause errors, for example in section
+                    configuration for job information. Always keep the base
+                    and country settings consistent.
+                </p>
+            </div>
+
+
+            <h2 id="where-to-find">Where to Find and Change Them</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data model</th>
+                            <th>Admin Center tool</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Corporate Data Model</td>
+                            <td>Import/Export Corporate Data Model</td>
+                            <td>Can be exported and re-imported in Admin Center.</td>
+                        </tr>
+                        <tr>
+                            <td>Country/Region-Specific CDM</td>
+                            <td>Import/Export Country/Region-Specific XML for Corporate Data Model</td>
+                            <td>Can be exported and re-imported in Admin Center.</td>
+                        </tr>
+                        <tr>
+                            <td>Succession Data Model</td>
+                            <td>Export Succession Data Model</td>
+                            <td>Export is available in Admin Center. Import normally needs Provisioning.</td>
+                        </tr>
+                        <tr>
+                            <td>Country/Region-Specific SDM</td>
+                            <td>Export Country/Region-Specific Succession Data Model</td>
+                            <td>Export is available in Admin Center. Import normally needs Provisioning.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Administrators who do not have access to Provisioning can use
+                <strong>Manage Business Configuration</strong> in Admin Center
+                to change many Succession Data Model elements without editing
+                XML. We cover that tool in Article 12.
+            </p>
+
+            <h3>Permissions</h3>
+
+            <p>
+                Importing and exporting the corporate models needs
+                administrator permissions under <strong>Manage Foundation
+                Objects</strong>. Exporting the succession models needs
+                permissions under Admin Center Permissions. If a tool is
+                missing from Admin Center, check the permission role first.
+            </p>
+
+
+            <h2 id="xml-example">A Look Inside the XML</h2>
+
+            <p>
+                You do not need to be a programmer to read a data model.
+                Here is an example of the shape of one field. It is only an
+                illustration, and the fields in your own file will differ.
+            </p>
+
+<pre><code>&lt;hris-element id="corporateAddress"&gt;
+    &lt;hris-field max-length="256" id="address3" visibility="both"&gt;
+        &lt;label&gt;Address 3&lt;/label&gt;
+    &lt;/hris-field&gt;
+&lt;/hris-element&gt;</code></pre>
+
+            <p>
+                The element is the block, the field has an ID and a length,
+                and the visibility setting decides how it shows. In the file
+                you will see values such as <code>both</code> and
+                <code>none</code>, where <code>none</code> keeps the field
+                hidden. The label is the text users see. We will go deeper
+                into XML in Article 17.
+            </p>
+
+
+            <h2 id="safe-changes">How to Change a Data Model Safely</h2>
+
+            <ol>
+                <li><strong>Export a backup</strong> of the current data model before any change.</li>
+                <li>Edit a copy of the file in an XML editor, not in Notepad or Word.</li>
+                <li>Make one small change at a time.</li>
+                <li>Import the file in the <strong>test instance</strong> first.</li>
+                <li>Check the screen, the template download and an import.</li>
+                <li>Repeat in production after approval.</li>
+            </ol>
+
+            <p>
+                If a change does not seem to take effect, the cached
+                metadata may need to be refreshed. In Admin Center, the tool
+                <strong>OData API Metadata Refresh and Export</strong>
+                clears that cache.
+            </p>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing wants a custom field called "Shift" in
+                job information for its plants. The consultant exports the
+                Succession Data Model as a backup, then uses Manage Business
+                Configuration in the test instance to enable and label a
+                custom field in <code>jobInfo</code>.
+            </p>
+
+            <p>
+                After saving, Meena downloads a fresh job information
+                template and finds the new column. She imports a few test rows
+                and checks the screen. The India team needs the field, but
+                the US team does not, so the consultant sets the field to be
+                visible only for India in the country-specific model. After
+                approval, the same steps are repeated in production.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Keep Model Versions</h3>
+
+            <p>
+                Save each exported file with the date and instance name.
+                It is your rollback if a change goes wrong.
+            </p>
+
+            <h3>Prefer the Configuration Tool</h3>
+
+            <p>
+                Where Manage Business Configuration can do the job, use it.
+                It is safer than hand-editing XML.
+            </p>
+
+            <h3>Do Not Create Fields Without a Reason</h3>
+
+            <p>
+                Each new field must be loaded, secured, translated and
+                maintained. Check whether a standard field already does the
+                job.
+            </p>
+
+            <h3>Mind Country Differences</h3>
+
+            <p>
+                Ask which countries are in scope early, since each can need
+                its own fields and rules.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Editing the data model without a backup.</li>
+                <li>Changing production before testing in a test instance.</li>
+                <li>Confusing the Corporate Data Model with the Succession Data Model.</li>
+                <li>Letting base and country-specific settings disagree.</li>
+                <li>Using a general text editor that damages the XML.</li>
+                <li>Forgetting to download a new import template afterwards.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Data Model Interview Questions</h2>
+
+            <h3>How many data models are there in Employee Central?</h3>
+
+            <p>
+                Four: the Corporate Data Model, the Country/Region-Specific
+                Corporate Data Model, the Succession Data Model and the
+                Country/Region-Specific Succession Data Model.
+            </p>
+
+            <h3>What is the difference between the Corporate and Succession Data Models?</h3>
+
+            <p>
+                The Corporate Data Model defines foundation objects and
+                company structure. The Succession Data Model defines employee
+                data such as personal and job information.
+            </p>
+
+            <h3>What is an HRIS element?</h3>
+
+            <p>
+                A block of related data in a data model, containing HRIS
+                fields, for example job information.
+            </p>
+
+            <h3>Why do country-specific data models exist?</h3>
+
+            <p>
+                So that fields and rules can differ by country without
+                changing the global model.
+            </p>
+
+            <h3>Which tool lets you change employee data fields without XML?</h3>
+
+            <p>
+                Manage Business Configuration in Admin Center.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I re-import data models in Admin Center?</h3>
+
+            <p>
+                The corporate models can be imported and exported there. For
+                the succession models, export is available in Admin Center,
+                while import normally requires Provisioning.
+            </p>
+
+            <h3>Do I need to know XML for Employee Central?</h3>
+
+            <p>
+                You should be able to read it. Many changes can be made
+                with Manage Business Configuration, but XML is still
+                part of consulting work.
+            </p>
+
+            <h3>Why did my new field not appear?</h3>
+
+            <p>
+                Check the visibility setting, the permissions, the country
+                version of the field, and whether the metadata cache needs
+                a refresh.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Data models define the fields of Employee Central. The
+                Corporate Data Model describes the company structure, the
+                Succession Data Model describes the employee, and each has
+                a country-specific version. Back up, change in small steps,
+                and always test before production.
+            </p>
+
+            <p>
+                Next, we look at the building blocks of the company
+                structure itself: foundation objects.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 3: Data &amp; Configuration</strong>
+
+                <ol start="9">
+                    <li><a href="data-csv-files.html">Introduction to Data (.csv) Files</a></li>
+                    <li class="current">Data Models: Corporate Data Model</li>
+                    <li>Foundation Objects Configuration</li>
+                    <li>Manage Business Configuration</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
