@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foundation Objects in SAP SuccessFactors Employee Central: Legal Entity, Department, Location and Cost Center | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn what foundation objects are in SAP SuccessFactors Employee Central: legal entity, business unit, division, department, location and cost center, the difference between MDF-based and legacy objects, associations, and how to create records.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/foundation-objects-configuration.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Foundation Objects in SAP SuccessFactors Employee Central: Legal Entity, Department, Location and Cost Center | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn what foundation objects are, the company structure hierarchy, MDF-based vs legacy objects, and how to create records.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/foundation-objects-configuration.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Foundation Objects in SAP SuccessFactors Employee Central: Legal Entity, Department, Location and Cost Center",
+        "description": "Learn what foundation objects are, the company structure hierarchy, MDF-based vs legacy objects, and how to create records.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/foundation-objects-configuration.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Foundation Objects</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Foundation Objects in SAP SuccessFactors Employee Central: Legal Entity, Department, Location and Cost Center</h1>
+
+            <p class="article-intro">
+                Foundation objects are the building blocks of the company
+                structure. Every employee record points to them. This
+                article explains each one, how they relate, the two
+                ways they are managed, and how to create records.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>11 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-fo">What is a Foundation Object?</a></li>
+                <li><a href="#structure">The Organization Structure Objects</a></li>
+                <li><a href="#two-kinds">MDF-Based vs Legacy Foundation Objects</a></li>
+                <li><a href="#other-fos">Other Foundation Objects</a></li>
+                <li><a href="#associations">Associations</a></li>
+                <li><a href="#create-records">Creating Foundation Records</a></li>
+                <li><a href="#permissions">Permissions</a></li>
+                <li><a href="#sample-hierarchy">A Sample Hierarchy</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In the <a href="data-models-corporate-data-model.html">last
+                article</a> we saw that the Corporate Data Model describes
+                the company structure. Now we meet the objects it describes.
+                We touched on them in the
+                <a href="successfactors-terminology.html">terminology
+                article</a>, and here we go into the detail.
+            </p>
+
+
+            <h2 id="what-is-fo">What is a Foundation Object?</h2>
+
+            <p>
+                Foundation objects are used to set up data that is shared
+                across the whole company, such as departments, locations and
+                cost centers. Instead of typing a department name into each
+                employee record, the record points to a foundation object.
+                This keeps the data consistent and lets you report on it.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    A foundation object is a shared master data record, such
+                    as a department or a location, that many employee
+                    records refer to.
+                </p>
+            </div>
+
+            <p>
+                Foundation objects are effective dated, so you can create a
+                new department from a future date, or rename one without
+                losing its history.
+            </p>
+
+
+            <h2 id="structure">The Organization Structure Objects</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Object</th>
+                            <th>What it represents</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Legal Entity (Company)</strong></td>
+                            <td>The legal company that employs people. Country-specific fields depend on the country chosen.</td>
+                            <td>Sunrise Manufacturing India Pvt Ltd</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Business Unit</strong></td>
+                            <td>A business area or line of business of the company, not a geographical one.</td>
+                            <td>Manufacturing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Division</strong></td>
+                            <td>A level below the Business Unit, a sub-division of the business function.</td>
+                            <td>Plant Operations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Department</strong></td>
+                            <td>Similar to a division, normally the lowest level of the structure.</td>
+                            <td>Production</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Location</strong></td>
+                            <td>Where people work, with the address.</td>
+                            <td>Pune Plant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost Center</strong></td>
+                            <td>A budget unit where an employee's costs are assigned in finance and payroll.</td>
+                            <td>CC-1001 Plant Operations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>How they relate</h3>
+
+            <p>
+                The usual order is Legal Entity, then Business Unit, then
+                Division, then Department. These can be flexible. A division
+                can belong to more than one business unit, and a department
+                to more than one division. Divisions and departments can also
+                have a parent of the same type, which builds a hierarchy.
+            </p>
+
+            <p>
+                A <strong>Cost Center</strong> is different. It is not part
+                of the organizational hierarchy. It is usually assigned to the
+                legal entity, and sometimes to the department. It has a
+                <em>Parent Cost Center</em> field, so cost centers can form
+                their own hierarchy.
+            </p>
+
+            <p>
+                If you know SAP ERP, a legal entity is similar to a company
+                code, and a location is often similar to a personnel area or
+                subarea.
+            </p>
+
+
+            <h2 id="two-kinds">MDF-Based vs Legacy Foundation Objects</h2>
+
+            <p>
+                This is the most important idea in this article. Foundation
+                objects are managed in two different ways, with different tools.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>MDF-based</th>
+                            <th>Legacy (XML-based)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Examples</strong></td>
+                            <td>Legal Entity, Business Unit, Division, Department, Cost Center, Job Classification, Job Function, Pay Group, Pay Calendar</td>
+                            <td>Location, Location Group, Geozone, Pay Grade, Pay Range, Pay Component, Pay Component Group, Frequency, Dynamic Role, Event Reason, Workflow</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Configured in</strong></td>
+                            <td>Configure Object Definitions</td>
+                            <td>The Corporate Data Model (XML)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Records created in</strong></td>
+                            <td>Manage Data</td>
+                            <td>Manage Organization, Pay and Job Structures</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Imported with</strong></td>
+                            <td>Import and Export Data</td>
+                            <td>Import Foundation Data</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Over the years SAP moved many foundation objects to the
+                Metadata Framework (MDF), which is why the list is split. The
+                old Import Foundation Data option no longer supports the
+                objects that were moved, so use Import and Export Data for
+                them. We cover MDF itself in Article 18.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    When a colleague says "I can't find the department in
+                    Manage Organization, Pay and Job Structures", the answer
+                    is usually: it is MDF-based, so look in Manage Data.
+                </p>
+            </div>
+
+
+            <h2 id="other-fos">Other Foundation Objects</h2>
+
+            <p>
+                Besides the organization structure, you will meet foundation
+                objects for pay and job data. You do not need all of them now,
+                but you should recognise the names:
+            </p>
+
+            <ul>
+                <li><strong>Job Classification and Job Function:</strong> define jobs, and group them.</li>
+                <li><strong>Pay Grade, Pay Range, Pay Component and Pay Group:</strong> the pay structure.</li>
+                <li><strong>Location Group and Geozone:</strong> groupings of locations, for example for reporting or pay differences by area.</li>
+                <li><strong>Event Reason, Workflow and Dynamic Role:</strong> process-related objects, which we meet again in Phase 6.</li>
+            </ul>
+
+
+            <h2 id="associations">Associations</h2>
+
+            <p>
+                An <strong>association</strong> links one foundation object
+                to another, so users see only sensible choices. For example,
+                a business unit consists of several departments, so you
+                associate one business unit with many departments.
+            </p>
+
+            <p>
+                Associations can be chained. When a user selects a legal
+                entity, the list of business units is filtered to those
+                associated with it, and then the departments are filtered by
+                the business unit chosen. An association always goes from
+                the child object to the parent object, for example from
+                Location (child) to Legal Entity (parent).
+            </p>
+
+
+            <h2 id="create-records">Creating Foundation Records</h2>
+
+            <h3>For MDF-based objects</h3>
+
+            <ol>
+                <li>Open <strong>Manage Data</strong> in Admin Center.</li>
+                <li>Choose <strong>Create New</strong> and select the object type, such as Department.</li>
+                <li>Fill in the code, name, start date and the other fields.</li>
+                <li>Save.</li>
+            </ol>
+
+            <h3>For legacy objects</h3>
+
+            <ol>
+                <li>Open <strong>Manage Organization, Pay and Job Structures</strong>.</li>
+                <li>Choose <strong>Create New</strong> and select the object type, such as Location.</li>
+                <li>Fill in the fields and save.</li>
+                <li>Search for the record to check it was created.</li>
+            </ol>
+
+            <p>
+                For many records, use a CSV file instead, as described in the
+                <a href="data-csv-files.html">article on CSV files</a>.
+                Create referenced records first. For example, if a location
+                is associated with a legal entity, the legal entity record
+                must already exist before you import the location.
+            </p>
+
+
+            <h2 id="permissions">Permissions</h2>
+
+            <p>
+                Access to foundation objects and their records is controlled
+                by administrator permissions, mainly:
+            </p>
+
+            <ul>
+                <li>Manage Foundation Objects</li>
+                <li>Manage Foundation Object Types</li>
+                <li>MDF Foundation Objects</li>
+                <li>Metadata Framework</li>
+            </ul>
+
+            <p>
+                If an administrator cannot see a tool or an object type,
+                check these permissions in the role first.
+            </p>
+
+
+            <h2 id="sample-hierarchy">A Sample Hierarchy</h2>
+
+            <p>
+                Here is a small structure for our running example. It is
+                illustrative only.
+            </p>
+
+<pre><code>Legal Entity: Sunrise Manufacturing India Pvt Ltd
+ └ Business Unit: Manufacturing
+    └ Division: Plant Operations
+       ├ Department: Production
+       └ Department: Quality
+Location: Pune Plant
+Cost Center: CC-1001 Plant Operations</code></pre>
+
+            <p>
+                An employee in Pune would then point to the legal entity,
+                the department Production, the location Pune Plant and the
+                cost center CC-1001 in their Job Information.
+            </p>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing is adding a Quality department at the
+                Pune plant. Meena opens Manage Data, creates the department
+                with a start date of the first of next month, and associates
+                it with the Plant Operations division.
+            </p>
+
+            <p>
+                When Rahul later hires a quality inspector, the Department
+                list in Job Information offers Quality only after the
+                start date. The new inspector is also assigned to the
+                Pune location and the cost center CC-1001. Because
+                associations are in place, the choices are filtered to
+                the right legal entity.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Design the Structure with HR and Finance</h3>
+
+            <p>
+                Agree on how many levels the company really needs. A
+                structure that is too deep makes data entry and reporting
+                harder.
+            </p>
+
+            <h3>Decide Naming and Code Rules</h3>
+
+            <p>
+                Codes are used in imports and integrations, so keep them
+                stable and unique. Names can change later, codes should not.
+            </p>
+
+            <h3>Mind the Effective Dates</h3>
+
+            <p>
+                A foundation object must exist on the date it is used. A
+                department starting after the employee's hire date is a
+                common cause of import errors.
+            </p>
+
+            <h3>Know Which Tool Applies</h3>
+
+            <p>
+                Know whether an object is MDF-based or legacy before
+                you search for it.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Looking for MDF-based objects in the legacy tool, and the other way round.</li>
+                <li>Loading employees before their foundation objects.</li>
+                <li>Setting a start date later than the employees' hire dates.</li>
+                <li>Treating a cost center as part of the organization hierarchy.</li>
+                <li>Using changing names as codes.</li>
+                <li>Placing associations on the parent instead of the child.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Foundation Object Interview Questions</h2>
+
+            <h3>What is a foundation object?</h3>
+
+            <p>
+                A shared master data record, such as a department or
+                location, that employee records refer to.
+            </p>
+
+            <h3>Name the organization structure foundation objects.</h3>
+
+            <p>
+                Legal Entity, Business Unit, Division, Department, Location
+                and Cost Center.
+            </p>
+
+            <h3>What is the difference between MDF-based and legacy foundation objects?</h3>
+
+            <p>
+                MDF-based objects are configured in Configure Object
+                Definitions, created in Manage Data and imported with Import
+                and Export Data. Legacy objects are defined in the Corporate
+                Data Model, created in Manage Organization, Pay and Job
+                Structures and imported with Import Foundation Data.
+            </p>
+
+            <h3>Is the cost center part of the organization hierarchy?</h3>
+
+            <p>
+                No. It is assigned to the legal entity or sometimes the
+                department, and can have its own parent cost center.
+            </p>
+
+            <h3>In which direction does an association go?</h3>
+
+            <p>
+                From the child object to the parent object.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can a department belong to more than one division?</h3>
+
+            <p>
+                Yes. A department can belong to multiple divisions, and a
+                division to multiple business units.
+            </p>
+
+            <h3>Are foundation objects effective dated?</h3>
+
+            <p>
+                Yes. That lets you plan changes in advance and keep history.
+            </p>
+
+            <h3>Do I need all foundation objects in a project?</h3>
+
+            <p>
+                No. Use only those the client's processes need.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Foundation objects form the shared structure of the company:
+                legal entity, business unit, division, department, location
+                and cost center. Know which are MDF-based and which are
+                legacy, create them before the employees that use them, and
+                keep effective dates in mind.
+            </p>
+
+            <p>
+                Next, we look at the tool consultants use to configure how
+                the employee screens use these objects: Manage Business
+                Configuration.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 3: Data &amp; Configuration</strong>
+
+                <ol start="9">
+                    <li><a href="data-csv-files.html">Introduction to Data (.csv) Files</a></li>
+                    <li><a href="data-models-corporate-data-model.html">Data Models: Corporate Data Model</a></li>
+                    <li class="current">Foundation Objects Configuration</li>
+                    <li>Manage Business Configuration</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
