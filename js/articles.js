@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Foundation Objects in SAP SuccessFactors Employee Central: Legal Entity, Department, Location and Cost Center",
+
+    description:
+        "Learn what foundation objects are in SAP SuccessFactors Employee Central: legal entity, business unit, division, department, location and cost center, the difference between MDF-based and legacy objects, associations, and how to create records.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "11 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/foundation-objects-configuration.html"
+},
+    {
     title: "SuccessFactors Data Models Explained: Corporate Data Model, Succession Data Model and Country-Specific Models",
 
     description:
