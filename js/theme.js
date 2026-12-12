@@ -4,7 +4,7 @@
     var root = document.documentElement;
 
     /* 1. Apply the saved theme immediately (prevents a white flash) */
-    var theme = "light";
+    var theme = "dark";
 
     try {
         var saved = localStorage.getItem(KEY);
