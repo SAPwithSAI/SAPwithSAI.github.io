@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Manage Business Configuration in SAP SuccessFactors Employee Central: Fields, Labels, Visibility and Custom Fields",
+
+    description:
+        "Learn how to use Manage Business Configuration (BCUI) in SAP SuccessFactors Employee Central to relabel fields, make fields required, change visibility, add custom fields and assign rules, without editing XML.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/manage-business-configuration.html"
+},
+    {
     title: "Foundation Objects in SAP SuccessFactors Employee Central: Legal Entity, Department, Location and Cost Center",
 
     description:
