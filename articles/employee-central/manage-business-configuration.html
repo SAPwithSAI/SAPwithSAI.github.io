@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Business Configuration in SAP SuccessFactors Employee Central: Fields, Labels, Visibility and Custom Fields | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how to use Manage Business Configuration (BCUI) in SAP SuccessFactors Employee Central to relabel fields, make fields required, change visibility, add custom fields and assign rules, without editing XML.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/manage-business-configuration.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Manage Business Configuration in SAP SuccessFactors Employee Central: Fields, Labels, Visibility and Custom Fields | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how to use Manage Business Configuration (BCUI) to configure Employee Central fields without editing XML.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/manage-business-configuration.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Manage Business Configuration in SAP SuccessFactors Employee Central: Fields, Labels, Visibility and Custom Fields",
+        "description": "Learn how to use Manage Business Configuration (BCUI) to configure Employee Central fields without editing XML.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/manage-business-configuration.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Manage Business Configuration</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Manage Business Configuration in SAP SuccessFactors Employee Central: Fields, Labels, Visibility and Custom Fields</h1>
+
+            <p class="article-intro">
+                Manage Business Configuration is the tool consultants use
+                every day to shape Employee Central screens. This article
+                explains what it does, how its settings work, and how to
+                add a field step by step without editing XML.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-mbc">What is Manage Business Configuration?</a></li>
+                <li><a href="#layout">What You See in the Tool</a></li>
+                <li><a href="#field-properties">Field Properties</a></li>
+                <li><a href="#what-you-can-do">What You Can Do with It</a></li>
+                <li><a href="#person-types">Global, Country and Person Type Settings</a></li>
+                <li><a href="#add-field">Step by Step: Adding a Custom Field</a></li>
+                <li><a href="#rules">Assigning Business Rules</a></li>
+                <li><a href="#permissions">Permissions: Two Layers</a></li>
+                <li><a href="#troubleshooting">Why Is My Field Not Showing?</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In the <a href="data-models-corporate-data-model.html">data
+                model article</a> we learned that the Succession Data Model
+                defines the fields of employee data, and that many changes can
+                be made without editing XML. This is the tool that makes that
+                possible. It is also the natural next step after
+                <a href="foundation-objects-configuration.html">foundation
+                objects</a>, because it controls how those objects appear
+                on employee screens.
+            </p>
+
+
+            <h2 id="what-is-mbc">What is Manage Business Configuration?</h2>
+
+            <p>
+                Manage Business Configuration, often shortened to MBC or BCUI
+                (Business Configuration UI), is an Admin Center tool for
+                configuring HR objects and fields through a screen, instead
+                of editing the XML of the Succession Data Model by hand.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    MBC is a user interface on top of the Succession Data
+                    Model. You change fields on screen, and the tool updates
+                    the underlying configuration for you.
+                </p>
+            </div>
+
+            <p>
+                You can open it by searching for
+                <strong>Manage Business Configuration</strong> in Action
+                Search or in the Admin Center search box.
+            </p>
+
+
+            <h2 id="layout">What You See in the Tool</h2>
+
+            <p>
+                On the left, you see a list of the areas you can configure.
+                Under <strong>Employee Central</strong>, you find the
+                <strong>HRIS Elements</strong> and the country-specific
+                elements from the data models. Examples are
+                <code>personalInfo</code>, <code>jobInfo</code> and
+                <code>compInfo</code>. If you also use the Employee Profile,
+                you see its fields in a separate list.
+            </p>
+
+            <p>
+                Each HRIS element is reflected as a block in the People
+                Profile. When you open an element, you see its fields, and
+                each field has a details section where you set its
+                properties.
+            </p>
+
+            <!-- Add your own screenshot here:
+            <figure class="diagram img-medium">
+                <img src="../../assets/images/employee-central/manage-business-configuration.png" alt="Manage Business Configuration tool">
+                <figcaption>Manage Business Configuration with the jobInfo element open</figcaption>
+            </figure>
+            -->
+
+
+            <h2 id="field-properties">Field Properties</h2>
+
+            <p>
+                For every field, a few settings matter most:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Identifier</strong></td>
+                            <td>The field ID, such as <code>custom-string1</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enabled</strong></td>
+                            <td>Whether the field is active in the system at all.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Required</strong></td>
+                            <td>Whether the user must fill the field.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Visibility</strong></td>
+                            <td>Whether the field is editable or view-only. In XML you will see the values <code>both</code> (editable), <code>view</code> and <code>none</code> (hidden).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Label</strong></td>
+                            <td>The text users see, which can be translated.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maximum length</strong></td>
+                            <td>How many characters the field accepts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="what-you-can-do">What You Can Do with It</h2>
+
+            <ul>
+                <li><strong>Relabel</strong> objects and fields, and add or change translations.</li>
+                <li><strong>Add</strong> standard fields that are not yet enabled, and custom fields.</li>
+                <li><strong>Set properties</strong> such as required and visibility.</li>
+                <li><strong>Change the display sequence</strong> of fields on the screen.</li>
+                <li><strong>Assign business rules</strong> to elements and fields.</li>
+                <li>Define <strong>HRIS sync mappings</strong> between Employee Central and the Employee Profile.</li>
+            </ul>
+
+
+            <h2 id="person-types">Global, Country and Person Type Settings</h2>
+
+            <p>
+                An element such as job information can have more than one
+                layer of configuration:
+            </p>
+
+            <ul>
+                <li><strong>The global element</strong>, for example <code>jobInfo</code>. It defines the field for everyone.</li>
+                <li><strong>Country-specific elements</strong>, such as <code>jobInfo_CAN</code>, for fields that differ by country.</li>
+                <li><strong>Person type elements</strong>, such as <code>jobInfo_employee</code>, which decide whether the field applies to employees, onboardees and other person types.</li>
+            </ul>
+
+            <p>
+                A field often has to be enabled in more than one layer before
+                it shows up. A field might be required for an onboardee but
+                optional for an employee, because each person type has its own
+                setting.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    If you use the same field ID globally and for a country,
+                    keep the attributes the same, apart from the label and
+                    the enabled flag. Different settings in different layers
+                    cause confusing behaviour.
+                </p>
+            </div>
+
+
+            <h2 id="add-field">Step by Step: Adding a Custom Field</h2>
+
+            <p>
+                We will add a "Shift" field to job information, as in our
+                running example. Screen labels can differ slightly between
+                releases, so follow the idea rather than the exact words.
+            </p>
+
+            <ol>
+                <li><strong>Back up first.</strong> Export the Succession Data Model (see Article 10) and save the file.</li>
+                <li>Open <strong>Manage Business Configuration</strong> in the <strong>test instance</strong>.</li>
+                <li>Go to <strong>Employee Central, HRIS Elements, jobInfo</strong>.</li>
+                <li>Find an unused custom field, for example <code>custom-string1</code>, and open its details.</li>
+                <li>Set <strong>Enabled</strong>, enter the <strong>label</strong> "Shift" (and translations if needed), and choose <strong>Visibility</strong> and <strong>Required</strong>.</li>
+                <li>Open the person type element, for example <code>jobInfo_employee</code>, and enable the field there too.</li>
+                <li>Click <strong>Save</strong>.</li>
+                <li>Grant users permission to the field in their permission role (see below).</li>
+                <li>Open an employee's job information and check the field. Download a fresh import template to check the new column.</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Some old standard fields are deprecated. For example, the
+                    change-reason field in Job Information is not
+                    recommended any more, and a custom string should be used
+                    instead. Check before you enable a standard field.
+                </p>
+            </div>
+
+
+            <h2 id="rules">Assigning Business Rules</h2>
+
+            <p>
+                At the bottom of an HRIS element you find the place to
+                assign rules. There you can add a rule, choose the type of
+                trigger, such as onChange or onSave, and select the base
+                object, for example the job information model. Business
+                rules can also change a field's visibility and required
+                setting based on a condition, using text values:
+                <code>both</code>, <code>view</code> or <code>none</code> for
+                visibility, and <code>true</code> or <code>false</code> for
+                required.
+            </p>
+
+            <p>
+                We cover how rules work in Article 23, so for now just
+                remember that MBC is where you attach them.
+            </p>
+
+
+            <h2 id="permissions">Permissions: Two Layers</h2>
+
+            <h3>For administrators</h3>
+
+            <p>
+                The administrator needs permission for the tool itself. In
+                the permission role, look under Administrator Permissions
+                for <strong>Manage Business Configuration</strong>, where you
+                choose the visibility and actions allowed for each object.
+            </p>
+
+            <h3>For end users</h3>
+
+            <p>
+                Enabling a field is not enough. Users also need permission
+                to see or edit it. For employee job data, this is granted in
+                the permission role under <strong>Employee Central Effective
+                Dated Entities</strong>. Without it, the field exists but
+                stays invisible.
+            </p>
+
+
+            <h2 id="troubleshooting">Why Is My Field Not Showing?</h2>
+
+            <p>
+                This is the most common support question about MBC. Check:
+            </p>
+
+            <ol>
+                <li>Is the field <strong>enabled</strong> in the global element?</li>
+                <li>Is it enabled in the <strong>person type</strong> element, such as <code>jobInfo_employee</code>?</li>
+                <li>Does the user's role give <strong>permission</strong> to the field?</li>
+                <li>Is the field visible in the <strong>People Profile</strong> configuration?</li>
+                <li>Is the visibility set to hidden (<code>none</code>) by a business rule?</li>
+                <li>Does a country-specific element override the field?</li>
+                <li>Did you refresh the browser or the metadata cache?</li>
+            </ol>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing needs a "Shift" field in job information
+                so plant managers can record Day, Evening or Night. Meena
+                exports the data model, then, in the test instance, enables
+                <code>custom-string1</code> in <code>jobInfo</code>, labels it
+                Shift, and makes it required for employees.
+            </p>
+
+            <p>
+                She saves, but the field does not appear for Rahul. She
+                checks the list above and finds two gaps: the field was not
+                enabled in the employee person type element, and Rahul's role
+                had no permission for it. After fixing both, Shift shows on
+                the screen. A picklist for the three values is added next,
+                which we cover in Article 19.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Make Fewer, Better Fields</h3>
+
+            <p>
+                Every field must be maintained, secured and loaded. Challenge
+                requests for new fields.
+            </p>
+
+            <h3>Document Every Change</h3>
+
+            <p>
+                Record the field ID, label, element and reason. Months later,
+                nobody remembers why <code>custom-string4</code> exists.
+            </p>
+
+            <h3>Plan Custom Field Numbers</h3>
+
+            <p>
+                Keep a list of which custom field IDs are used for what, so
+                two consultants do not use the same one.
+            </p>
+
+            <h3>Test with Real Roles</h3>
+
+            <p>
+                Test the field as an HR administrator, a manager and an
+                employee. Different roles can see different things.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Enabling the field in the global element but not in the person type.</li>
+                <li>Forgetting end-user permissions in the role.</li>
+                <li>Configuring directly in production.</li>
+                <li>Skipping the backup of the data model.</li>
+                <li>Using a deprecated standard field.</li>
+                <li>Keeping different attributes for the same field in global and country layers.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Manage Business Configuration Interview Questions</h2>
+
+            <h3>What is Manage Business Configuration used for?</h3>
+
+            <p>
+                To configure Employee Central objects and fields through a
+                screen: labels, translations, standard and custom fields,
+                properties such as required and visibility, display sequence
+                and rule assignment.
+            </p>
+
+            <h3>What are the values of the visibility attribute?</h3>
+
+            <p>
+                <code>both</code> means editable, <code>view</code> means
+                read-only, and <code>none</code> means hidden.
+            </p>
+
+            <h3>You enabled a custom field but users cannot see it. What do you check?</h3>
+
+            <p>
+                The field must be enabled in the global and person type
+                elements, users need permission in their role, and the People
+                Profile configuration must show it.
+            </p>
+
+            <h3>Does MBC change the Succession Data Model?</h3>
+
+            <p>
+                Yes. It is a screen on top of it, so your changes update the
+                underlying configuration.
+            </p>
+
+            <h3>Where do you assign a business rule to a field or element?</h3>
+
+            <p>
+                In MBC, in the rules section of the HRIS element or field.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I use MBC without knowing XML?</h3>
+
+            <p>
+                For many tasks, yes. But it is still useful to read XML for
+                more advanced changes, which we cover in Article 17.
+            </p>
+
+            <h3>Is MBC the same as the Corporate Data Model tool?</h3>
+
+            <p>
+                No. The Corporate Data Model describes the company structure
+                and has its own import and export tool. MBC mainly handles
+                employee data elements.
+            </p>
+
+            <h3>Why do I see a field in an import template but not on screen?</h3>
+
+            <p>
+                The template can contain fields that exist in the system
+                while the screen needs permission and person type settings
+                to show them.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Manage Business Configuration lets you shape Employee Central
+                without hand-editing XML: relabel, add fields, set required
+                and visibility, change order and assign rules. Enable fields
+                in every layer, grant permissions, back up before
+                changing, and always test in a non-production instance.
+            </p>
+
+            <p>
+                That completes Phase 3. In Phase 4 we move to advanced
+                practice, starting with generic objects and the cost center.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 3: Data &amp; Configuration</strong>
+
+                <ol start="9">
+                    <li><a href="data-csv-files.html">Introduction to Data (.csv) Files</a></li>
+                    <li><a href="data-models-corporate-data-model.html">Data Models: Corporate Data Model</a></li>
+                    <li><a href="foundation-objects-configuration.html">Foundation Objects Configuration</a></li>
+                    <li class="current">Manage Business Configuration</li>
+                </ol>
+
+                <p class="series-next">
+                    Next: Phase 4, Advanced Practice. See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
