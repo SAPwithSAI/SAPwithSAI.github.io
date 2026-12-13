@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Generic Objects and Cost Center in SAP SuccessFactors Employee Central: MDF Basics Explained | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Understand Generic Objects in SAP SuccessFactors MDF, how Configure Object Definitions and Manage Data work together, and how to create and maintain a Cost Center, including parent cost centers and associations.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/generic-objects-cost-center.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Generic Objects and Cost Center in SAP SuccessFactors Employee Central: MDF Basics Explained | SAPwithSAI">
+    <meta property="og:description"
+        content="Understand Generic Objects in MDF and learn how to create and maintain a Cost Center.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/generic-objects-cost-center.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Generic Objects and Cost Center in SAP SuccessFactors Employee Central: MDF Basics Explained",
+        "description": "Understand Generic Objects in MDF and learn how to create and maintain a Cost Center.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/generic-objects-cost-center.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Generic Objects, Cost Center</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Generic Objects and Cost Center in SAP SuccessFactors Employee Central: MDF Basics Explained</h1>
+
+            <p class="article-intro">
+                Many of the foundation objects you met in Phase 3 are
+                actually generic objects. This article explains what a generic
+                object is, how it is defined and filled with data, and uses
+                the Cost Center as a practical example.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-go">What is a Generic Object?</a></li>
+                <li><a href="#two-tools">Two Tools: Definition and Data</a></li>
+                <li><a href="#object-definition">Inside an Object Definition</a></li>
+                <li><a href="#create-go">Creating a Custom Generic Object</a></li>
+                <li><a href="#cost-center">The Cost Center Object</a></li>
+                <li><a href="#create-cost-center">Creating a Cost Center</a></li>
+                <li><a href="#associations">Associations on the Cost Center</a></li>
+                <li><a href="#permissions">Permissions</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In <a href="foundation-objects-configuration.html">the
+                foundation objects article</a> we saw that some foundation
+                objects are MDF-based, and that you create their records in
+                Manage Data. The technology behind them is the Metadata
+                Framework, and the building block is the <em>generic
+                object</em>. This article gives you the basics. The full
+                picture of MDF comes in Article 18.
+            </p>
+
+
+            <h2 id="what-is-go">What is a Generic Object?</h2>
+
+            <p>
+                A generic object (GO) is a data object defined through MDF.
+                With MDF you can create and manage object definitions, the
+                relationships between objects, and their hierarchy, without
+                programming. SAP delivers many generic objects, and you can
+                create your own to store data that no standard object holds.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    A generic object is a table-like record type that you
+                    define on screen. First you describe its fields, then you
+                    create records of that type.
+                </p>
+            </div>
+
+            <p>
+                Several foundation objects were moved to MDF in earlier
+                releases. For example, the Cost Center moved in 2014, and
+                Department and Division in 2015. That is why they are now
+                generic objects.
+            </p>
+
+
+            <h2 id="two-tools">Two Tools: Definition and Data</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tool</th>
+                            <th>What you do there</th>
+                            <th>Analogy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Configure Object Definitions</strong></td>
+                            <td>Create or change the structure of an object: its fields, rules and behaviour.</td>
+                            <td>Designing the form</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manage Data</strong></td>
+                            <td>Create, view and change the actual records of an object.</td>
+                            <td>Filling in the form</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Both are in Admin Center. You can open Configure Object
+                Definitions through Admin Center, Company Settings, or by
+                typing its name in Action Search.
+            </p>
+
+
+            <h2 id="object-definition">Inside an Object Definition</h2>
+
+            <p>
+                An object definition has a few parts. The ones you will meet
+                first are:
+            </p>
+
+            <h3>Details</h3>
+
+            <p>
+                This section sets the overall behaviour of the object. An
+                important setting is <strong>effective dating</strong>: it
+                says whether records keep history, whether an object has
+                single or multiple records, or whether a child object takes
+                its effective dating from its parent (the "From Parent"
+                option).
+            </p>
+
+            <h3>Fields</h3>
+
+            <p>
+                Each field has a name, a data type, a label, and a setting
+                for whether it is required. Typical data types include
+                string, date, picklist, user, generic object and foundation
+                object. The data type decides what a user can enter.
+            </p>
+
+            <h3>Associations</h3>
+
+            <p>
+                Associations link an object to another one, such as a cost
+                center to its legal entity, in the same way as the
+                associations we saw for foundation objects.
+            </p>
+
+            <div class="info-box">
+                <strong>Naming Tip</strong>
+                <p>
+                    Custom objects and fields you create normally get the
+                    prefix <code>cust_</code>, for example
+                    <code>cust_ShiftType</code>. This keeps them apart from
+                    the standard ones that SAP delivers.
+                </p>
+            </div>
+
+
+            <h2 id="create-go">Creating a Custom Generic Object</h2>
+
+            <p>
+                Suppose a company wants to record safety equipment issued to
+                employees, which no standard object holds. The steps are:
+            </p>
+
+            <ol>
+                <li>Open <strong>Configure Object Definitions</strong>.</li>
+                <li>Choose <strong>Create New</strong>, then <strong>Object Definition</strong>.</li>
+                <li>Enter the object code and label, and set the effective dating behaviour in the details.</li>
+                <li>Add the fields, for example <em>Employee</em> (user), <em>Item</em> (string), <em>Issue Date</em> (date).</li>
+                <li>Save the definition.</li>
+                <li>Give the right roles permission to the object (see below).</li>
+                <li>Open <strong>Manage Data</strong>, choose <strong>Create New</strong>, select the object and enter records.</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Changing the definition of an object that already holds
+                    data, for example the data type of a field, can cause
+                    problems. Plan the fields before you create records, and
+                    test in the test instance first.
+                </p>
+            </div>
+
+
+            <h2 id="cost-center">The Cost Center Object</h2>
+
+            <p>
+                The cost center is where an employee's costs are assigned in
+                finance and payroll. It is an MDF generic object, which is why
+                you maintain it in Manage Data, and extend it in Configure
+                Object Definitions. Typical fields are:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost Center code</strong></td>
+                            <td>The unique code of the cost center, used in imports and integrations.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Start date and end date</strong></td>
+                            <td>When the cost center becomes active, and when it stops being active (it is effective dated).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Name and description</strong></td>
+                            <td>What users see in lists.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status</strong></td>
+                            <td>Active or inactive. In the standard definition this field may be hidden by default, and can be made visible in the object definition.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost Center Manager</strong></td>
+                            <td>The person responsible for the cost center.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Parent Cost Center</strong></td>
+                            <td>Lets cost centers form a hierarchy.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Check your own object definition, since fields vary by
+                configuration and release. For example, a cost center can
+                also carry an external identifier that links it to a finance
+                system.
+            </p>
+
+            <div class="info-box">
+                <strong>Remember</strong>
+                <p>
+                    A cost center is not part of the organization hierarchy
+                    of legal entity, business unit, division and department.
+                    It forms its own hierarchy through the parent cost center
+                    field.
+                </p>
+            </div>
+
+
+            <h2 id="create-cost-center">Creating a Cost Center</h2>
+
+            <ol>
+                <li>Open <strong>Manage Data</strong> in Admin Center.</li>
+                <li>Choose <strong>Create New</strong> and select <strong>Cost Center</strong>.</li>
+                <li>Enter the code, name, <strong>start date</strong> and, if used, the parent cost center and manager.</li>
+                <li>Set any associations, such as the legal entity.</li>
+                <li>Save, then search for the record to check it.</li>
+            </ol>
+
+            <p>
+                To create many cost centers, use the CSV method from
+                <a href="data-csv-files.html">the CSV article</a>, through
+                Import and Export Data. If you need to change a cost center
+                later, add a new record with a new effective date, so that
+                the history is kept.
+            </p>
+
+
+            <h2 id="associations">Associations on the Cost Center</h2>
+
+            <p>
+                A cost center can be associated with other objects, such as
+                its legal entity. In the object definition, an association
+                is named, for example <code>cust_CostCentre_to_LegalEntity</code>.
+                Associations decide which cost centers a user sees for a given
+                legal entity.
+            </p>
+
+            <p>
+                If you ever need to remove an association, the field
+                criteria set on it may have to be cleared first, or the
+                system can show an error when you save. Make this change in
+                the test instance first.
+            </p>
+
+
+            <h2 id="permissions">Permissions</h2>
+
+            <p>
+                Two layers of access are involved:
+            </p>
+
+            <ul>
+                <li><strong>Administrator access to the tools</strong>, through the Metadata Framework and foundation object permissions in the permission role.</li>
+                <li><strong>Access to each object and its fields</strong>, which is granted separately in the role for each object.</li>
+            </ul>
+
+            <p>
+                A new custom object is invisible to everyone, even
+                administrators, until the role gives access to it. This is
+                a very common reason why "my new object does not show up in
+                Manage Data". We cover roles in Article 16.
+            </p>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing creates its cost centers. In Manage
+                Data, Meena creates <strong>CC-1000 Manufacturing</strong> as
+                the top cost center, then <strong>CC-1001 Plant
+                Operations</strong> with CC-1000 as its parent. She starts
+                them on the first day of the financial year.
+            </p>
+
+            <p>
+                The safety team also wants to record safety equipment issued
+                to workers. Instead of using spare fields, Meena creates a
+                custom generic object called
+                <code>cust_SafetyIssue</code> with fields for employee, item
+                and issue date, grants access to the HR role, and her
+                colleagues start entering records in Manage Data.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Check Whether a Standard Object Exists</h3>
+
+            <p>
+                Before building a custom object, confirm that no standard
+                object or field already does the job.
+            </p>
+
+            <h3>Design Before You Build</h3>
+
+            <p>
+                List the fields, data types, required flags and relations on
+                paper first. Object definitions are harder to correct once
+                they hold data.
+            </p>
+
+            <h3>Agree Cost Center Codes with Finance</h3>
+
+            <p>
+                Cost center codes should match the finance or payroll system,
+                since integrations use them.
+            </p>
+
+            <h3>Mind Effective Dates</h3>
+
+            <p>
+                A cost center must exist on the date it is used in a
+                job record, just like any foundation object.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Mixing up Configure Object Definitions (structure) and Manage Data (records).</li>
+                <li>Forgetting to give roles permission to a new object.</li>
+                <li>Starting a cost center after the employees' hire dates.</li>
+                <li>Changing field types after records exist.</li>
+                <li>Using different cost center codes from the finance system.</li>
+                <li>Treating the cost center as part of the department hierarchy.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Generic Object Interview Questions</h2>
+
+            <h3>What is a generic object?</h3>
+
+            <p>
+                An object defined through the Metadata Framework, which you
+                can configure on screen without programming, and whose
+                records are managed in Manage Data.
+            </p>
+
+            <h3>What is the difference between Configure Object Definitions and Manage Data?</h3>
+
+            <p>
+                Configure Object Definitions defines the structure of an
+                object. Manage Data creates and maintains its records.
+            </p>
+
+            <h3>Is the cost center a legacy or an MDF foundation object?</h3>
+
+            <p>
+                MDF. It is a generic object, so it is maintained in Manage
+                Data and imported through Import and Export Data.
+            </p>
+
+            <h3>How do you build a cost center hierarchy?</h3>
+
+            <p>
+                By using the Parent Cost Center field on each cost center.
+            </p>
+
+            <h3>What prefix is used for custom objects and fields?</h3>
+
+            <p>
+                <code>cust_</code>.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I add a field to the Cost Center object?</h3>
+
+            <p>
+                Yes. You can add custom fields in Configure Object
+                Definitions, depending on your permissions.
+            </p>
+
+            <h3>Why can't I see my new object in Manage Data?</h3>
+
+            <p>
+                Usually because the permission role has not been given
+                access to the object.
+            </p>
+
+            <h3>Are generic objects effective dated?</h3>
+
+            <p>
+                It depends on the object's definition. Many are, including
+                the cost center.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Generic objects are the flexible data containers of MDF. You
+                define them in Configure Object Definitions and fill them in
+                Manage Data. The cost center is a good example: an MDF
+                object with its own hierarchy, effective dating and
+                associations. Remember to grant access to every new object.
+            </p>
+
+            <p>
+                Next, we look at a feature that lets one user act for
+                another: proxy management.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 4: Advanced Practice</strong>
+
+                <ol start="13">
+                    <li class="current">Generic Objects, Cost Center</li>
+                    <li>Introduction to Proxy Management</li>
+                    <li>Introduction to Employee Profile</li>
+                    <li>Introduction to Role-Based Permissions (RBP)</li>
+                </ol>
+
+                <p class="series-next">
+                    Previous: <a href="manage-business-configuration.html">Manage Business Configuration</a>.
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">SAPwith<span>SAI</span></div>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
