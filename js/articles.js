@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Generic Objects and Cost Center in SAP SuccessFactors Employee Central: MDF Basics Explained",
+
+    description:
+        "Understand Generic Objects in SAP SuccessFactors MDF, how Configure Object Definitions and Manage Data work together, and how to create and maintain a Cost Center, including parent cost centers and associations.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/generic-objects-cost-center.html"
+},
+    {
     title: "Manage Business Configuration in SAP SuccessFactors Employee Central: Fields, Labels, Visibility and Custom Fields",
 
     description:
