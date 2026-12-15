@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Proxy Management in SAP SuccessFactors: Assign Proxy, Proxy Now and Permissions Explained",
+
+    description:
+        "Learn how Proxy Management works in SAP SuccessFactors: what a proxy is, how to assign and import proxy rights, how Proxy Now helps administrators, and the permissions and audit points consultants must know.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "9 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/proxy-management.html"
+},
+    {
     title: "Generic Objects and Cost Center in SAP SuccessFactors Employee Central: MDF Basics Explained",
 
     description:
