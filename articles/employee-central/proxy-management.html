@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proxy Management in SAP SuccessFactors: Assign Proxy, Proxy Now and Permissions Explained | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how Proxy Management works in SAP SuccessFactors: what a proxy is, how to assign and import proxy rights, how Proxy Now helps administrators, and the permissions and audit points consultants must know.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/proxy-management.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Proxy Management in SAP SuccessFactors: Assign Proxy, Proxy Now and Permissions Explained | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how to assign proxy rights, use Proxy Now and control proxy permissions in SAP SuccessFactors.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/proxy-management.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Proxy Management in SAP SuccessFactors: Assign Proxy, Proxy Now and Permissions Explained",
+        "description": "Learn how to assign proxy rights, use Proxy Now and control proxy permissions in SAP SuccessFactors.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/proxy-management.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Proxy Management</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Proxy Management in SAP SuccessFactors: Assign Proxy, Proxy Now and Permissions Explained</h1>
+
+            <p class="article-intro">
+                Proxy lets one person act on behalf of another in the system.
+                Employees use it to cover for absence, and administrators use
+                it every day to check what a user sees. This article explains
+                how it is set up, controlled and audited.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>9 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-proxy">What is a Proxy?</a></li>
+                <li><a href="#ways">Three Ways to Get Proxy Rights</a></li>
+                <li><a href="#assign">Assigning a Proxy</a></li>
+                <li><a href="#proxy-now">Proxy Now</a></li>
+                <li><a href="#import">Proxy Import</a></li>
+                <li><a href="#rbp">Proxy and Role-Based Permissions</a></li>
+                <li><a href="#audit">Audit and Reports</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In Article 05 we noticed that people who work as a
+                <a href="welcome-menu-options.html">proxy</a> do not see every
+                option of the other person's Settings page. Now we look at the
+                feature itself. Proxy is one of the tools you will use most
+                often as a consultant, especially for testing and
+                troubleshooting.
+            </p>
+
+
+            <h2 id="what-is-proxy">What is a Proxy?</h2>
+
+            <p>
+                The <strong>proxy</strong> is the person who acts on behalf of
+                someone else. The <strong>account holder</strong> is the
+                person on whose behalf the proxy acts. For example, John goes
+                on vacation and Sarah is assigned to act for him. Here Sarah is
+                the proxy and John is the account holder.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    Proxy means logging in as yourself, and then working in
+                    someone else's account with their rights, for a purpose
+                    that has been approved.
+                </p>
+            </div>
+
+            <p>
+                The system keeps an audit log of who performed an action on
+                behalf of another user, so proxy use is traceable.
+            </p>
+
+
+            <h2 id="ways">Three Ways to Get Proxy Rights</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Who does it</th>
+                            <th>Typical use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Employee assigns a proxy</strong></td>
+                            <td>The employee, in their own settings, if allowed.</td>
+                            <td>Delegation during leave, for chosen modules and time periods.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Administrator assigns a proxy</strong></td>
+                            <td>An administrator, in Proxy Management or by import.</td>
+                            <td>Planned assistants, bulk assignments.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Role-based permission</strong></td>
+                            <td>Set in a permission role.</td>
+                            <td>Administrators and support staff who proxy people in a target population.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                System administrators control how proxies are assigned and who
+                is allowed to assign them.
+            </p>
+
+
+            <h2 id="assign">Assigning a Proxy</h2>
+
+            <p>
+                Administrators work in <strong>Proxy Management</strong>, found
+                by typing its name in Action Search, or in Admin Center (the
+                exact heading, such as Manage Employees or Manage User,
+                depends on your release).
+            </p>
+
+            <ol>
+                <li>Open <strong>Proxy Management</strong>.</li>
+                <li>Search for the user who will be the account holder.</li>
+                <li>In the <strong>Make Assignment</strong> area, choose the person who will act as proxy.</li>
+                <li>Select what the proxy may access, and the time period if used.</li>
+                <li>Save.</li>
+            </ol>
+
+            <p>
+                Employees who are allowed to can also open their own proxy
+                settings. There they can <strong>Assign Proxy</strong> to let
+                someone act for them, or <strong>Become Proxy</strong> to
+                start acting for someone who has granted them rights.
+            </p>
+
+            <h3>Access options</h3>
+
+            <p>
+                When granting proxy rights, the options let you choose how
+                much the proxy can reach. Depending on your system you may
+                see choices such as:
+            </p>
+
+            <ul>
+                <li><strong>Employee Central and Employee Profile:</strong> access to Employee Central data and the profile.</li>
+                <li><strong>Private data for the account holder:</strong> an extra choice that decides whether personal data is available to the proxy.</li>
+                <li><strong>Admin Tools:</strong> access to the administration pages the account holder can use.</li>
+                <li><strong>Home Page:</strong> access to the account holder's home page.</li>
+            </ul>
+
+            <p>
+                Proxy rights also apply to other modules such as Succession,
+                Compensation and Recruiting.
+            </p>
+
+
+            <h2 id="proxy-now">Proxy Now</h2>
+
+            <p>
+                <strong>Proxy Now</strong> is the fast way for an
+                administrator to jump into another person's account. After
+                clicking the profile menu, the administrator selects Proxy
+                Now, searches for the person and starts working as them. The
+                list shows everyone the administrator is eligible to manage,
+                even without a manual assignment for each person.
+            </p>
+
+            <p>
+                To move to another person, click Proxy Now again and choose a
+                different name. There is no need to return to your own account
+                first.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    Proxy Now is how you check what an HR manager or an
+                    employee really sees. When someone says "I can't see the
+                    Shift field", proxy into their account (with permission)
+                    instead of guessing.
+                </p>
+            </div>
+
+            <p>
+                To switch on Proxy Now and Proxy Import, an administrator
+                selects the option <strong>Enable Advanced Proxy Management
+                (Proxy Now and Proxy Import)</strong> in the company-wide
+                proxy settings. Each administrator who will use it also needs
+                the Proxy Management permission.
+            </p>
+
+
+            <h2 id="import">Proxy Import</h2>
+
+            <p>
+                To assign many proxies at once, use <strong>Proxy
+                Import</strong>.
+            </p>
+
+            <ol>
+                <li>Make sure the advanced proxy option above is enabled.</li>
+                <li>Open <strong>Proxy Import</strong> in Admin Center.</li>
+                <li>Download the blank CSV template.</li>
+                <li>Fill in your proxy assignments, following the guidance on CSV files from <a href="data-csv-files.html">Article 09</a>.</li>
+                <li>Upload the file. Warnings and errors are shown right after the upload.</li>
+            </ol>
+
+
+            <h2 id="rbp">Proxy and Role-Based Permissions</h2>
+
+            <p>
+                An administrator can grant proxy rights through a permission
+                role. In <strong>Manage Permission Roles</strong>, give the
+                role the <strong>Proxy Management</strong> permission under
+                the Manage User section, and use the Assignments page to say
+                who receives the role.
+            </p>
+
+            <p>
+                A user who holds this permission can proxy anyone in the
+                role's target population, with all of that person's
+                permissions. That is powerful, so give it only to people who
+                need it, such as the support team.
+            </p>
+
+            <p>
+                A separate permission, <strong>Proxy (View/Edit)</strong>,
+                controls what is visible or editable in the People Profile
+                while proxying. You do not need it for proxy to work in
+                general. It is only needed if you want to limit what a proxy
+                can view or change in the profile.
+            </p>
+
+            <p>
+                SAP has also been adding more detailed, module-level control
+                over proxy access in role-based permissions. Check the
+                current release information for what is available in your
+                system.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    A person with the Proxy Management permission automatically
+                    has proxy access to every account in the role's target
+                    population. A "Proxy Now" link can even appear for
+                    managers in some quick actions because of this. Review the
+                    target population before you grant the permission.
+                </p>
+            </div>
+
+
+            <h2 id="audit">Audit and Reports</h2>
+
+            <p>
+                Because proxy gives access to personal data, you should be
+                able to prove who did what. The system records actions taken
+                as a proxy, and the Proxy Assignment Change audit report
+                helps you review who granted proxy rights. Some reporting
+                domains show proxy assignments made in Proxy Management only,
+                so assignments granted through role-based permissions need
+                to be checked in the role report.
+            </p>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                At Sunrise Manufacturing, plant head Anil is on leave for two
+                weeks. Before leaving, he assigns his assistant Kavya as proxy
+                for approvals in Employee Central, with a start and end date
+                that match his leave. Kavya approves two transfer requests
+                during the period, and both are recorded as actions on
+                Anil's behalf.
+            </p>
+
+            <p>
+                The same week, Priya reports she cannot see the new Shift
+                field. Meena, the administrator, has the Proxy Management
+                permission for the plant's target population. She uses Proxy
+                Now, searches for Priya, and sees the screen as Priya does.
+                She finds the field is hidden for Priya's role, fixes the
+                permission, and exits the proxy session. The check took
+                minutes, with no screenshots passed back and forth.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Use Proxy for Testing</h3>
+
+            <p>
+                It is the fastest way to test role-based permissions. Test
+                with a manager, an employee and an HR user.
+            </p>
+
+            <h3>Get Permission Before You Proxy</h3>
+
+            <p>
+                Proxying into a real person's account touches personal data.
+                Agree the rules with the client and follow them.
+            </p>
+
+            <h3>Plan Proxy in the Design</h3>
+
+            <p>
+                Decide who may assign proxies, for which modules, and for how
+                long, rather than leaving the defaults.
+            </p>
+
+            <h3>Remove Proxy Rights When Roles Change</h3>
+
+            <p>
+                Review proxy assignments and the Proxy Management permission
+                regularly, especially when people change jobs or leave.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Giving the Proxy Management permission to too many people.</li>
+                <li>Granting proxy access with no end date.</li>
+                <li>Forgetting that proxy shows only what the account holder is allowed to see.</li>
+                <li>Not enabling Advanced Proxy Management before using Proxy Now or Proxy Import.</li>
+                <li>Using someone else's real login instead of proxy, which loses the audit trail.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Proxy Interview Questions</h2>
+
+            <h3>What is a proxy in SuccessFactors?</h3>
+
+            <p>
+                A function that lets one employee act on behalf of another,
+                with an audit log of the actions taken.
+            </p>
+
+            <h3>What is the difference between the proxy and the account holder?</h3>
+
+            <p>
+                The proxy acts. The account holder is the person on whose
+                behalf the proxy acts.
+            </p>
+
+            <h3>What is Proxy Now?</h3>
+
+            <p>
+                A quick option for administrators to switch to another
+                user's account without a manual assignment, if they have the
+                permission.
+            </p>
+
+            <h3>How do you assign many proxies at once?</h3>
+
+            <p>
+                With Proxy Import, by uploading a CSV template, after
+                enabling Advanced Proxy Management.
+            </p>
+
+            <h3>Which permission gives proxy rights through a role?</h3>
+
+            <p>
+                Proxy Management, under Manage User in the permission role,
+                limited by the role's target population.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can an employee assign their own proxy?</h3>
+
+            <p>
+                Yes, if the system administrator allows it.
+            </p>
+
+            <h3>Does the proxy see everything the account holder sees?</h3>
+
+            <p>
+                The proxy sees what the account holder is allowed to see, within
+                the options chosen for the proxy right. Some personal settings
+                are not available to a proxy.
+            </p>
+
+            <h3>Is proxy activity logged?</h3>
+
+            <p>
+                Yes. The system keeps an audit log of actions performed on
+                behalf of another user.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Proxy lets one person act for another, with traceability. It
+                can be assigned by employees, by administrators or through
+                role-based permissions, and Proxy Now and Proxy Import save a
+                lot of time. Grant it carefully, set end dates, and use it
+                for testing as often as you can.
+            </p>
+
+            <p>
+                Next, we look at the screen where all of this employee data
+                is displayed: the employee profile.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 4: Advanced Practice</strong>
+
+                <ol start="13">
+                    <li><a href="generic-objects-cost-center.html">Generic Objects, Cost Center</a></li>
+                    <li class="current">Introduction to Proxy Management</li>
+                    <li>Introduction to Employee Profile</li>
+                    <li>Introduction to Role-Based Permissions (RBP)</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
