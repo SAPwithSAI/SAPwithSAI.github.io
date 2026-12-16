@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Profile in SAP SuccessFactors: Sections, Blocks and Configure People Profile Explained | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how the Employee Profile (People Profile) is built in SAP SuccessFactors Employee Central: sections, subsections and blocks, the Configure People Profile tool, field order in view and edit mode, and why a field may not show.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/employee-profile.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Employee Profile in SAP SuccessFactors: Sections, Blocks and Configure People Profile Explained | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how the Employee Profile is built and configured in SAP SuccessFactors Employee Central.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/employee-profile.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Employee Profile in SAP SuccessFactors: Sections, Blocks and Configure People Profile Explained",
+        "description": "Learn how the Employee Profile is built and configured in SAP SuccessFactors Employee Central.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/employee-profile.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Employee Profile</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Employee Profile in SAP SuccessFactors: Sections, Blocks and Configure People Profile Explained</h1>
+
+            <p class="article-intro">
+                The Employee Profile is the screen where everything about a
+                person comes together. This article explains how it is built
+                from sections and blocks, how the Configure People Profile
+                tool works, and how it connects to the fields you set up in
+                Manage Business Configuration.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>9 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-profile">What is the Employee Profile?</a></li>
+                <li><a href="#structure">Sections, Subsections and Blocks</a></li>
+                <li><a href="#configure">Configure People Profile</a></li>
+                <li><a href="#field-order">Field Order: View vs Edit Mode</a></li>
+                <li><a href="#ec-blocks">Employee Central Blocks</a></li>
+                <li><a href="#background">Background Information</a></li>
+                <li><a href="#how-it-connects">How Profile, MBC and Permissions Work Together</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In the last article we saw how a
+                <a href="proxy-management.html">proxy</a> lets an
+                administrator see what another user sees. What they see is
+                mostly the Employee Profile. In
+                <a href="manage-business-configuration.html">Article 12</a>
+                we decided which fields exist. Now we decide where they appear
+                and in which order.
+            </p>
+
+
+            <h2 id="what-is-profile">What is the Employee Profile?</h2>
+
+            <p>
+                The Employee Profile, often called the People Profile, is the
+                page that shows a person's information in one place: personal
+                details, employment and job data, and talent information from
+                other modules. Users reach it by clicking on a name or
+                picture, or from the main menu.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    The Employee Profile is the page that displays a person's
+                    data. Manage Business Configuration decides which fields
+                    exist, and Configure People Profile decides how the page
+                    is laid out.
+                </p>
+            </div>
+
+            <p>
+                Older documentation may also call it the Live Profile. SAP
+                has been releasing a newer layout of the profile, so you may
+                see both a legacy and a "latest" version of the
+                configuration tool in your system.
+            </p>
+
+
+            <h2 id="structure">Sections, Subsections and Blocks</h2>
+
+            <p>
+                The profile is organised in three levels:
+            </p>
+
+            <ul>
+                <li><strong>Sections:</strong> the large areas, for example Personal Information or Job Information.</li>
+                <li><strong>Subsections:</strong> groups inside a section.</li>
+                <li><strong>Blocks:</strong> the actual content, such as a block that shows job details or one that shows a person's skills.</li>
+            </ul>
+
+            <p>
+                Subsections and blocks can be expanded or collapsed, so the
+                page stays tidy and details are shown only when needed.
+            </p>
+
+
+            <h2 id="configure">Configure People Profile</h2>
+
+            <p>
+                Administrators build the layout in
+                <strong>Configure People Profile</strong>, which you open by
+                typing its name in Action Search or in Admin Center. It is a
+                drag-and-drop tool, where you can:
+            </p>
+
+            <ul>
+                <li>Add, reorder and remove sections, subsections and blocks.</li>
+                <li>Rename sections and subsections, for example change "Personal Information" to "My Info".</li>
+                <li>Create <strong>custom blocks</strong> and portlets for your own content, including links.</li>
+                <li>Control who can see a section through the permission role.</li>
+            </ul>
+
+            <p>
+                Each section has an ID, which is used when you grant access to
+                it in role-based permissions.
+            </p>
+
+            <!-- Add your own screenshot here:
+            <figure class="diagram img-medium">
+                <img src="../../assets/images/employee-central/configure-people-profile.png" alt="Configure People Profile tool">
+                <figcaption>The Configure People Profile tool</figcaption>
+            </figure>
+            -->
+
+
+            <h2 id="field-order">Field Order: View vs Edit Mode</h2>
+
+            <p>
+                This causes a lot of confusion, so remember the rule:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mode</th>
+                            <th>Where the field order comes from</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>View mode</strong></td>
+                            <td>The order set in Manage Business Configuration.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Edit mode (edit dialog)</strong></td>
+                            <td>The order set in Configure People Profile, inside the block, through the link to configure the fields of the edit dialog.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                So if a field looks in the right place when you view the
+                profile, but in the wrong place when you click edit, the
+                problem is in Configure People Profile. For some sections,
+                such as Personal Information and Job Information, you can
+                arrange the fields of the edit screen there.
+            </p>
+
+            <p>
+                The same layout can also be reflected in screens like Manage
+                Pending Hires and Add New Employee, so if the field order
+                looks wrong in those pages, check the block's edit dialog
+                first.
+            </p>
+
+
+            <h2 id="ec-blocks">Employee Central Blocks</h2>
+
+            <p>
+                Employee Central provides ready-made blocks for its data. You
+                will see names such as:
+            </p>
+
+            <ul>
+                <li>Personal Information, with biographical information.</li>
+                <li>Employment Information, with employment details such as the hire date.</li>
+                <li>Job Information and Organizational Information.</li>
+                <li>Compensation, and other Employee Central blocks.</li>
+            </ul>
+
+            <p>
+                The full list of available blocks is in SAP's "Blocks in
+                People Profile" guide. If a block you expect is missing from
+                the list when you configure a section, check that the
+                relevant Employee Central features are enabled and that you
+                are using the matching layout version of the tool.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    If you configure the Organizational Information block, add
+                    the Job Information block too. If you want to show only
+                    Organizational Information, add Job Information and set it
+                    to hidden. Otherwise saving the field layout can fail.
+                </p>
+            </div>
+
+
+            <h2 id="background">Background Information</h2>
+
+            <p>
+                Background elements, such as education, work experience and
+                certificates, are set up in Manage Business Configuration.
+                To show one on the profile, add the <strong>Background
+                Information block</strong> to a section in Configure People
+                Profile and select the element by the label you gave it. If
+                you cannot find your background element in the tool, this is
+                usually the missing step.
+            </p>
+
+
+            <h2 id="how-it-connects">How Profile, MBC and Permissions Work Together</h2>
+
+            <p>
+                A field appears on the Employee Profile only when three
+                things line up:
+            </p>
+
+            <ol>
+                <li><strong>Manage Business Configuration:</strong> the field exists, is enabled and is visible.</li>
+                <li><strong>Configure People Profile:</strong> the block that holds it is placed in a section.</li>
+                <li><strong>Role-based permissions:</strong> the user's role grants access to the section and to the field.</li>
+            </ol>
+
+            <p>
+                If any one of them is missing, the field is invisible. We
+                cover the third in the next article.
+            </p>
+
+
+            <h2 id="troubleshooting">Troubleshooting</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Things to check</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A field is missing on the profile.</td>
+                            <td>Is it enabled in MBC, is its block in a section, and does the role give permission?</td>
+                        </tr>
+                        <tr>
+                            <td>Field order is wrong in edit mode.</td>
+                            <td>Configure the fields of the edit dialog in Configure People Profile, not in MBC.</td>
+                        </tr>
+                        <tr>
+                            <td>Field order is wrong in view mode.</td>
+                            <td>Check the order in Manage Business Configuration.</td>
+                        </tr>
+                        <tr>
+                            <td>A background element does not appear.</td>
+                            <td>Add the Background Information block and select the element.</td>
+                        </tr>
+                        <tr>
+                            <td>The Employment or Personal Information block is not in the list.</td>
+                            <td>Check which version of the tool you are using, legacy or latest, and the Employee Central setup.</td>
+                        </tr>
+                        <tr>
+                            <td>The layout will not save.</td>
+                            <td>Check that related blocks, for example Job and Organizational Information, are both configured.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing has enabled the Shift field in job
+                information. Rahul, the HR manager, wants it right after
+                Manager and before Location when HR edits a record.
+                Meena sets the view order in Manage Business Configuration,
+                and everything looks right in view mode.
+            </p>
+
+            <p>
+                But when Rahul clicks edit, Shift sits at the bottom of the
+                dialog. Meena opens Configure People Profile, selects the Job
+                Information block, opens the edit dialog fields and moves
+                Shift into place. She also renames the section to "My Job".
+                Both modes now match what Rahul asked for.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Design the Profile With HR Users</h3>
+
+            <p>
+                Ask what people look for first, and put it near the top.
+                A long profile with everything open is hard to use.
+            </p>
+
+            <h3>Keep Both Orders in Sync</h3>
+
+            <p>
+                After adding a field, check view mode and edit mode
+                separately, and also the hire pages.
+            </p>
+
+            <h3>Check the Tool Version</h3>
+
+            <p>
+                Know whether the client uses the legacy or the latest
+                Configure People Profile, because screens and block names
+                differ.
+            </p>
+
+            <h3>Test with Real Roles</h3>
+
+            <p>
+                Use Proxy Now to see the profile as an employee, a manager
+                and an HR user.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Fixing edit order in Manage Business Configuration instead of Configure People Profile.</li>
+                <li>Enabling a field but never placing its block on the profile.</li>
+                <li>Forgetting section and field permissions in the role.</li>
+                <li>Configuring Organizational Information without Job Information.</li>
+                <li>Overloading the profile with too many sections.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Employee Profile Interview Questions</h2>
+
+            <h3>How is the Employee Profile structured?</h3>
+
+            <p>
+                In sections, subsections and blocks. Blocks hold the content.
+            </p>
+
+            <h3>Which tool configures the layout of the profile?</h3>
+
+            <p>
+                Configure People Profile in Admin Center.
+            </p>
+
+            <h3>Where do you change the field order in edit mode?</h3>
+
+            <p>
+                In Configure People Profile, in the edit dialog of the block.
+                View mode follows the order in Manage Business Configuration.
+            </p>
+
+            <h3>How do you show a background element on the profile?</h3>
+
+            <p>
+                Add the Background Information block to a section and select
+                the element by its label.
+            </p>
+
+            <h3>What three things make a field appear on the profile?</h3>
+
+            <p>
+                It must be enabled in Manage Business Configuration, its
+                block must be in a section, and the user's role must give
+                permission.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Is the People Profile the same as the Employee Profile?</h3>
+
+            <p>
+                They are used for the same page. Older material also uses
+                the name Live Profile.
+            </p>
+
+            <h3>Can I create my own blocks?</h3>
+
+            <p>
+                Yes. Custom blocks and portlets, including ones with links,
+                can be created in Configure People Profile.
+            </p>
+
+            <h3>Can different roles see different sections?</h3>
+
+            <p>
+                Yes. Access to sections is controlled in role-based
+                permissions.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                The Employee Profile is built from sections, subsections and
+                blocks, laid out in Configure People Profile, populated with
+                fields from Manage Business Configuration, and protected
+                by role-based permissions. Remember the difference between
+                view and edit order, and always test with different roles.
+            </p>
+
+            <p>
+                Next, we study the security model that decides who sees what:
+                role-based permissions.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 4: Advanced Practice</strong>
+
+                <ol start="13">
+                    <li><a href="generic-objects-cost-center.html">Generic Objects, Cost Center</a></li>
+                    <li><a href="proxy-management.html">Introduction to Proxy Management</a></li>
+                    <li class="current">Introduction to Employee Profile</li>
+                    <li>Introduction to Role-Based Permissions (RBP)</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
