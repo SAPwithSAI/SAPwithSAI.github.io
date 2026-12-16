@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Employee Profile in SAP SuccessFactors: Sections, Blocks and Configure People Profile Explained",
+
+    description:
+        "Learn how the Employee Profile (People Profile) is built in SAP SuccessFactors Employee Central: sections, subsections and blocks, the Configure People Profile tool, field order in view and edit mode, and why a field may not show.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "9 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/employee-profile.html"
+},
+    {
     title: "Proxy Management in SAP SuccessFactors: Assign Proxy, Proxy Now and Permissions Explained",
 
     description:
