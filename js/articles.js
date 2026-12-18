@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Role-Based Permissions (RBP) in SAP SuccessFactors: Roles, Groups and Target Population Explained",
+
+    description:
+        "Learn how Role-Based Permissions work in SAP SuccessFactors Employee Central: permission groups, permission roles, granted users and target population, how to create a role, and how to troubleshoot why a user cannot see a field.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "11 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/role-based-permissions-rbp.html"
+},
+    {
     title: "Employee Profile in SAP SuccessFactors: Sections, Blocks and Configure People Profile Explained",
 
     description:
