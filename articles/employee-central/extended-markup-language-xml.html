@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>XML for SAP SuccessFactors Consultants: How to Read and Edit a Data Model Safely | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn XML from scratch for SAP SuccessFactors Employee Central: elements, attributes, the rules of well-formed XML, how to read a data model with hris-element and hris-field, and how to edit and import it safely.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/extended-markup-language-xml.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="XML for SAP SuccessFactors Consultants: How to Read and Edit a Data Model Safely | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn XML basics and how to read and edit a SuccessFactors data model safely.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/extended-markup-language-xml.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "XML for SAP SuccessFactors Consultants: How to Read and Edit a Data Model Safely",
+        "description": "Learn XML basics and how to read and edit a SuccessFactors data model safely.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/extended-markup-language-xml.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>XML</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>XML for SAP SuccessFactors Consultants: How to Read and Edit a Data Model Safely</h1>
+
+            <p class="article-intro">
+                XML looks scary at first, but it follows a few simple rules.
+                This article teaches those rules from scratch, shows how a
+                SuccessFactors data model is written, and gives you a safe
+                routine for editing and importing one.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-xml">What is XML?</a></li>
+                <li><a href="#rules">The Rules of Well-Formed XML</a></li>
+                <li><a href="#where-used">Where XML Is Used in SuccessFactors</a></li>
+                <li><a href="#reading">Reading a Data Model</a></li>
+                <li><a href="#country">Country-Specific Sections</a></li>
+                <li><a href="#rules-in-xml">Business Rules in XML</a></li>
+                <li><a href="#common-edits">Common Edits</a></li>
+                <li><a href="#safe-routine">A Safe Editing Routine</a></li>
+                <li><a href="#errors">Typical XML Errors</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In <a href="data-models-corporate-data-model.html">Article
+                10</a> we saw that data models are stored as XML, and in
+                <a href="manage-business-configuration.html">Article 12</a>
+                we learned that Manage Business Configuration lets you avoid
+                editing it by hand. But the tool cannot do everything. Sooner
+                or later, a consultant has to read XML, and sometimes edit it.
+                Phase 5 starts here.
+            </p>
+
+
+            <h2 id="what-is-xml">What is XML?</h2>
+
+            <p>
+                XML stands for Extensible Markup Language. It is a way of
+                writing structured data as plain text, using tags in angle
+                brackets. If you have seen HTML, it looks similar, but XML
+                does not decide how things look. It only describes what the
+                data is.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    XML is plain text with a tree structure. Every item sits
+                    inside another item, until you reach the top one.
+                </p>
+            </div>
+
+            <p>
+                Here are the three parts you need to recognise:
+            </p>
+
+            <ul>
+                <li><strong>Element:</strong> a unit of data, written with an opening and a closing tag, such as <code>&lt;label&gt;Job Information&lt;/label&gt;</code>.</li>
+                <li><strong>Attribute:</strong> extra information inside the opening tag, such as <code>id="jobInfo"</code>.</li>
+                <li><strong>Text:</strong> the content between the tags, such as <code>Job Information</code>.</li>
+            </ul>
+
+
+            <h2 id="rules">The Rules of Well-Formed XML</h2>
+
+            <p>
+                XML is strict. A single mistake makes the whole file
+                unreadable. Learn these rules and you will avoid most
+                problems:
+            </p>
+
+            <ol>
+                <li><strong>Every opening tag needs a closing tag</strong>, or must close itself, like <code>&lt;search-field id="name" /&gt;</code>.</li>
+                <li><strong>Tags must be nested properly.</strong> The last tag opened is the first one closed.</li>
+                <li><strong>Attribute values must be in quotes.</strong> Straight quotes <code>"</code>, not curly ones.</li>
+                <li><strong>Names are case sensitive.</strong> <code>hris-field</code> and <code>HRIS-Field</code> are different.</li>
+                <li><strong>There is one root element</strong> that contains everything else.</li>
+                <li><strong>Special characters must be escaped</strong>: write <code>&amp;amp;</code> for &amp;, <code>&amp;lt;</code> for &lt; and <code>&amp;gt;</code> for &gt;.</li>
+            </ol>
+
+            <p>
+                Comments are written between <code>&lt;!--</code> and
+                <code>--&gt;</code>. They are ignored by the system and are
+                useful for notes.
+            </p>
+
+
+            <h2 id="where-used">Where XML Is Used in SuccessFactors</h2>
+
+            <ul>
+                <li><strong>Data models:</strong> the Corporate and Succession Data Models, and their country-specific versions (<a href="data-models-corporate-data-model.html">Article 10</a>).</li>
+                <li><strong>Integrations:</strong> files and messages exchanged between systems are often XML, which you will meet again if you work with SAP CPI.</li>
+                <li><strong>Imports and exports:</strong> some tools produce or read XML files.</li>
+            </ul>
+
+            <p>
+                In this article we concentrate on data models, because that is
+                what you will edit most often.
+            </p>
+
+
+            <h2 id="reading">Reading a Data Model</h2>
+
+            <p>
+                Here is a small illustration in the style of a Succession Data
+                Model. It is simplified, and your own file will be much longer.
+            </p>
+
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;hris-element id="jobInfo"&gt;
+    &lt;label&gt;Job Information&lt;/label&gt;
+
+    &lt;hris-field max-length="128" id="job-code" visibility="both" required="true"&gt;
+        &lt;label&gt;Job Classification&lt;/label&gt;
+        &lt;label xml:lang="en-US"&gt;Job Classification&lt;/label&gt;
+    &lt;/hris-field&gt;
+
+    &lt;hris-field max-length="256" id="custom-string1" visibility="both"&gt;
+        &lt;label&gt;Shift&lt;/label&gt;
+    &lt;/hris-field&gt;
+&lt;/hris-element&gt;</code></pre>
+
+            <p>
+                Read it from the outside in:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Part</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;?xml ... ?&gt;</code></td>
+                            <td>The declaration at the top. It says this is XML and which character encoding to use (UTF-8).</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;hris-element id="jobInfo"&gt;</code></td>
+                            <td>One block of data, here Job Information. The <code>id</code> is how the system knows it.</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;hris-field ...&gt;</code></td>
+                            <td>One field inside the block.</td>
+                        </tr>
+                        <tr>
+                            <td><code>id</code></td>
+                            <td>The technical name of the field. Do not change it casually.</td>
+                        </tr>
+                        <tr>
+                            <td><code>max-length</code></td>
+                            <td>The number of characters the field accepts.</td>
+                        </tr>
+                        <tr>
+                            <td><code>visibility</code></td>
+                            <td><code>both</code> for editable, <code>view</code> for read-only, <code>none</code> for hidden, as in Article 12.</td>
+                        </tr>
+                        <tr>
+                            <td><code>required</code></td>
+                            <td><code>true</code> if the user must fill it in.</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;label&gt;</code></td>
+                            <td>The text users see. A label with <code>xml:lang</code> is the translation for that language, such as <code>en-US</code> or <code>fr-FR</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                You may also see elements such as <code>hris-section</code>,
+                which group fields on the screen, and
+                <code>search-field</code>, which defines what can be searched
+                for an object. The same patterns repeat everywhere, so once
+                you can read one block, you can read them all.
+            </p>
+
+
+            <h2 id="country">Country-Specific Sections</h2>
+
+            <p>
+                In the country-specific models, the same structure sits
+                inside a <code>country</code> element with its code:
+            </p>
+
+<pre><code>&lt;country id="IND"&gt;
+    &lt;hris-element id="jobInfo"&gt;
+        ...
+    &lt;/hris-element&gt;
+&lt;/country&gt;</code></pre>
+
+            <p>
+                To hide a field for one country, you find it in that
+                country's block and set <code>visibility="none"</code>.
+            </p>
+
+
+            <h2 id="rules-in-xml">Business Rules in XML</h2>
+
+            <p>
+                A business rule is attached to an element or a field with a
+                <code>trigger-rule</code> line. The event says when it
+                runs, and the rule is the code of the rule object:
+            </p>
+
+<pre><code>&lt;hris-element id="jobInfo"&gt;
+    &lt;label&gt;Job Information&lt;/label&gt;
+    &lt;trigger-rule event="onSave" rule="SET_SUB_DIV" /&gt;
+
+    &lt;hris-field max-length="128" id="division" visibility="both"&gt;
+        &lt;label&gt;Division&lt;/label&gt;
+        &lt;trigger-rule event="onChange" rule="SET_SUB_DIV" /&gt;
+    &lt;/hris-field&gt;
+&lt;/hris-element&gt;</code></pre>
+
+            <p>
+                The rule code must match a rule that already exists in the
+                system. The common events are <code>onChange</code> (when a
+                field value changes), <code>onSave</code> (when the record is
+                saved) and <code>onInit</code> (when a page opens in the new
+                hire process). We cover rules in Article 23.
+            </p>
+
+
+            <h2 id="common-edits">Common Edits</h2>
+
+            <ul>
+                <li><strong>Change a label:</strong> edit the text inside <code>&lt;label&gt;</code>.</li>
+                <li><strong>Add a translation:</strong> copy a label line, add <code>xml:lang="..."</code> and write the translated text.</li>
+                <li><strong>Hide a field:</strong> set <code>visibility="none"</code>.</li>
+                <li><strong>Make a field read-only:</strong> set <code>visibility="view"</code>.</li>
+                <li><strong>Make a field required:</strong> add or change <code>required="true"</code>.</li>
+                <li><strong>Attach a rule:</strong> add a <code>trigger-rule</code> line.</li>
+            </ul>
+
+
+            <h2 id="safe-routine">A Safe Editing Routine</h2>
+
+            <ol>
+                <li><strong>Export</strong> the current data model, and save an untouched copy with the date.</li>
+                <li>Open a <strong>second copy</strong> in an XML-aware editor such as Visual Studio Code or Notepad++ with an XML plugin. Do not use Word or a basic text editor that changes quotes.</li>
+                <li>Make <strong>one small change</strong> at a time.</li>
+                <li><strong>Check that the file is well-formed.</strong> A good editor underlines errors, or you can open the file in a browser, which reports the line of a problem.</li>
+                <li><strong>Import</strong> into the <em>test</em> instance with the tool for that model (see Article 10).</li>
+                <li>Read the <strong>result messages</strong> carefully, then test the screen and an import template.</li>
+                <li>Move the change to production only after approval.</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Importing a data model replaces the model in the system.
+                    If you start from an old export, you can undo other
+                    people's recent changes. Always export a fresh copy
+                    immediately before you edit.
+                </p>
+            </div>
+
+
+            <h2 id="errors">Typical XML Errors</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Missing closing tag</td>
+                            <td>The file cannot be read at all.</td>
+                        </tr>
+                        <tr>
+                            <td>Curly quotes from Word or email</td>
+                            <td>The attribute is not understood.</td>
+                        </tr>
+                        <tr>
+                            <td>A stray space inside a value, such as <code>visibility=" both"</code></td>
+                            <td>The value may be rejected or ignored.</td>
+                        </tr>
+                        <tr>
+                            <td>An unescaped <code>&amp;</code> in a label</td>
+                            <td>The file is not well-formed.</td>
+                        </tr>
+                        <tr>
+                            <td>A <code>max-length</code> smaller than SAP's limit for a standard field</td>
+                            <td>The import can fail with a message that the length is exceeded.</td>
+                        </tr>
+                        <tr>
+                            <td>A rule code that does not exist</td>
+                            <td>The rule cannot be found when the data model is checked.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                At Sunrise Manufacturing, the India team wants the Shift field
+                to show in Hindi. Meena exports the Succession Data Model,
+                makes a backup, and opens a copy in Visual Studio Code. She
+                finds the <code>custom-string1</code> field and adds one more
+                label line, with <code>xml:lang="hi-IN"</code> and the Hindi
+                text.
+            </p>
+
+            <p>
+                The editor shows no errors. She imports the file into the test
+                instance, switches her own language to Hindi as we saw in
+                Article 05, and checks the label. It appears correctly, so
+                after approval she repeats the steps in production.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Prefer the Tool, Know the File</h3>
+
+            <p>
+                Use Manage Business Configuration where it can do the job,
+                and use XML for what it cannot, such as some translations and
+                special settings.
+            </p>
+
+            <h3>Use Version Control</h3>
+
+            <p>
+                Keep every exported model in a dated folder, or in Git. You
+                should be able to compare two versions in seconds.
+            </p>
+
+            <h3>Compare Before You Import</h3>
+
+            <p>
+                Use a file comparison tool to see exactly what changed
+                between the export and your edit. It catches accidental
+                changes.
+            </p>
+
+            <h3>Mind the Encoding</h3>
+
+            <p>
+                Save the file as UTF-8, so labels in other languages remain
+                correct.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Editing in Word or a basic editor that changes quotes.</li>
+                <li>Importing without a fresh backup.</li>
+                <li>Changing technical IDs instead of labels.</li>
+                <li>Making many changes at once, so the cause of an error is unclear.</li>
+                <li>Importing straight into production.</li>
+                <li>Forgetting to escape special characters.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">XML Interview Questions</h2>
+
+            <h3>What is XML?</h3>
+
+            <p>
+                A plain-text format that describes data with nested tags,
+                elements and attributes.
+            </p>
+
+            <h3>What makes an XML file well-formed?</h3>
+
+            <p>
+                Every tag is closed, tags are properly nested, attribute
+                values are quoted, there is a single root element, and
+                special characters are escaped.
+            </p>
+
+            <h3>What are hris-element and hris-field?</h3>
+
+            <p>
+                An hris-element is a block of data in the data model, such
+                as job information, and an hris-field is a single field in
+                that block.
+            </p>
+
+            <h3>How do you add a translation to a field label?</h3>
+
+            <p>
+                Add another label line to the field with the
+                <code>xml:lang</code> attribute set to the language code.
+            </p>
+
+            <h3>How do you hide a field for one country?</h3>
+
+            <p>
+                In the country-specific data model, find the field under that
+                country's element and set its visibility to none.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Do I need to be a programmer to edit XML?</h3>
+
+            <p>
+                No. You need to follow the rules and work carefully. A good
+                editor does most of the checking for you.
+            </p>
+
+            <h3>Is XML the same as HTML?</h3>
+
+            <p>
+                They look similar, but HTML describes how a page looks and
+                is forgiving of mistakes. XML describes data and is strict.
+            </p>
+
+            <h3>Will I meet XML again outside data models?</h3>
+
+            <p>
+                Yes. Integrations, including SAP CPI, use XML often.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                XML is a strict but simple format: elements, attributes and
+                text in a tree. A data model uses hris-elements and
+                hris-fields, with labels, visibility and rules. Export a
+                backup, edit a copy in a proper editor, change one thing at a
+                time, and test in a non-production instance first.
+            </p>
+
+            <p>
+                Next, we return to the Metadata Framework to see how custom
+                objects and rules fit together.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 5: Career Launch</strong>
+
+                <ol start="17">
+                    <li class="current">Introduction to Extended Markup Language (XML)</li>
+                    <li>Introduction to MDF (Meta Data Framework)</li>
+                    <li>Picklist Management</li>
+                    <li>Imports and Exports</li>
+                </ol>
+
+                <p class="series-next">
+                    Previous: <a href="role-based-permissions-rbp.html">Introduction to Role-Based Permissions (RBP)</a>.
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
