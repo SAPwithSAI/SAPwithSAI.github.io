@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "XML for SAP SuccessFactors Consultants: How to Read and Edit a Data Model Safely",
+
+    description:
+        "Learn XML from scratch for SAP SuccessFactors Employee Central: elements, attributes, the rules of well-formed XML, how to read a data model with hris-element and hris-field, and how to edit and import it safely.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/extended-markup-language-xml.html"
+},
+    {
     title: "Role-Based Permissions (RBP) in SAP SuccessFactors: Roles, Groups and Target Population Explained",
 
     description:
