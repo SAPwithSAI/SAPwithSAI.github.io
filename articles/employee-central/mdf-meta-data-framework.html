@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Introduction to MDF (Metadata Framework) in SAP SuccessFactors: Objects, Associations, Rules and Security | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn the Metadata Framework (MDF) in SAP SuccessFactors: object definitions, effective dating, field data types, composite associations, rules, workflow, security and Manage Data, with an end-to-end custom object example.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/mdf-meta-data-framework.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Introduction to MDF (Metadata Framework) in SAP SuccessFactors: Objects, Associations, Rules and Security | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how to build a custom object in the SAP SuccessFactors Metadata Framework, from definition to security.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/mdf-meta-data-framework.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Introduction to MDF (Metadata Framework) in SAP SuccessFactors: Objects, Associations, Rules and Security",
+        "description": "Learn how to build a custom object in the SAP SuccessFactors Metadata Framework, from definition to security.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/mdf-meta-data-framework.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>MDF</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Introduction to MDF (Metadata Framework) in SAP SuccessFactors: Objects, Associations, Rules and Security</h1>
+
+            <p class="article-intro">
+                MDF lets you build your own data objects, screens, rules and
+                approvals without programming. This article walks through the
+                parts of an object definition and builds a complete custom
+                object from definition to security.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>12 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-mdf">What is MDF?</a></li>
+                <li><a href="#tools">The MDF Toolbox</a></li>
+                <li><a href="#object-settings">Object Definition Settings</a></li>
+                <li><a href="#fields">Fields and Data Types</a></li>
+                <li><a href="#associations">Associations</a></li>
+                <li><a href="#rules-workflow">Rules and Workflow</a></li>
+                <li><a href="#security">Security</a></li>
+                <li><a href="#config-ui">Configuration UI</a></li>
+                <li><a href="#build-example">Build Example: Safety Equipment Issue</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                You have already met MDF several times in this series. The
+                <a href="foundation-objects-configuration.html">foundation
+                objects article</a> showed that many are MDF-based, and
+                <a href="generic-objects-cost-center.html">Article 13</a>
+                introduced generic objects and the cost center. This article
+                puts it all together and shows what you can build with the
+                framework.
+            </p>
+
+
+            <h2 id="what-is-mdf">What is MDF?</h2>
+
+            <p>
+                The Metadata Framework (MDF) is a platform feature that lets
+                you create and manage objects, their fields, relationships and
+                behaviour through screens. It also gives you a ready-made
+                way to enter data, secure it, import and export it, send it
+                through approval and read it through an API.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    MDF is a "build your own table, screen and process" kit
+                    for SuccessFactors, without writing code.
+                </p>
+            </div>
+
+            <p>
+                Some Employee Central areas are built with MDF as well, such
+                as the Position object we saw in Article 08, and several
+                foundation objects.
+            </p>
+
+
+            <h2 id="tools">The MDF Toolbox</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tool</th>
+                            <th>What it does</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Configure Object Definitions</strong></td>
+                            <td>Define an object: fields, associations, rules, security and workflow.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manage Data</strong></td>
+                            <td>Create, view and change records of an object.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Import and Export Data</strong></td>
+                            <td>Load or download records in bulk with CSV files.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manage Configuration UI</strong></td>
+                            <td>Design a custom screen for an object, including rules that show or hide fields.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Configure Business Rules</strong></td>
+                            <td>Create the rules that objects use.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manage Permission Roles</strong></td>
+                            <td>Give users access to the object.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="object-settings">Object Definition Settings</h2>
+
+            <p>
+                When you create an object definition, you meet these settings
+                first:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Setting</th>
+                            <th>What it means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Code</strong></td>
+                            <td>The technical name of the object. For custom objects, it starts with <code>cust_</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Effective Dating</strong></td>
+                            <td><em>None</em>: one record per instance, and changes overwrite the old one. <em>Basic</em>: many records over time, so history is kept. <em>From Parent</em>: a child object follows its parent's dating.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>API Visibility</strong></td>
+                            <td>Whether the object is available through the OData API: not visible, read-only or editable. SAP recommends the newer API version for new objects.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Subject User Field</strong></td>
+                            <td>The field that holds the person the record is about. It is used for workflow routing and security. Only a field of type User can be chosen.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Object Category</strong></td>
+                            <td>The kind of data: uncategorized, configuration, user transactional, non-user transactional or technical.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Workflow Routing</strong></td>
+                            <td>Links the object to a workflow configuration, so every change goes for approval.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Security</strong></td>
+                            <td>Whether the object is secured by role-based permissions, and in which permission category it appears.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Effective dating is hard to change after data exists. Be
+                    clear whether history matters before you create the object.
+                    Note that effective dating is not the same as audit, which
+                    can be switched on regardless.
+                </p>
+            </div>
+
+
+            <h2 id="fields">Fields and Data Types</h2>
+
+            <p>
+                Each field has an ID, a data type, a label and settings such
+                as required and visibility. Every object normally has
+                <code>externalCode</code> (the key), and an
+                <code>externalName</code>. Effective-dated objects also have
+                <code>effectiveStartDate</code>.
+            </p>
+
+            <p>
+                Common data types are:
+            </p>
+
+            <ul>
+                <li><strong>String, Number, Date, Boolean:</strong> plain values.</li>
+                <li><strong>Picklist:</strong> a value from a picklist, which we cover in Article 19.</li>
+                <li><strong>Generic Object and Foundation Object:</strong> a link to a record of another object.</li>
+                <li><strong>User:</strong> a person in the system, with an option to include inactive users.</li>
+                <li><strong>Auto Number:</strong> a number generated by the system.</li>
+            </ul>
+
+            <p>
+                For picklist, generic object and foundation object fields you
+                also fill the <strong>Valid Values Source</strong>, the code
+                of the referenced picklist or object.
+            </p>
+
+
+            <h2 id="associations">Associations</h2>
+
+            <p>
+                An association connects two objects. The most useful kind for
+                beginners is the <strong>composite association</strong>: a
+                parent object owns its child objects, like an order and its
+                order lines. The relationship is usually one-to-many, one
+                parent with many children, and the child's effective dating is
+                set to <em>From Parent</em>.
+            </p>
+
+            <p>
+                Other association types exist for linking independent objects
+                and for filtering the choices a user sees, such as the
+                foundation object associations in Article 11.
+            </p>
+
+
+            <h2 id="rules-workflow">Rules and Workflow</h2>
+
+            <h3>Rules</h3>
+
+            <p>
+                In the Rules section of an object, you attach business rules
+                to events: <code>onInit</code> (when a new record form opens),
+                <code>onSave</code> (when it is saved), and rules that run
+                after saving, such as sending an alert. A rule can fill a
+                default value, check data and raise an error message, or start
+                an action. We study rules in Article 23.
+            </p>
+
+            <h3>Workflow</h3>
+
+            <p>
+                If you select a workflow configuration in
+                <strong>Workflow Routing</strong>, any change to a record of
+                the object follows that approval route. The object needs a
+                subject user field so that the system can work out who the
+                approvers are. Workflow routing for MDF objects relies on the
+                Employee Central foundation objects feature being switched on
+                at system level. We cover workflows in Article 24.
+            </p>
+
+
+            <h2 id="security">Security</h2>
+
+            <p>
+                MDF security is applied in two steps, which many people forget:
+            </p>
+
+            <ol>
+                <li>In the object definition, set <strong>Security</strong> to <em>Secured</em> and choose the permission category, for example Miscellaneous Permissions.</li>
+                <li>In <strong>Manage Permission Roles</strong>, open the permission category and grant the object to the roles. Typical permissions are View, Create, Correct, Insert and Delete.</li>
+            </ol>
+
+            <p>
+                Fields and associations can be secured as well, so a user may
+                see an object but not every field in it. If a role has not
+                been given access, the object is invisible in Manage Data.
+                Remember what we learned in <a href="role-based-permissions-rbp.html">Article 16</a>.
+            </p>
+
+
+            <h2 id="config-ui">Configuration UI</h2>
+
+            <p>
+                By default, records are shown in a standard screen. With
+                <strong>Manage Configuration UI</strong> you can design your
+                own layout, and then link it in the object definition. You can
+                also create UI rules, for example to show a field only when
+                another field has a certain value.
+            </p>
+
+
+            <h2 id="build-example">Build Example: Safety Equipment Issue</h2>
+
+            <p>
+                We continue the example from Article 13. The safety team wants
+                to record equipment issued to employees, with several items on
+                each issue, and HR approval.
+            </p>
+
+            <h3>Step 1: The child object</h3>
+
+            <ol>
+                <li>Open <strong>Configure Object Definitions</strong>, then Create New, Object Definition.</li>
+                <li>Code <code>cust_SafetyIssueItem</code>, Effective Dating <em>From Parent</em>, API Visibility <em>Editable</em>.</li>
+                <li>Fields: <code>externalCode</code> (auto number), <code>cust_Item</code> (string), <code>cust_Quantity</code> (number).</li>
+                <li>Save.</li>
+            </ol>
+
+            <h3>Step 2: The parent object</h3>
+
+            <ol>
+                <li>Code <code>cust_SafetyIssue</code>, Effective Dating <em>Basic</em>, API Visibility <em>Editable</em>.</li>
+                <li>Fields: <code>externalCode</code> (auto number), <code>cust_Employee</code> (user), <code>cust_IssueDate</code> (date).</li>
+                <li>Set <code>cust_Employee</code> as the <strong>Subject User Field</strong>.</li>
+                <li>Add an association to the child: one-to-many, type <em>Composite</em>.</li>
+                <li>Workflow Routing: choose the HR approval workflow.</li>
+                <li>Security: <em>Secured</em>, Miscellaneous Permissions.</li>
+                <li>Save.</li>
+            </ol>
+
+            <h3>Step 3: Rules</h3>
+
+            <p>
+                Attach an <code>onInit</code> rule that sets the issue date to
+                today, and an <code>onSave</code> rule that rejects a quantity
+                of zero.
+            </p>
+
+            <h3>Step 4: Permissions</h3>
+
+            <p>
+                In Manage Permission Roles, grant View, Create and Correct on
+                both objects to the safety team's role, and View to HR.
+            </p>
+
+            <h3>Step 5: Create data and test</h3>
+
+            <p>
+                Open <strong>Manage Data</strong>, choose Create New, select
+                <em>Safety Issue</em>, add an employee and two items, and
+                save. The record goes to workflow. Check the approval, then
+                test an import from a CSV file.
+            </p>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing's safety officer used to keep equipment
+                records in spreadsheets. Meena builds the two objects above in
+                the test instance. During testing, the safety officer cannot
+                see the new object in Manage Data, and Meena remembers the
+                two security steps: she had secured the object, but never
+                granted it to the officer's role.
+            </p>
+
+            <p>
+                After adding the permission, the records appear, and the first
+                issue goes to Rahul for approval. When the process works as
+                agreed, Meena moves the objects to production and loads the
+                old spreadsheet data through Import and Export Data.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Use Standard Before Custom</h3>
+
+            <p>
+                Check if SAP already delivers an object or field. Custom
+                objects must be maintained, secured and migrated.
+            </p>
+
+            <h3>Design on Paper First</h3>
+
+            <p>
+                Decide objects, fields, effective dating, relationships and
+                security before you click anything. Rebuilding is harder
+                than planning.
+            </p>
+
+            <h3>Use Clear Naming</h3>
+
+            <p>
+                Keep a consistent <code>cust_</code> naming pattern and
+                record every object in your documentation.
+            </p>
+
+            <h3>Plan Transport</h3>
+
+            <p>
+                Plan how objects move from test to production. Documented,
+                repeatable steps prevent surprises.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Choosing the wrong effective dating and not being able to change it later.</li>
+                <li>Securing an object but not granting it to any role.</li>
+                <li>Forgetting the subject user field when using workflow.</li>
+                <li>Building a custom object when a standard one exists.</li>
+                <li>Skipping the composite association for child records.</li>
+                <li>Building directly in production.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">MDF Interview Questions</h2>
+
+            <h3>What is MDF?</h3>
+
+            <p>
+                The Metadata Framework, a platform feature to define objects,
+                fields, associations, rules, workflow and security on screen,
+                without programming.
+            </p>
+
+            <h3>What are the effective dating options of an MDF object?</h3>
+
+            <p>
+                None, Basic and From Parent.
+            </p>
+
+            <h3>What is a composite association?</h3>
+
+            <p>
+                A parent-child relationship where the parent owns its child
+                records, usually one-to-many, and the child follows the
+                parent's effective dating.
+            </p>
+
+            <h3>What is the subject user field?</h3>
+
+            <p>
+                The field of type User that tells the system whom the record
+                is about, used for workflow routing and security.
+            </p>
+
+            <h3>How do you secure an MDF object?</h3>
+
+            <p>
+                Set Security to Secured with a permission category in the
+                object definition, then grant the object to roles in Manage
+                Permission Roles.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I use MDF objects in business rules?</h3>
+
+            <p>
+                Yes. Rules can read and set fields of MDF objects, and objects
+                can trigger rules.
+            </p>
+
+            <h3>Can MDF data be loaded in bulk?</h3>
+
+            <p>
+                Yes. Use Import and Export Data with a CSV file, following the
+                guidance in <a href="data-csv-files.html">Article 09</a>.
+            </p>
+
+            <h3>Can integrations read MDF data?</h3>
+
+            <p>
+                Yes, through the OData API, depending on the object's API
+                visibility.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                MDF lets you build custom objects with their own fields,
+                relationships, rules, approvals and security. Decide effective
+                dating early, use composite associations for child data, set
+                a subject user field when you need workflow, and always
+                finish with permissions.
+            </p>
+
+            <p>
+                Next, we look at a building block that MDF fields often rely
+                on: picklists.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 5: Career Launch</strong>
+
+                <ol start="17">
+                    <li><a href="extended-markup-language-xml.html">Introduction to Extended Markup Language (XML)</a></li>
+                    <li class="current">Introduction to MDF (Meta Data Framework)</li>
+                    <li>Picklist Management</li>
+                    <li>Imports and Exports</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
