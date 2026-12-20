@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Introduction to MDF (Metadata Framework) in SAP SuccessFactors: Objects, Associations, Rules and Security",
+
+    description:
+        "Learn the Metadata Framework (MDF) in SAP SuccessFactors: object definitions, effective dating, field data types, composite associations, rules, workflow, security and Manage Data, with an end-to-end custom object example.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "12 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/mdf-meta-data-framework.html"
+},
+    {
     title: "XML for SAP SuccessFactors Consultants: How to Read and Edit a Data Model Safely",
 
     description:
