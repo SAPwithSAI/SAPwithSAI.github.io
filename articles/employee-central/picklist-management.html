@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Picklist Management in SAP SuccessFactors: Picklist Center, MDF vs Legacy and Parent-Child Picklists | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn picklist management in SAP SuccessFactors Employee Central: what picklists are, MDF vs legacy picklists, option ID vs external code, parent-child picklists, inactive values, and how to avoid common import and integration errors.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/picklist-management.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Picklist Management in SAP SuccessFactors: Picklist Center, MDF vs Legacy and Parent-Child Picklists | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how picklists work in SAP SuccessFactors, and how to manage them without breaking data.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/picklist-management.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Picklist Management in SAP SuccessFactors: Picklist Center, MDF vs Legacy and Parent-Child Picklists",
+        "description": "Learn how picklists work in SAP SuccessFactors, and how to manage them without breaking data.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/picklist-management.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Picklist Management</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Picklist Management in SAP SuccessFactors: Picklist Center, MDF vs Legacy and Parent-Child Picklists</h1>
+
+            <p class="article-intro">
+                Picklists keep data clean by letting users choose from a fixed
+                list instead of typing. This article explains how they work,
+                the difference between MDF and legacy picklists, how
+                parent-child picklists cascade, and the mistakes that cause
+                import and integration errors.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>9 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-picklist">What is a Picklist?</a></li>
+                <li><a href="#two-types">MDF Picklists vs Legacy Picklists</a></li>
+                <li><a href="#option-vs-code">Option ID vs External Code</a></li>
+                <li><a href="#picklist-center">Working in Picklist Center</a></li>
+                <li><a href="#parent-child">Parent-Child (Cascading) Picklists</a></li>
+                <li><a href="#inactive">Active and Inactive Values</a></li>
+                <li><a href="#using-picklists">Using a Picklist in a Field</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In <a href="manage-business-configuration.html">Article 12</a>
+                we added a Shift field, and in
+                <a href="mdf-meta-data-framework.html">Article 18</a> we saw
+                that picklist is a field data type. This article covers the
+                feature behind it. Picklists look simple, but they are one of
+                the most frequent sources of data and integration problems.
+            </p>
+
+
+            <h2 id="what-is-picklist">What is a Picklist?</h2>
+
+            <p>
+                A picklist is a predefined list of values from which a user
+                selects, such as gender, marital status or employee class.
+                Picklists stop spelling variations, support translations, and
+                let you report cleanly, because every record uses the same
+                values.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    A picklist is a controlled list of values. Users pick one,
+                    and the system stores a code that stands for it.
+                </p>
+            </div>
+
+
+            <h2 id="two-types">MDF Picklists vs Legacy Picklists</h2>
+
+            <p>
+                SuccessFactors has two picklist structures, and the
+                difference matters for imports and integrations.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>MDF picklists</th>
+                            <th>Legacy picklists</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Managed in</strong></td>
+                            <td>Picklist Center</td>
+                            <td>Picklist Management, by CSV import and export</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Business key</strong></td>
+                            <td>External Code</td>
+                            <td>Option ID</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stored in</strong></td>
+                            <td>The PickListV2 object</td>
+                            <td>The PicklistOption object</td>
+                        </tr>
+                        <tr>
+                            <td><strong>What a picklist field stores</strong></td>
+                            <td>The external code</td>
+                            <td>The option ID</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                SAP recommends moving legacy picklists to MDF with its
+                migration tool. After migration, a legacy picklist ID can be
+                edited in Picklist Center, but it must be unique across all
+                picklists. Some settings outside MDF, such as the Succession
+                Data Model, still use the legacy picklist ID.
+            </p>
+
+
+            <h2 id="option-vs-code">Option ID vs External Code</h2>
+
+            <p>
+                Every value has two identifiers, and mixing them up is the
+                most common picklist mistake.
+            </p>
+
+            <ul>
+                <li><strong>Option ID:</strong> a number generated by the system for each value. It is not something you choose.</li>
+                <li><strong>External Code:</strong> a code that you define for the value. This is what imports and integrations should use.</li>
+            </ul>
+
+            <p>
+                The labels shown on screen can change, and they differ by
+                language, so use the external code when you load data or build
+                an integration. A picklist value with a missing external code
+                is a typical reason for integration errors, for example when
+                an API reports that the external code for an option ID is
+                not valid.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    You cannot change the option ID of a picklist value
+                    manually. If one was created or migrated wrongly,
+                    plan the fix carefully instead of expecting to edit it.
+                </p>
+            </div>
+
+
+            <h2 id="picklist-center">Working in Picklist Center</h2>
+
+            <p>
+                In Admin Center, open <strong>Picklist Center</strong> (or
+                search for it in Action Search). From there you can:
+            </p>
+
+            <ul>
+                <li>Create a new picklist with a picklist ID.</li>
+                <li>Add values, each with an external code, labels and translations, and a status.</li>
+                <li>Edit or deactivate values.</li>
+                <li>Link a picklist to a parent picklist (see below).</li>
+                <li>Export and import picklists in bulk with CSV files, using the same care as in <a href="data-csv-files.html">Article 09</a>.</li>
+            </ul>
+
+            <p>
+                For legacy picklists, the export and import is done through
+                Picklist Management, and the values can also be exported
+                through Import and Export Data as the Picklist Values object.
+            </p>
+
+            <!-- Add your own screenshot here:
+            <figure class="diagram img-medium">
+                <img src="../../assets/images/employee-central/picklist-center.png" alt="Picklist Center">
+                <figcaption>Picklist Center with a picklist open</figcaption>
+            </figure>
+            -->
+
+
+            <h2 id="parent-child">Parent-Child (Cascading) Picklists</h2>
+
+            <p>
+                In a parent-child picklist, the choices in one field depend on
+                the value chosen in another. A classic example is country and
+                region: when the user picks India, the second list shows only
+                Indian states.
+            </p>
+
+            <p>
+                To build one, you set a <strong>Parent Picklist</strong> on
+                the child picklist, and for each child value you choose its
+                <strong>Parent Picklist Value</strong>. For example, a pay
+                scale picklist can use the country list as its parent, with
+                each value tied to its country.
+            </p>
+
+            <h3>A trap to avoid</h3>
+
+            <p>
+                If two values in the same child picklist have the same parent
+                value and the same label or translation, an import can pick
+                the wrong one. Keep the label or translation unique within the
+                same parent. The same label may repeat under different
+                parents without a problem.
+            </p>
+
+
+            <h2 id="inactive">Active and Inactive Values</h2>
+
+            <p>
+                When a value is no longer needed, set it to inactive instead of
+                deleting it. Old records still refer to it, and inactive
+                values keep history readable.
+            </p>
+
+            <p>
+                Be aware of two behaviours:
+            </p>
+
+            <ul>
+                <li>Inactive values no longer appear in the dropdown for new entries.</li>
+                <li>The MDF import tool can still save a record with an inactive picklist value without an error. In Manage Data, such records may be hidden unless you choose to include inactive data.</li>
+            </ul>
+
+            <p>
+                Review active and inactive values regularly. Old entries
+                that nobody uses are a source of confusing errors.
+            </p>
+
+
+            <h2 id="using-picklists">Using a Picklist in a Field</h2>
+
+            <p>
+                A picklist does nothing until a field uses it. Where you set
+                that depends on the type of field:
+            </p>
+
+            <ul>
+                <li><strong>Employee data fields:</strong> link the field to the picklist ID, in Manage Business Configuration or the data model.</li>
+                <li><strong>MDF object fields:</strong> choose the Picklist data type and enter the picklist ID as the Valid Values Source (Article 18).</li>
+            </ul>
+
+            <p>
+                Changing the picklist ID or the field's link after data
+                exists can leave records pointing to values that no longer
+                match. Check this in the test instance.
+            </p>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing wants the Shift field to be a dropdown
+                with Day, Evening and Night. Meena opens Picklist Center,
+                creates a picklist with the ID <code>shiftType</code> and adds
+                three values, with the external codes DAY, EVE and NIGHT and
+                translations for the India team. She then links the field to
+                the picklist in Manage Business Configuration.
+            </p>
+
+            <p>
+                Later the company adds a Weekend shift, so Meena creates it as a
+                new value. When the Evening shift is dropped at one plant, she
+                sets it to inactive rather than deleting it, so old job records
+                keep their history. When the payroll integration is built,
+                the consultant maps the external codes DAY, EVE and NIGHT, not
+                the labels, so a translation change cannot break the file.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Always Set the External Code</h3>
+
+            <p>
+                Give every value a clear, stable external code. It is the
+                key for imports and integrations.
+            </p>
+
+            <h3>Use Naming Conventions</h3>
+
+            <p>
+                Use a consistent pattern for picklist IDs, and never reuse
+                an ID across modules.
+            </p>
+
+            <h3>Check the Picklist Type Before Integrating</h3>
+
+            <p>
+                Find out whether a field uses an MDF or a legacy picklist, as
+                an integration must use the external code or the option ID
+                accordingly.
+            </p>
+
+            <h3>Plan Migration Carefully</h3>
+
+            <p>
+                Before migrating legacy picklists, back up the data models and
+                export the picklist data, and make sure every value has an
+                external code.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Using labels instead of external codes in imports and integrations.</li>
+                <li>Leaving external codes empty.</li>
+                <li>Deleting values that old records still use.</li>
+                <li>Confusing option ID with external code.</li>
+                <li>Giving two values under one parent the same label.</li>
+                <li>Reusing a picklist ID.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Picklist Interview Questions</h2>
+
+            <h3>What is a picklist?</h3>
+
+            <p>
+                A predefined list of values users select from, which keeps
+                data consistent and supports translations.
+            </p>
+
+            <h3>What is the difference between legacy and MDF picklists?</h3>
+
+            <p>
+                MDF picklists are managed in Picklist Center and use the
+                external code as the key. Legacy picklists are managed by CSV
+                import and export and use the option ID as the key.
+            </p>
+
+            <h3>What is the difference between Option ID and External Code?</h3>
+
+            <p>
+                The option ID is a system-generated number. The external code
+                is defined by you and is what imports and integrations should
+                use.
+            </p>
+
+            <h3>What is a parent-child picklist?</h3>
+
+            <p>
+                A picklist whose available values depend on the value chosen
+                in a parent picklist, such as region depending on country.
+            </p>
+
+            <h3>Why should you deactivate a value instead of deleting it?</h3>
+
+            <p>
+                Because existing records may still refer to it, and
+                deactivating hides it from new entries while keeping history.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I translate picklist labels?</h3>
+
+            <p>
+                Yes. Values can have translations, so users see their own
+                language.
+            </p>
+
+            <h3>Should I migrate legacy picklists to MDF?</h3>
+
+            <p>
+                SAP recommends it. Plan it as a small project, with backups
+                and testing.
+            </p>
+
+            <h3>Why does an import choose the wrong child value?</h3>
+
+            <p>
+                Probably because two values under the same parent share a
+                label or translation.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Picklists keep data consistent. Know whether you are using MDF
+                or legacy picklists, always set external codes, use them in
+                imports and integrations, keep labels unique under one
+                parent, and deactivate instead of deleting.
+            </p>
+
+            <p>
+                Finally, we bring together everything about moving data in and
+                out of the system: imports and exports.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 5: Career Launch</strong>
+
+                <ol start="17">
+                    <li><a href="extended-markup-language-xml.html">Introduction to Extended Markup Language (XML)</a></li>
+                    <li><a href="mdf-meta-data-framework.html">Introduction to MDF (Meta Data Framework)</a></li>
+                    <li class="current">Picklist Management</li>
+                    <li>Imports and Exports</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
