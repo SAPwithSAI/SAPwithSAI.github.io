@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Picklist Management in SAP SuccessFactors: Picklist Center, MDF vs Legacy and Parent-Child Picklists",
+
+    description:
+        "Learn picklist management in SAP SuccessFactors Employee Central: what picklists are, MDF vs legacy picklists, option ID vs external code, parent-child picklists, inactive values, and how to avoid common import and integration errors.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "9 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/picklist-management.html"
+},
+    {
     title: "Introduction to MDF (Metadata Framework) in SAP SuccessFactors: Objects, Associations, Rules and Security",
 
     description:
