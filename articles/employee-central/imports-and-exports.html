@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Imports and Exports in SAP SuccessFactors Employee Central: Import Employee Data, MDF Import, Exports and Monitor Jobs | SAPwithSAI</title>
+
+    <meta name="description"
+        content="A practical guide to importing and exporting data in SAP SuccessFactors Employee Central: Import Employee Data vs Import and Export Data, partial imports, delimiting records, import permissions, exports, scheduled jobs and Monitor Jobs.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/imports-and-exports.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Imports and Exports in SAP SuccessFactors Employee Central: Import Employee Data, MDF Import, Exports and Monitor Jobs | SAPwithSAI">
+    <meta property="og:description"
+        content="A practical guide to importing and exporting data in SAP SuccessFactors Employee Central.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/imports-and-exports.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Imports and Exports in SAP SuccessFactors Employee Central: Import Employee Data, MDF Import, Exports and Monitor Jobs",
+        "description": "A practical guide to importing and exporting data in SAP SuccessFactors Employee Central.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/imports-and-exports.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Imports and Exports</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Imports and Exports in SAP SuccessFactors Employee Central: Import Employee Data, MDF Import, Exports and Monitor Jobs</h1>
+
+            <p class="article-intro">
+                This article puts together everything about moving data in and
+                out of Employee Central: which tool to use, how to run an
+                import step by step, how to update only some fields, how to
+                export, and how to find out why a job failed.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>11 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#which-tool">Which Tool for Which Data?</a></li>
+                <li><a href="#import-employee-data">Import Employee Data, Step by Step</a></li>
+                <li><a href="#partial">Partial Imports and NO_OVERWRITE</a></li>
+                <li><a href="#delimit">Removing Data: DELIMIT and Delete</a></li>
+                <li><a href="#permissions">Import Permissions</a></li>
+                <li><a href="#mdf-import">Import and Export Data (MDF)</a></li>
+                <li><a href="#exports">Exporting Data</a></li>
+                <li><a href="#scheduled">Scheduled Imports and Exports</a></li>
+                <li><a href="#monitor">Monitoring and Troubleshooting</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In <a href="data-csv-files.html">Article 09</a> we learned
+                how CSV files work: templates, UTF-8, date formats and load
+                types. Now we use them. By the end of Phase 5 you should be
+                able to load a company's data, fix it when it goes wrong, and
+                export it for checking.
+            </p>
+
+
+            <h2 id="which-tool">Which Tool for Which Data?</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Import with</th>
+                            <th>Export with</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Employee data (person, employment, job, compensation)</td>
+                            <td><strong>Import Employee Data</strong></td>
+                            <td>The Person and Employment export ad hoc report, which SAP names as the best practice. A basic user file is available through Employee Export.</td>
+                        </tr>
+                        <tr>
+                            <td>MDF-based objects (cost center, department, custom objects)</td>
+                            <td><strong>Import and Export Data</strong></td>
+                            <td><strong>Import and Export Data</strong>, Export Data</td>
+                        </tr>
+                        <tr>
+                            <td>Legacy foundation objects (location, pay components and so on)</td>
+                            <td>Import Foundation Data</td>
+                            <td>The matching export for that object</td>
+                        </tr>
+                        <tr>
+                            <td>Picklists</td>
+                            <td>Picklist Center</td>
+                            <td>Picklist Center</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Anything maintained in MDF is imported and exported through
+                Import and Export Data. This is the rule that settles most
+                "where do I load this?" questions.
+            </p>
+
+
+            <h2 id="import-employee-data">Import Employee Data, Step by Step</h2>
+
+            <p>
+                Import Employee Data adds new employees, updates existing
+                records and can terminate users. The steps are:
+            </p>
+
+            <ol>
+                <li>Open <strong>Import Employee Data</strong> in Admin Center.</li>
+                <li>Choose <strong>Download Template</strong>, select the entity (for example Job Information) and download the template.</li>
+                <li>Fill in the file, following Article 09: UTF-8, matching dates, correct codes.</li>
+                <li>Choose <strong>Import Employee Data</strong>, select the entity and the file.</li>
+                <li>Set the <strong>File Locale</strong> correctly. It affects the date, number and picklist formats the system expects.</li>
+                <li>Choose the load type, Incremental Load or Full Purge.</li>
+                <li>Click <strong>Validate Import File</strong>, fix every error it reports, and validate again.</li>
+                <li>Run the import. For large files, or if errors appear, open <strong>Monitor Jobs</strong>.</li>
+            </ol>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Employee data is effective dated and linked across
+                    entities. Load the entities in a sensible order: person
+                    and employment data first, then job information,
+                    compensation and relationships. Always follow your
+                    project's load sequence document.
+                </p>
+            </div>
+
+
+            <h2 id="partial">Partial Imports and NO_OVERWRITE</h2>
+
+            <p>
+                Often you only want to change one or two fields, such as
+                the manager, without re-supplying every column. For entities
+                that support partial import, you can put
+                <code>&amp;&amp;NO_OVERWRITE&amp;&amp;</code> in a cell to keep
+                the value that is already stored. Note what happens to empty
+                cells: they replace the stored value with null.
+            </p>
+
+            <p>
+                So in a partial import, every cell is either a new value,
+                <code>&amp;&amp;NO_OVERWRITE&amp;&amp;</code>, or intentionally
+                empty. Never leave a cell blank by accident.
+            </p>
+
+            <p>
+                Some entities do not support partial imports, including work
+                permit information, job relationships, dynamic roles and
+                workflows. For these you provide complete records.
+            </p>
+
+
+            <h2 id="delimit">Removing Data: DELIMIT and Delete</h2>
+
+            <p>
+                To remove records, do not simply leave them out of the file.
+                Use the proper operation:
+            </p>
+
+            <ul>
+                <li><strong>DELIMIT</strong> ends a record on a date, for entities such as addresses, global information, job relationships, person relationships and recurring pay components.</li>
+                <li><strong>Delete</strong> is used for MDF records, where the operation removes the parent object record.</li>
+            </ul>
+
+
+            <h2 id="permissions">Import Permissions</h2>
+
+            <p>
+                Import access is controlled in role-based permissions at
+                entity level, in two steps:
+            </p>
+
+            <ol>
+                <li>In the permission role, enable <strong>Employee Central Import Settings, Import Employee Data</strong>.</li>
+                <li>Then, under <strong>Employee Central Import Entities</strong>, grant the permission for each entity the user may import, such as Job Information.</li>
+            </ol>
+
+            <p>
+                For some entities (job information, job relationships and
+                compensation information) the permission can also check the
+                target population. If a user sees an error saying there are
+                insufficient permissions for the Job Information import, the
+                entity permission or its target population is missing. After
+                you correct the role, the user should log out and in again.
+            </p>
+
+            <div class="info-box">
+                <strong>Good to Know</strong>
+                <p>
+                    Admins with import permission on an entity can change
+                    fields through an import even if they only have View
+                    permission on those fields in the profile. Treat import
+                    access as powerful, and give it to few people.
+                </p>
+            </div>
+
+
+            <h2 id="mdf-import">Import and Export Data (MDF)</h2>
+
+            <p>
+                For MDF-based objects, use <strong>Import and Export
+                Data</strong>. Choose the action, such as <em>Download
+                Template</em>, <em>Import Data</em> or <em>Export
+                Data</em>, then select the object.
+            </p>
+
+            <ul>
+                <li>The template lists the fields of the object definition, and for some objects an <code>Import_Sequence.csv</code> shows the order to load the files.</li>
+                <li>The record operations include insert, update and delete, and the load type matters: Full Purge replaces data, so use it with care.</li>
+                <li>Records with inactive picklist values can be saved without an error. In Manage Data they are hidden unless you include inactive data.</li>
+            </ul>
+
+
+            <h2 id="exports">Exporting Data</h2>
+
+            <h3>MDF data</h3>
+
+            <p>
+                In Import and Export Data, choose <strong>Export Data</strong>,
+                select the object and the options. The export runs in the
+                background, and when it finishes you download the file from
+                <strong>Monitor Jobs</strong>. If you choose to export as a
+                batch process, the file must be downloaded from Monitor Jobs.
+            </p>
+
+            <h3>Employee data</h3>
+
+            <p>
+                For people and employment data, the usual route is an ad hoc
+                report in the reporting tools, such as the Person and
+                Employment export. This lets you pick fields and filter the
+                population, which is much more flexible than a fixed file.
+                A basic user file can also be downloaded through Employee
+                Export in Admin Center.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    Before and after every large import, export the
+                    affected data. Comparing the two files is the quickest
+                    way to prove what changed.
+                </p>
+            </div>
+
+
+            <h2 id="scheduled">Scheduled Imports and Exports</h2>
+
+            <p>
+                Regular loads, such as a nightly employee file from another
+                system, are run as scheduled jobs rather than by hand. In
+                general:
+            </p>
+
+            <ul>
+                <li>Scheduled jobs are set up by the SAP partner or cloud support in Provisioning, under Manage Scheduled Jobs.</li>
+                <li>The files are exchanged through the SAP SuccessFactors SFTP server.</li>
+                <li>Some data cannot be scheduled for export, for example generic object data.</li>
+                <li>The status of such jobs is often visible only in Provisioning.</li>
+            </ul>
+
+            <p>
+                Bigger or continuous integrations are normally built with
+                tools such as Integration Center or SAP CPI, which we use in
+                our CPI articles.
+            </p>
+
+
+            <h2 id="monitor">Monitoring and Troubleshooting</h2>
+
+            <p>
+                <strong>Monitor Jobs</strong> in Admin Center shows the
+                status of import and export jobs, with a result file for
+                each. Open it first whenever something fails, and read the
+                row-level messages.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symptom</th>
+                            <th>Check</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"Insufficient permissions" for an entity.</td>
+                            <td>Employee Central Import Entities permission and target population in the role, then log in again.</td>
+                        </tr>
+                        <tr>
+                            <td>Dates or numbers rejected.</td>
+                            <td>The File Locale chosen on the import page.</td>
+                        </tr>
+                        <tr>
+                            <td>Fields became empty after an update.</td>
+                            <td>Blank cells overwrite with null. Use NO_OVERWRITE for fields to keep.</td>
+                        </tr>
+                        <tr>
+                            <td>Data was not removed.</td>
+                            <td>Records must be delimited or deleted with the right operation, not just omitted.</td>
+                        </tr>
+                        <tr>
+                            <td>The job takes very long or fails on a huge file.</td>
+                            <td>Split the file. SAP documents a threshold on records in employee data imports, so check its current limit.</td>
+                        </tr>
+                        <tr>
+                            <td>Special characters look wrong.</td>
+                            <td>Save the file in UTF-8.</td>
+                        </tr>
+                        <tr>
+                            <td>An import ran that nobody started.</td>
+                            <td>Some background jobs are created by the system, for example when a manager with many reports is terminated.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                It is go-live week at Sunrise Manufacturing. Meena loads the
+                400 employees in order: foundation objects, positions,
+                person and employment data, job information, then
+                compensation. She exports the final data and compares it with
+                the old system's report, and finds no differences.
+            </p>
+
+            <p>
+                The next day, Rahul asks her to correct the manager for 30
+                plant supervisors. Meena prepares a partial import of Job
+                Information with the new manager in one column, and
+                <code>&amp;&amp;NO_OVERWRITE&amp;&amp;</code> in all other
+                columns. But a colleague, Kavya, who also has import
+                rights, gets an "insufficient permissions" error on the same
+                entity. Meena finds that Kavya's role lacked the Job
+                Information entry in Employee Central Import Entities. After
+                adding it and asking her to log in again, the import works.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Write a Load Plan</h3>
+
+            <p>
+                Document the order of files, the owner of each, the source
+                and the checks. It turns a stressful cutover into a checklist.
+            </p>
+
+            <h3>Rehearse the Cutover</h3>
+
+            <p>
+                Run the full data load at least once in a test instance
+                before go-live, and time it.
+            </p>
+
+            <h3>Reconcile</h3>
+
+            <p>
+                Count and compare: records in the file, records imported,
+                records in the system.
+            </p>
+
+            <h3>Control Who Can Import</h3>
+
+            <p>
+                Import permissions bypass some field-level restrictions, so
+                give them to a small, trusted team.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Using Import Employee Data for an MDF object.</li>
+                <li>Leaving cells blank in a partial import.</li>
+                <li>Omitting a record from the file and expecting it to be removed.</li>
+                <li>Skipping Validate Import File.</li>
+                <li>Choosing the wrong File Locale.</li>
+                <li>Importing straight into production without a test run.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Import and Export Interview Questions</h2>
+
+            <h3>What is the difference between Import Employee Data and Import and Export Data?</h3>
+
+            <p>
+                Import Employee Data loads employee entities such as job
+                information. Import and Export Data handles MDF-based objects
+                such as cost centers and custom objects.
+            </p>
+
+            <h3>What does &amp;&amp;NO_OVERWRITE&amp;&amp; do?</h3>
+
+            <p>
+                In a partial import, it keeps the value already stored for
+                that field, while empty cells would replace it with null.
+            </p>
+
+            <h3>How do you remove an address or a job relationship by import?</h3>
+
+            <p>
+                With the DELIMIT operation, not by leaving it out of the file.
+            </p>
+
+            <h3>What permission does a user need to import job information?</h3>
+
+            <p>
+                Import Employee Data under Employee Central Import Settings,
+                and Job Information under Employee Central Import Entities.
+            </p>
+
+            <h3>Where do you check why an import failed?</h3>
+
+            <p>
+                In Monitor Jobs, in the result file.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can imports trigger business rules?</h3>
+
+            <p>
+                Yes, rules can be triggered by imports of some entities such
+                as job information, which is something to test before a large
+                load.
+            </p>
+
+            <h3>Can I schedule an import myself?</h3>
+
+            <p>
+                Usually scheduling is done by the partner or SAP cloud
+                support through Provisioning. Check what your role can do.
+            </p>
+
+            <h3>What is the best way to export employee data?</h3>
+
+            <p>
+                An ad hoc report such as the Person and Employment export,
+                because you can choose fields and filters.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Use Import Employee Data for employee entities and Import and
+                Export Data for MDF. Validate first, set the locale, use
+                NO_OVERWRITE and DELIMIT correctly, mind the permissions, and
+                check Monitor Jobs when something goes wrong. Export before
+                and after to prove the result.
+            </p>
+
+            <p>
+                That completes Phase 5. In Phase 6 we turn to processes,
+                starting with effective dating, then events, business rules
+                and workflows.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 5: Career Launch</strong>
+
+                <ol start="17">
+                    <li><a href="extended-markup-language-xml.html">Introduction to Extended Markup Language (XML)</a></li>
+                    <li><a href="mdf-meta-data-framework.html">Introduction to MDF (Meta Data Framework)</a></li>
+                    <li><a href="picklist-management.html">Picklist Management</a></li>
+                    <li class="current">Imports and Exports</li>
+                </ol>
+
+                <p class="series-next">
+                    Next: Phase 6, Process Configuration. See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
