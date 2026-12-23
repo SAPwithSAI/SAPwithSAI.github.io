@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Imports and Exports in SAP SuccessFactors Employee Central: Import Employee Data, MDF Import, Exports and Monitor Jobs",
+
+    description:
+        "A practical guide to importing and exporting data in SAP SuccessFactors Employee Central: Import Employee Data vs Import and Export Data, partial imports, delimiting records, import permissions, exports, scheduled jobs and Monitor Jobs.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "11 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/imports-and-exports.html"
+},
+    {
     title: "Picklist Management in SAP SuccessFactors: Picklist Center, MDF vs Legacy and Parent-Child Picklists",
 
     description:
