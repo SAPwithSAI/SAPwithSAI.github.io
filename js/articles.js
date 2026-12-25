@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Effective Dating in SAP SuccessFactors Employee Central: Time Slices, Insert vs Correct and History",
+
+    description:
+        "Learn how effective dating works in SAP SuccessFactors Employee Central: start and end dates, time slices, effective-dated vs non-effective-dated data, insert vs correct, future-dated changes, hire date rules and common mistakes.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/effective-dating.html"
+},
+    {
     title: "Imports and Exports in SAP SuccessFactors Employee Central: Import Employee Data, MDF Import, Exports and Monitor Jobs",
 
     description:
