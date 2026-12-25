@@ -7,73 +7,45 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Effective Dating in SAP SuccessFactors Employee Central | SAPwithSAI</title>
+    <title>Effective Dating in SAP SuccessFactors Employee Central: Time Slices, Insert vs Correct and History | SAPwithSAI</title>
 
     <meta name="description"
-        content="Learn how Effective Dating works in SAP SuccessFactors Employee Central, including past, current and future records, real-world scenarios, common mistakes and interview questions.">
+        content="Learn how effective dating works in SAP SuccessFactors Employee Central: start and end dates, time slices, effective-dated vs non-effective-dated data, insert vs correct, future-dated changes, hire date rules and common mistakes.">
 
     <meta name="author" content="SAPwithSAI">
 
-<meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow">
 
-    <link
-    rel="canonical"
-    href="https://sapwithsai.github.io/articles/employee-central/effective-dating.html"
->
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/effective-dating.html">
 
-<!-- Open Graph -->
-<meta
-    property="og:title"
-    content="Effective Dating in SAP SuccessFactors Employee Central | SAPwithSAI"
->
-
-<meta
-    property="og:description"
-    content="Learn how Effective Dating works in SAP SuccessFactors Employee Central, including effective-dated records, history, future changes, and practical configuration scenarios."
->
-
-<meta
-    property="og:type"
-    content="article"
->
-
-<meta
-    property="og:site_name"
-    content="SAPwithSAI"
->
-
-
-<meta
-    property="og:url"
-    content="https://sapwithsai.github.io/articles/employee-central/effective-dating.html"
->
+    <!-- Open Graph -->
+    <meta property="og:title" content="Effective Dating in SAP SuccessFactors Employee Central: Time Slices, Insert vs Correct and History | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how effective dating works in SAP SuccessFactors Employee Central, with a worked timeline, insert vs correct, and future-dated changes.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/effective-dating.html">
 
     <link rel="stylesheet" href="../../style.css">
     <script src="../../js/theme.js"></script>
 
     <!-- Article Schema -->
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Effective Dating in SAP SuccessFactors Employee Central",
-    "description": "Learn how Effective Dating works in SAP SuccessFactors Employee Central, including effective-dated records, history, future changes, and practical configuration scenarios.",
-    "author": {
-        "@type": "Organization",
-        "name": "SAPwithSAI"
-    },
-    "publisher": {
-        "@type": "Organization",
-        "name": "SAPwithSAI"
-    },
-    "datePublished": "2026-08-19",
-    "dateModified": "2026-08-19",
-    "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://sapwithsai.github.io/articles/employee-central/effective-dating.html"
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Effective Dating in SAP SuccessFactors Employee Central: Time Slices, Insert vs Correct and History",
+        "description": "Learn how effective dating works in SAP SuccessFactors Employee Central, with a worked timeline, insert vs correct, and future-dated changes.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-08-19",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/effective-dating.html"
+        }
     }
-}
-</script>
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -88,852 +60,580 @@
 
 <body>
 
-
 <header>
-
     <nav class="navbar">
-
         <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
             SAPwith<span>SAI</span>
         </a>
 
-        <button
-            class="menu-toggle"
-            id="menu-toggle"
-            aria-label="Open navigation">
-            ☰
-        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
 
         <div class="nav-links">
-
-            <a href="../../index.html">
-                Home
-            </a>
-
-            <a href="../../blog.html">
-                Blog
-            </a>
-
-            <a href="../../employee-central.html">
-                Employee Central
-            </a>
-
-            <a href="../../cpi.html">
-                SAP CPI
-            </a>
-
-            <a href="../../interview-prep.html">
-                Interview Prep
-            </a>
-
-            <a href="../../about.html">
-                About
-            </a>
-
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
         </div>
-
     </nav>
-
 </header>
 
 
 <!-- Reading Progress -->
-
-<div
-    class="reading-progress"
-    id="reading-progress">
-</div>
+<div class="reading-progress" id="reading-progress"></div>
 
 
 <main>
 
-
     <article class="blog-article">
 
-
         <!-- Breadcrumb -->
-
         <div class="breadcrumb">
-
-            <a href="../../index.html">
-                Home
-            </a>
-
+            <a href="../../index.html">Home</a>
             <span>›</span>
-
-            <a href="../../employee-central.html">
-                Employee Central
-            </a>
-
+            <a href="../../employee-central.html">Employee Central</a>
             <span>›</span>
-
-            <span>
-                Effective Dating
-            </span>
-
+            <span>Effective Dating</span>
         </div>
-
 
 
         <!-- Article Header -->
-
         <div class="article-header">
 
+            <div class="article-category">EMPLOYEE CENTRAL</div>
 
-            <div class="article-category">
-                EMPLOYEE CENTRAL
-            </div>
-
-
-            <h1>
-                Effective Dating in SAP SuccessFactors Employee Central
-            </h1>
-
+            <h1>Effective Dating in SAP SuccessFactors Employee Central: Time Slices, Insert vs Correct and History</h1>
 
             <p class="article-intro">
-
-                Understand how Effective Dating works in Employee
-                Central, why it is important, and how SAP
-                SuccessFactors consultants use it in real-world
-                scenarios.
-
+                Effective dating is the idea that every change to employee
+                data is valid from a date. It is behind promotions,
+                transfers, retroactive changes and future-dated hires. This
+                article explains how it works, with a worked timeline and the
+                rules that decide whether you insert or correct.
             </p>
 
-
             <div class="article-meta">
-
-                <span>
-                    August 2026
-                </span>
-
-                <span>
-                    •
-                </span>
-
-                <span>
-                    8 min read
-                </span>
-
-                <span>
-                    •
-                </span>
-
-                <span>
-                    SAPwithSAI
-                </span>
-
+                <span>Updated December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
             </div>
 
-
         </div>
-
 
 
         <!-- Table of Contents -->
-
         <div class="table-of-contents">
 
-
-            <h3>
-                In this article
-            </h3>
-
+            <h3>In this article</h3>
 
             <ul>
-
-
-                <li>
-
-                    <a href="#introduction">
-                        Introduction
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#what-is-effective-dating">
-                        What is Effective Dating?
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#why-important">
-                        Why is Effective Dating Important?
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#past-current-future">
-                        Past, Current and Future Records
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#example">
-                        Real-World Example
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#consultant">
-                        What Consultants Should Consider
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#common-mistakes">
-                        Common Mistakes
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#project-scenario">
-                        Real-World Project Scenario
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#interview-questions">
-                        Interview Questions
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#faqs">
-                        FAQs
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#conclusion">
-                        Conclusion
-                    </a>
-
-                </li>
-
-
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-effective-dating">What is Effective Dating?</a></li>
+                <li><a href="#time-slices">Time Slices: Start and End Dates</a></li>
+                <li><a href="#which-data">Effective-Dated vs Non-Effective-Dated Data</a></li>
+                <li><a href="#insert-vs-correct">Insert vs Correct</a></li>
+                <li><a href="#timeline">A Worked Timeline</a></li>
+                <li><a href="#future-past">Future-Dated and Retroactive Changes</a></li>
+                <li><a href="#hire-date">The Hire Date Rule</a></li>
+                <li><a href="#same-day">Several Changes on the Same Day</a></li>
+                <li><a href="#foundation-objects">Effective Dating of Foundation Objects</a></li>
+                <li><a href="#imports">Effective Dating in Imports</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
             </ul>
 
-
         </div>
-
 
 
         <!-- Article Content -->
-
         <div class="article-content">
 
-
-            <h2 id="introduction">
-                Introduction
-            </h2>
-
+            <h2 id="introduction">Introduction</h2>
 
             <p>
-
-                Effective Dating is one of the fundamental concepts
-                in SAP SuccessFactors Employee Central.
-
+                We have mentioned effective dating in almost every article so
+                far, from the
+                <a href="successfactors-terminology.html">terminology
+                glossary</a> to the
+                <a href="data-csv-files.html">CSV files</a> and
+                <a href="foundation-objects-configuration.html">foundation
+                objects</a>. Phase 6 begins by giving it the full treatment,
+                because the next three topics (events, business rules and
+                workflows) all build on it.
             </p>
 
 
-            <p>
-
-                It allows employee information to be maintained
-                according to when a change becomes effective.
-                Instead of simply overwriting an existing value,
-                Employee Central can maintain information across
-                different dates.
-
-            </p>
-
+            <h2 id="what-is-effective-dating">What is Effective Dating?</h2>
 
             <p>
-
-                For an SAP SuccessFactors consultant, understanding
-                Effective Dating is essential because many Employee
-                Central processes depend on date-based changes.
-
+                Effective dating means that a change is tied to a date from
+                which it is valid. Instead of overwriting a value, the system
+                keeps the old value for the period when it was true and adds
+                the new value from the date of the change.
             </p>
-
-
-
-            <h2 id="what-is-effective-dating">
-                What is Effective Dating?
-            </h2>
-
-
-            <p>
-
-                Effective Dating means that a change to employee
-                information is associated with an effective date.
-
-            </p>
-
-
-            <p>
-
-                The effective date determines when the new
-                information should become applicable.
-
-            </p>
-
 
             <div class="info-box">
-
-
-                <strong>
-                    Simple Definition
-                </strong>
-
-
+                <strong>Simple Definition</strong>
                 <p>
-
-                    Effective Dating allows Employee Central to
-                    maintain changes to employee information based
-                    on the date on which those changes become
-                    effective.
-
+                    Effective dating keeps the history of a record, so you can
+                    always answer the question "what was true on this date?"
                 </p>
-
-
             </div>
 
-
-
-            <h2 id="why-important">
-                Why is Effective Dating Important?
-            </h2>
-
-
             <p>
-
-                HR information changes frequently. Employees may
-                change positions, departments, managers, locations,
-                job information or other employment-related details.
-
+                This matters in HR because many facts change over time, and
+                reports, payroll and legal requirements need to know the
+                situation on a given day, not just today's.
             </p>
 
 
-            <p>
-
-                These changes do not always happen immediately.
-                A change may need to become effective on a future
-                date.
-
-            </p>
-
+            <h2 id="time-slices">Time Slices: Start and End Dates</h2>
 
             <p>
-
-                Effective Dating allows the system to represent
-                these changes while preserving the relevant
-                historical information.
-
+                Each version of a record is called a <strong>time slice</strong>.
+                Most Employee Central data uses the fields
+                <code>start-date</code> and <code>end-date</code> to hold the
+                period of the slice. On screen you normally see the start date,
+                often as "Effective As Of".
             </p>
-
-
-
-            <h2 id="past-current-future">
-                Past, Current and Future Records
-            </h2>
-
 
             <p>
-
-                One of the easiest ways to understand Effective
-                Dating is to think about employee information
-                across different points in time.
-
+                When you insert a new record in an effective-dated entity,
+                the system does the date work for you:
             </p>
-
-
-
-            <h3>
-                Past Data
-            </h3>
-
-
-            <p>
-
-                Past records represent information that was
-                applicable previously.
-
-            </p>
-
-
-
-            <h3>
-                Current Data
-            </h3>
-
-
-            <p>
-
-                Current data represents the information that is
-                applicable for the relevant current date.
-
-            </p>
-
-
-
-            <h3>
-                Future Data
-            </h3>
-
-
-            <p>
-
-                Future-dated information represents a change that
-                is scheduled to become effective at a later date.
-
-            </p>
-
-
-
-            <div class="info-box">
-
-
-                <strong>
-                    Consultant Tip
-                </strong>
-
-
-                <p>
-
-                    When troubleshooting an Employee Central issue,
-                    always check the effective date of the record.
-                    A value that appears incorrect may actually be
-                    correct for a different effective date.
-
-                </p>
-
-
-            </div>
-
-
-
-            <h2 id="example">
-                Real-World Example
-            </h2>
-
-
-            <p>
-
-                Imagine an employee currently works as an Analyst.
-                The organization decides that the employee will be
-                promoted to Senior Analyst effective from
-                September 1.
-
-            </p>
-
-
-            <p>
-
-                The HR administrator can record the change with the
-                appropriate effective date.
-
-            </p>
-
-
-            <p>
-
-                Before September 1, the existing information remains
-                applicable. From the effective date onward, the new
-                information becomes applicable.
-
-            </p>
-
-
-            <p>
-
-                This is a simple example of why date-based data
-                management is important in Employee Central.
-
-            </p>
-
-
-
-            <h2 id="consultant">
-                What Consultants Should Consider
-            </h2>
-
-
-            <p>
-
-                Effective Dating affects much more than the employee
-                screen. Consultants should consider how date-based
-                changes interact with the complete HR process.
-
-            </p>
-
-
-
-            <h3>
-                Business Rules
-            </h3>
-
-
-            <p>
-
-                Business Rules may depend on the effective date or
-                on values that become applicable because of a
-                transaction.
-
-            </p>
-
-
-
-            <h3>
-                Workflows
-            </h3>
-
-
-            <p>
-
-                When a change requires approval, the consultant
-                should understand how the effective date and
-                workflow process work together.
-
-            </p>
-
-
-
-            <h3>
-                Imports
-            </h3>
-
-
-            <p>
-
-                Effective-dated records must be handled carefully
-                during data imports. The effective date should
-                correspond to the intended business change.
-
-            </p>
-
-
-
-            <h3>
-                Integrations
-            </h3>
-
-
-            <p>
-
-                Downstream systems may require Employee Central
-                changes based on effective dates. Integration
-                design should therefore consider how historical,
-                current and future information is handled.
-
-            </p>
-
-
-
-            <h2 id="common-mistakes">
-                Common Mistakes
-            </h2>
-
 
             <ul>
+                <li>The end date of the previous record is set to <strong>the day before</strong> the new start date.</li>
+                <li>The new record gets the end date <strong>31 December 9999</strong>, meaning "valid until further notice".</li>
+            </ul>
+
+            <p>
+                Records follow each other without gaps. Notice also that the
+                "Last Modified Date" in a portlet changes only when a record
+                is actually edited, not when its end date is adjusted
+                automatically, so a changed end date alone does not mean
+                someone edited the old record.
+            </p>
 
 
-                <li>
+            <h2 id="which-data">Effective-Dated vs Non-Effective-Dated Data</h2>
 
-                    Ignoring the effective date when troubleshooting
-                    an employee data issue.
+            <p>
+                HR data falls into two groups, and the system behaves
+                differently for each:
+            </p>
 
-                </li>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Effective-dated</th>
+                            <th>Non-effective-dated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What a change does</strong></td>
+                            <td>Creates a new time slice and keeps the old one as history.</td>
+                            <td>Overwrites the existing value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Typical examples</strong></td>
+                            <td>Job Information, Compensation Information, addresses, job relationships, most foundation objects</td>
+                            <td>Biographical data such as date of birth, and the hire date of employment details</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Question it answers</strong></td>
+                            <td>What was true on a given date?</td>
+                            <td>What is the value now?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Which entities are effective-dated is largely fixed by the
+                system, so do not expect to switch one on or off in the data
+                model. Check your own instance for the exact list.
+            </p>
 
 
-                <li>
+            <h2 id="insert-vs-correct">Insert vs Correct</h2>
 
-                    Assuming the latest visible value is always
-                    the value applicable to every date.
+            <p>
+                When you open the history of an effective-dated record, you
+                have two different actions. Choosing the right one is a core
+                consultant skill.
+            </p>
 
-                </li>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Use it when</th>
+                            <th>What happens</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Insert New Record</strong></td>
+                            <td>Something really changed on a date, such as a promotion or a move.</td>
+                            <td>A new time slice starts on that date, and the old one ends the day before.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Correct</strong></td>
+                            <td>The data in an existing record was wrong from the start.</td>
+                            <td>The existing slice is changed in place, without adding a new one.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                A simple test: <em>did the real world change, or did we enter
+                it wrongly?</em> A promotion is an insert. A typing mistake
+                in the salary is a correction.
+            </p>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    Permissions treat these actions separately. A role can be
+                    allowed to insert but not to correct, or to view the
+                    history but not to edit it. See the Effective Dated
+                    Entities category in Article 16.
+                </p>
+            </div>
 
 
-                <li>
+            <h2 id="timeline">A Worked Timeline</h2>
 
-                    Not considering future-dated changes during
-                    integration testing.
+            <p>
+                Here is the job information history of Priya at Sunrise
+                Manufacturing after two changes:
+            </p>
 
-                </li>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Start date</th>
+                            <th>End date</th>
+                            <th>Job</th>
+                            <th>What happened</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01 Jan 2025</td>
+                            <td>30 Sep 2025</td>
+                            <td>Production Operator</td>
+                            <td>Hire</td>
+                        </tr>
+                        <tr>
+                            <td>01 Oct 2025</td>
+                            <td>31 Mar 2026</td>
+                            <td>Production Supervisor</td>
+                            <td>Promotion</td>
+                        </tr>
+                        <tr>
+                            <td>01 Apr 2026</td>
+                            <td>31 Dec 9999</td>
+                            <td>Production Supervisor, Line 2</td>
+                            <td>Transfer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                You did not type the end dates. They came from the start date
+                of the next record. If you ask "what was Priya's job on 15
+                November 2025?", the answer is Production Supervisor, because
+                that date lies inside the second slice.
+            </p>
 
 
-                <li>
+            <h2 id="future-past">Future-Dated and Retroactive Changes</h2>
 
-                    Loading employee data with incorrect effective
-                    dates.
+            <h3>Future-dated changes</h3>
 
-                </li>
+            <p>
+                You can enter a change today that starts next month. The
+                record is stored now, but users and downstream processes see
+                it from its start date. This is how planned promotions,
+                transfers and the data of future hires are prepared in
+                advance.
+            </p>
+
+            <h3>Retroactive (backdated) changes</h3>
+
+            <p>
+                You can also insert a record with a date in the past, for
+                example when HR hears about a change late. This is allowed,
+                but it can ripple into other areas, such as payroll,
+                compensation and time accounts. A late change should be
+                reviewed with the teams that use the data.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Backdated changes can affect payroll and time
+                    calculations, and some features create new records or
+                    accounts when job information is changed with a
+                    retroactive date. Test how your processes react before
+                    allowing wide use of backdating.
+                </p>
+            </div>
 
 
-                <li>
+            <h2 id="hire-date">The Hire Date Rule</h2>
 
-                    Testing only today's data and ignoring
-                    historical and future scenarios.
+            <p>
+                The hire record is special. The start date of the hire
+                record in Job Information is tied to the hire date in
+                Employment Information, and the two should match. You cannot
+                simply edit the hire date in the job history screen. The
+                system tells you that the effective start date of the hire
+                record can only be changed with the <strong>hire date
+                correction tool</strong> or by import.
+            </p>
 
-                </li>
+            <p>
+                The correction tool changes the hire date everywhere it
+                matters, and some related dates are recalculated by the
+                standard employment logic. Use it, and not manual edits, when
+                a hire date was entered wrongly.
+            </p>
 
 
+            <h2 id="same-day">Several Changes on the Same Day</h2>
+
+            <p>
+                Sometimes two changes happen on the same date, for example a
+                transfer and a pay change. Employee Central handles several
+                records with the same effective start date by ordering them
+                with a <strong>sequence number</strong>, which is why some
+                imports ask for it. Always check what the import template
+                expects, as in Article 09.
+            </p>
+
+
+            <h2 id="foundation-objects">Effective Dating of Foundation Objects</h2>
+
+            <p>
+                Foundation objects such as locations and departments are
+                effective dated too. Changing one affects every employee record
+                that uses it from that date. SAP's own advice for a change
+                such as a location is to set the date to today or a future
+                date. A date in the past could affect job records that
+                started after it, but still point to the older value.
+            </p>
+
+
+            <h2 id="imports">Effective Dating in Imports</h2>
+
+            <p>
+                When you load data with a CSV file, the start date is part of
+                the record's business key (Article 09), so the same row with a
+                different date is a different record. In an import:
+            </p>
+
+            <ul>
+                <li>An <em>Incremental Load</em> inserts or corrects records according to their keys.</li>
+                <li>A <em>Full Purge</em> replaces matching records, so a wrong date can wipe out valid history.</li>
+                <li>When job history is imported, the hire date and termination date of employment information are derived from the hire and termination records, so they stay consistent.</li>
             </ul>
 
 
-
-            <h2 id="project-scenario">
-                Real-World Project Scenario
-            </h2>
-
+            <h2 id="example">Real-World Example</h2>
 
             <p>
+                In September, Rahul tells Meena that Priya will move to
+                Line 2 on 1 April next year, and the transfer is approved
+                now. Meena inserts a new Job Information record with the
+                effective date 1 April, a future date. Nothing changes in the
+                org chart until April, but reports for the new year already
+                show the planned structure.
+            </p>
 
-                Consider a client where an employee is promoted
-                effective from a future date.
-
+            <p>
+                A month later, the salary in her first compensation record
+                turns out to be entered with an extra zero. Meena does not
+                insert a new record, because the salary was never really
+                that high. She opens the history and corrects the existing
+                record. Finally, when Priya's hire date was entered as the
+                wrong day, Meena uses the hire date correction tool instead
+                of editing the job history.
             </p>
 
 
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Test with Past, Present and Future Dates</h3>
+
             <p>
+                Always test processes with all three, plus a change on the
+                same day as another one.
+            </p>
 
-                The HR team expects the new position and job
-                information to become applicable only from the
-                promotion date.
+            <h3>Define Backdating Rules</h3>
 
+            <p>
+                Agree with HR and payroll how far back changes may go, and who
+                may enter them. Restrict it with permissions and rules.
+            </p>
+
+            <h3>Train Users on Insert vs Correct</h3>
+
+            <p>
+                Wrong choices are the most common cause of strange history.
+                A one-page guide with the "did it change or was it wrong?"
+                test pays for itself.
+            </p>
+
+            <h3>Mind Dates in Data Migration</h3>
+
+            <p>
+                Load history in date order and make sure the first record
+                starts at the hire date. Gaps and overlaps cause errors.
             </p>
 
 
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Using Correct for a real change, so the history is lost.</li>
+                <li>Using Insert for a mistake, so a wrong record stays in history.</li>
+                <li>Editing the hire date in job history instead of using the correction tool.</li>
+                <li>Using Full Purge with the wrong dates.</li>
+                <li>Backdating without checking payroll and time effects.</li>
+                <li>Expecting non-effective-dated data, such as date of birth, to keep history.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Effective Dating Interview Questions</h2>
+
+            <h3>What is effective dating?</h3>
+
             <p>
+                Tying a change to the date from which it is valid, so the
+                system keeps the history and can show what was true on any
+                date.
+            </p>
 
-                During testing, the consultant notices that the
-                employee appears to have the new information when
-                viewing the record from a different date.
+            <h3>What happens to the previous record when you insert a new one?</h3>
 
+            <p>
+                Its end date is set to the day before the new start date, and
+                the new record gets the end date 31 December 9999.
+            </p>
+
+            <h3>What is the difference between Insert New Record and Correct?</h3>
+
+            <p>
+                Insert adds a new time slice for a real change on a date.
+                Correct changes an existing slice because the data was wrong.
+            </p>
+
+            <h3>How do you change a hire date?</h3>
+
+            <p>
+                With the hire date correction tool or import, not by editing
+                the job history screen.
+            </p>
+
+            <h3>Give an example of non-effective-dated data.</h3>
+
+            <p>
+                Date of birth. Changes overwrite the value without creating
+                history.
             </p>
 
 
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I switch effective dating off for an entity?</h3>
+
             <p>
+                Mostly no. Which Employee Central entities are effective dated
+                is largely built into the system.
+            </p>
 
-                The first troubleshooting step should be to verify
-                the effective date rather than immediately assuming
-                that the configuration is incorrect.
+            <h3>What if I want to see the data as it was in the past?</h3>
 
+            <p>
+                Use the history views, and reports with an "as of" date.
+            </p>
+
+            <h3>Does a future-dated change appear in the org chart today?</h3>
+
+            <p>
+                No. It takes effect on its start date. Future hires are a
+                special case, since they can appear under their managers in
+                advance.
             </p>
 
 
-
-            <h2 id="interview-questions">
-                Effective Dating Interview Questions
-            </h2>
-
-
-
-            <h3>
-                What is Effective Dating in Employee Central?
-            </h3>
-
+            <h2 id="conclusion">Conclusion</h2>
 
             <p>
+                Effective dating gives Employee Central its memory. Each
+                change is a time slice with a start and end date, insert means
+                "the world changed", correct means "we were wrong", and
+                special data such as the hire date has its own tools. Test
+                with past, present and future dates.
+            </p>
 
-                Effective Dating associates employee information
-                changes with dates so that the system can determine
-                when the information becomes applicable.
-
+            <p>
+                Next, we look at what usually creates those time slices:
+                events and event reasons.
             </p>
 
 
-
-            <h3>
-                Why is Effective Dating important?
-            </h3>
-
-
-            <p>
-
-                It allows organizations to manage historical,
-                current and future changes to employee information
-                while maintaining the appropriate date context.
-
-            </p>
-
-
-
-            <h3>
-                What should you check when troubleshooting an
-                Employee Central data issue?
-            </h3>
-
-
-            <p>
-
-                One of the first things to check is the effective
-                date of the relevant record and transaction.
-
-            </p>
-
-
-
-            <h3>
-                How can Effective Dating impact integrations?
-            </h3>
-
-
-            <p>
-
-                Integrations may need to determine which employee
-                information is applicable based on the effective
-                date and the requirements of the receiving system.
-
-            </p>
-
-
-
-            <h2 id="faqs">
-                Frequently Asked Questions
-            </h2>
-
-
-
-            <h3>
-                Does Effective Dating only apply to future changes?
-            </h3>
-
-
-            <p>
-
-                No. Date-based employee information can be relevant
-                to historical, current and future scenarios depending
-                on the data and configuration.
-
-            </p>
-
-
-
-            <h3>
-                Why should consultants understand historical data?
-            </h3>
-
-
-            <p>
-
-                Historical information can be important for reporting,
-                audits, troubleshooting and understanding how an
-                employee's information changed over time.
-
-            </p>
-
-
-
-            <h3>
-                Is Effective Dating important for integrations?
-            </h3>
-
-
-            <p>
-
-                Yes. Integration scenarios should consider the
-                effective date of employee information and how the
-                receiving system expects changes to be processed.
-
-            </p>
-
-
-
-            <h2 id="conclusion">
-                Conclusion
-            </h2>
-
-
-            <p>
-
-                Effective Dating is a core concept that every SAP
-                SuccessFactors Employee Central consultant should
-                understand.
-
-            </p>
-
-
-            <p>
-
-                It provides the date context needed to manage
-                employee information across different points in
-                time and plays an important role in HR processes,
-                business rules, workflows, imports, reporting and
-                integrations.
-
-            </p>
-
-
-            <p>
-
-                When troubleshooting an Employee Central issue,
-                one of the simplest and most useful questions to ask
-                is:
-
-                <strong>
-                    "What is the effective date of this information?"
-                </strong>
-
-            </p>
-
-
-
-            <!-- Author Box -->
-
-            <div class="author-box">
-
-
-                <strong>
-                    SAPwithSAI
-                </strong>
-
-
-                <p>
-
-                    Practical SAP SuccessFactors Employee Central
-                    and SAP CPI learning for consultants.
-
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 6: Process Configuration</strong>
+
+                <ol start="21">
+                    <li class="current">Effective Dating</li>
+                    <li>Events and Event Reasons</li>
+                    <li>Business Rules</li>
+                    <li>Workflows</li>
+                </ol>
+
+                <p class="series-next">
+                    Previous: <a href="imports-and-exports.html">Imports and Exports</a>.
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
                 </p>
-
 
             </div>
 
 
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
         </div>
 
-
     </article>
-
 
 </main>
 
@@ -942,26 +642,15 @@
     <div class="footer-content">
 
         <div>
-
             <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
-
-            <p>
-                Learn SAP. Build your expertise.
-            </p>
-
+            <p>Learn SAP. Build your expertise.</p>
         </div>
 
-
         <div>
-
-            <p>
-                © 2026 SAPwithSAI. All rights reserved.
-            </p>
-
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
         </div>
 
     </div>
-
 
     <p class="footer-disclaimer">
         SAPwithSAI is an independent learning site and is not affiliated with or
@@ -972,123 +661,58 @@
 </footer>
 
 
-
 <!-- Back To Top -->
-
-<button
-    class="back-to-top"
-    id="back-to-top"
-    aria-label="Back to top">
-
-    ↑
-
-</button>
-
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
 
 <script>
 
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
 
-    const progressBar =
-        document.getElementById("reading-progress");
+    window.addEventListener("scroll", function () {
 
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
 
-    const backToTop =
-        document.getElementById("back-to-top");
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
 
-
-
-    window.addEventListener(
-        "scroll",
-        function () {
-
-
-            const scrollTop =
-                window.scrollY;
-
-
-            const documentHeight =
-                document.documentElement.scrollHeight
-                - window.innerHeight;
-
-
-            const progress =
-                (scrollTop / documentHeight) * 100;
-
-
-            progressBar.style.width =
-                progress + "%";
-
-
-
-            if (scrollTop > 500) {
-
-                backToTop.classList.add("show");
-
-            } else {
-
-                backToTop.classList.remove("show");
-
-            }
-
-
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
         }
-    );
 
+    });
 
-
-    backToTop.addEventListener(
-        "click",
-        function () {
-
-
-            window.scrollTo({
-
-                top: 0,
-
-                behavior: "smooth"
-
-            });
-
-
-        }
-    );
-
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
 </script>
 
 <script>
 
-    const menuToggle =
-        document.getElementById("menu-toggle");
-
-    const navLinks =
-        document.querySelector(".nav-links");
-
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
 
     if (menuToggle && navLinks) {
 
         menuToggle.addEventListener("click", function () {
-
             navLinks.classList.toggle("active");
-
         });
 
-
         navLinks.querySelectorAll("a").forEach(function (link) {
-
             link.addEventListener("click", function () {
-
                 navLinks.classList.remove("active");
-
             });
-
         });
 
     }
 
 </script>
-
 
 </body>
 
