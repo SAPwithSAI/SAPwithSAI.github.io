@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Events and Event Reasons in SAP SuccessFactors Employee Central: Hire, Data Change, Termination and Derivation",
+
+    description:
+        "Learn how events and event reasons work in SAP SuccessFactors Employee Central: the event picklist, employee status, creating an event reason, event reason derivation rules, and the errors consultants meet most often.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "10 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/events-and-event-reasons.html"
+},
+    {
     title: "Effective Dating in SAP SuccessFactors Employee Central: Time Slices, Insert vs Correct and History",
 
     description:
