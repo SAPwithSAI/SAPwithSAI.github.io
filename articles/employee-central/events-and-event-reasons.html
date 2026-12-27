@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Events and Event Reasons in SAP SuccessFactors Employee Central: Hire, Data Change, Termination and Derivation | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how events and event reasons work in SAP SuccessFactors Employee Central: the event picklist, employee status, creating an event reason, event reason derivation rules, and the errors consultants meet most often.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/events-and-event-reasons.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Events and Event Reasons in SAP SuccessFactors Employee Central: Hire, Data Change, Termination and Derivation | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how events and event reasons drive changes in Employee Central, and how to configure them.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/events-and-event-reasons.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Events and Event Reasons in SAP SuccessFactors Employee Central: Hire, Data Change, Termination and Derivation",
+        "description": "Learn how events and event reasons drive changes in Employee Central, and how to configure them.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/events-and-event-reasons.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Events and Event Reasons</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Events and Event Reasons in SAP SuccessFactors Employee Central: Hire, Data Change, Termination and Derivation</h1>
+
+            <p class="article-intro">
+                Every time an employee's job record changes, there is an event
+                and a reason behind it. This article explains what events and
+                event reasons are, how they connect to the employee's status,
+                how to create one, and how derivation rules fill them in
+                automatically.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>10 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-are-events">What are Events and Event Reasons?</a></li>
+                <li><a href="#common-events">Common Events</a></li>
+                <li><a href="#employee-status">Employee Status</a></li>
+                <li><a href="#create-reason">Creating an Event Reason</a></li>
+                <li><a href="#visibility">Why an Event Reason Does Not Show in the List</a></li>
+                <li><a href="#derivation">Event Reason Derivation</a></li>
+                <li><a href="#workflows">Events and Workflows</a></li>
+                <li><a href="#import">Importing Event Reasons</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                In <a href="effective-dating.html">the previous article</a>
+                we saw that every change creates a time slice. But why did
+                the change happen? That is what events and event reasons
+                record. They give meaning to every row in the job history and
+                are the foundation for the business rules and workflows we
+                cover next.
+            </p>
+
+
+            <h2 id="what-are-events">What are Events and Event Reasons?</h2>
+
+            <p>
+                An <strong>event</strong> is the type of change, such as Hire,
+                Termination or Data Change. An <strong>event reason</strong>
+                is the more detailed explanation under that event, such as
+                "New Hire", "Promotion" or "Resignation".
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    Event: <em>what kind of change is this?</em> Event reason:
+                    <em>why did it happen?</em>
+                </p>
+            </div>
+
+            <p>
+                Events come from a picklist called <strong>event</strong>,
+                delivered by SAP. Event reasons are foundation objects that you
+                create, each linked to one event. They are
+                a legacy-style (XML-based) foundation object, so they are
+                managed in <strong>Manage Organization, Pay and Job
+                Structures</strong>, as we saw in
+                <a href="foundation-objects-configuration.html">Article 11</a>.
+            </p>
+
+
+            <h2 id="common-events">Common Events</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Used for</th>
+                            <th>Example reasons</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Hire</strong></td>
+                            <td>A person joins the company for the first time.</td>
+                            <td>New Hire, Internal Hire</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rehire</strong></td>
+                            <td>A former employee returns.</td>
+                            <td>Rehire after resignation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Change</strong></td>
+                            <td>Any ordinary change during employment.</td>
+                            <td>Promotion, Transfer, Pay Change</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Termination</strong></td>
+                            <td>Employment ends.</td>
+                            <td>Resignation, Retirement, Dismissal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leave of Absence and Return to Work</strong></td>
+                            <td>An employee goes on leave and comes back.</td>
+                            <td>Maternity leave, Return from leave</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Other events exist as well, such as No Show and the global
+                assignment events (add, away on and back from a global
+                assignment). Some of these appear only when the feature is
+                configured in your system.
+            </p>
+
+            <p>
+                Hire, Rehire, Termination and the other special events have
+                their own screens. They are not handled like a normal data
+                change, and their reasons cannot be selected in the same
+                place.
+            </p>
+
+
+            <h2 id="employee-status">Employee Status</h2>
+
+            <p>
+                An event reason carries an <strong>Employee Status</strong>
+                setting, which says what status the employee has after the
+                change. For event reasons that change the status, such as Hire,
+                Termination or leave, you choose a status such as Active or
+                an inactive one.
+            </p>
+
+            <p>
+                For ordinary reasons under Data Change, such as Promotion or
+                Transfer, the employee status is set to <strong>No
+                Selection</strong>, because their status does not change.
+                This is the most important setting on an event reason, and
+                the most frequent source of problems (see below).
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    Only event reasons for Hire, Rehire, Termination, leave of
+                    absence and similar status changes should have a status
+                    such as Active. If you leave a normal reason set to Active
+                    by habit, it can disappear from the list users choose
+                    from.
+                </p>
+            </div>
+
+
+            <h2 id="create-reason">Creating an Event Reason</h2>
+
+            <ol>
+                <li>Open <strong>Manage Organization, Pay and Job Structures</strong> (type the name in Action Search).</li>
+                <li>In the <strong>Create New</strong> dropdown, select <strong>Event Reason</strong>.</li>
+                <li>Enter a code and a name, and set the start date.</li>
+                <li>Select the <strong>Event</strong> it belongs to, for example Data Change.</li>
+                <li>Set the <strong>Employee Status</strong> as described above.</li>
+                <li>Optionally choose a workflow, which sends the change for approval (Article 24).</li>
+                <li>Save, then test it on a job change.</li>
+            </ol>
+
+            <p>
+                You can also add your own fields to the Event Reason object, by
+                adding a field for it to the Corporate Data Model, as we saw in
+                Article 10.
+            </p>
+
+
+            <h2 id="visibility">Why an Event Reason Does Not Show in the List</h2>
+
+            <p>
+                This is a very common support question. Check these points in
+                order:
+            </p>
+
+            <ol>
+                <li>Is the event reason <strong>active</strong> and does its start date lie in the past?</li>
+                <li>Is it linked to the right <strong>event</strong>, and is that a Data Change type event? Hire, Rehire and Termination reasons appear only on their own screens.</li>
+                <li>Is the <strong>employee status</strong> set to No Selection for ordinary data changes?</li>
+                <li>Is the <strong>event-reason field</strong> enabled and visible in the data model (Manage Business Configuration)?</li>
+                <li>Is the field's <strong>permission</strong> given in the user's role?</li>
+                <li>Does an <strong>association</strong> or filter on the field hide the reason?</li>
+            </ol>
+
+            <p>
+                A related problem appears when an inactive reason for Hire,
+                Rehire or Termination has no employee status selected: the
+                special events then show up as choices in ordinary change
+                screens, where they do not belong. Make sure those reasons
+                have the right status.
+            </p>
+
+
+            <h2 id="derivation">Event Reason Derivation</h2>
+
+            <p>
+                Instead of asking users to choose the reason, you can let the
+                system <strong>derive</strong> it from what changed. For
+                example, if the job classification changes, the reason is
+                "Promotion", and if only the location changes, it is "Transfer".
+            </p>
+
+            <p>
+                This is done with a business rule using the scenario
+                <strong>Event Reason Derivation</strong>, with Job Information
+                (or Compensation Information) as the base object. SAP
+                recommends this scenario over the plain Basic scenario for new
+                rules. We study business rules in Article 23.
+            </p>
+
+            <h3>Rules for good derivation rules</h3>
+
+            <ul>
+                <li><strong>Hire, Rehire and Termination reasons are chosen manually.</strong> You cannot derive them with a rule.</li>
+                <li>Group all your derivation logic in <strong>one rule</strong> using <em>Else If</em> branches.</li>
+                <li>Do not use a plain <em>Else</em> at the end. It can overwrite reasons chosen for Hire, Rehire and Termination or specified during an import.</li>
+                <li>Derivation rules also run during new hire, pending hire, concurrent employment and internal hire, so add a condition that checks the event reason field is empty before the rule sets a value.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Consultant Tip</strong>
+                <p>
+                    If a user picks "New Hire" and the saved reason turns out
+                    different, a derivation rule without a condition on the
+                    event reason field is the usual cause.
+                </p>
+            </div>
+
+            <p>
+                In older systems, derivation was written in the data model.
+                SAP has converted those into business rules, which you may
+                recognise by a name ending in "ERD_migrated_rule".
+            </p>
+
+
+            <h2 id="workflows">Events and Workflows</h2>
+
+            <p>
+                An event reason can be linked to a workflow, or the workflow
+                can be derived from event reasons through a rule. That is how
+                a promotion goes to the manager's manager while a simple
+                address change needs no approval at all. We cover this
+                in Article 24.
+            </p>
+
+
+            <h2 id="import">Importing Event Reasons</h2>
+
+            <p>
+                Event reasons can be loaded with the foundation data import.
+                When you do, always include the <strong>Event</strong> and
+                <strong>Employee Status</strong> columns, and give the
+                picklist <em>labels</em>, not the option IDs. If you omit them
+                or use a wrong value, the import fails with an "invalid picklist
+                value in import file or database" error for Event or Employee
+                Status.
+            </p>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                Sunrise Manufacturing wants clear reasons for job changes.
+                Meena creates the event reasons <strong>Promotion</strong>,
+                <strong>Transfer</strong> and <strong>Pay Change</strong>
+                under the event Data Change, each with Employee Status No
+                Selection. She also creates <strong>Resignation</strong> under
+                Termination, with the matching inactive status.
+            </p>
+
+            <p>
+                Next, she writes one derivation rule: if the job
+                classification changed, set the reason to Promotion, else if
+                the location changed, set Transfer, and so on, always checking
+                first that the reason field is empty. During testing a hire
+                shows the wrong reason, because her first draft ended with a
+                plain Else. She replaces it with Else If conditions and the
+                problem disappears.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Agree the Reason List with HR</h3>
+
+            <p>
+                Reasons feed reports and workflows. Keep them meaningful,
+                and few enough that users choose correctly.
+            </p>
+
+            <h3>Reuse the Standard Content</h3>
+
+            <p>
+                SAP delivers a standard set of events and reasons. Start from
+                those, and add only what the client needs.
+            </p>
+
+            <h3>Plan Derivation Carefully</h3>
+
+            <p>
+                Derivation reduces user mistakes, but a rule that is too
+                broad can set the wrong reason. Test with hires, rehires,
+                imports and ordinary changes.
+            </p>
+
+            <h3>Think About Reporting</h3>
+
+            <p>
+                Event reasons are how HR counts promotions, transfers and
+                leavers. Design them with the reports in mind.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Leaving ordinary event reasons with an employee status of Active.</li>
+                <li>Trying to derive Hire, Rehire or Termination reasons.</li>
+                <li>Using a plain Else in a derivation rule.</li>
+                <li>Not checking that the event reason field is empty first.</li>
+                <li>Importing event reasons without Event and Employee Status.</li>
+                <li>Using picklist option IDs where labels are expected.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Event Interview Questions</h2>
+
+            <h3>What is the difference between an event and an event reason?</h3>
+
+            <p>
+                The event is the type of change, such as Hire or Data
+                Change. The event reason is the detailed cause under it, such
+                as Promotion.
+            </p>
+
+            <h3>Where are event reasons maintained?</h3>
+
+            <p>
+                In Manage Organization, Pay and Job Structures, as a
+                foundation object.
+            </p>
+
+            <h3>What employee status do ordinary data change reasons have?</h3>
+
+            <p>
+                No Selection.
+            </p>
+
+            <h3>Can event reasons for Hire be derived with a business rule?</h3>
+
+            <p>
+                No. Reasons for Hire, Rehire and Termination are selected
+                manually.
+            </p>
+
+            <h3>Which rule scenario is used for event reason derivation?</h3>
+
+            <p>
+                Event Reason Derivation, on the Job Information or
+                Compensation Information model.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can I add a field to the Event Reason object?</h3>
+
+            <p>
+                Yes, by adding a field to it in the Corporate Data Model.
+            </p>
+
+            <h3>Does every job change need an event reason?</h3>
+
+            <p>
+                Normally yes. The reason is what explains the new record in
+                the history, and it feeds workflows and reports.
+            </p>
+
+            <h3>Why does my derived reason overwrite the one I selected?</h3>
+
+            <p>
+                The rule has no condition protecting a value that is
+                already set, or ends in a plain Else.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                Events describe the type of change, event reasons describe the
+                cause, and the employee status on the reason decides whether
+                the person's status changes. Derivation rules can fill in
+                reasons automatically, but must be written carefully.
+            </p>
+
+            <p>
+                Next, we study business rules properly, since you have just
+                met them in several places.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 6: Process Configuration</strong>
+
+                <ol start="21">
+                    <li><a href="effective-dating.html">Effective Dating</a></li>
+                    <li class="current">Events and Event Reasons</li>
+                    <li>Business Rules</li>
+                    <li>Workflows</li>
+                </ol>
+
+                <p class="series-next">
+                    See the full path on the
+                    <a href="../../employee-central.html">Employee Central page</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
