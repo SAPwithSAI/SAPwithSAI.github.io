@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples",
+
+    category: "Employee Central",
+
+    description:
+        "Learn business rules in SAP SuccessFactors Employee Central: IF, THEN and ELSE logic, triggers such as onInit, onView, onChange, onSave and onPostSave, rule scenarios, base objects, how to assign a rule, worked examples and troubleshooting.",
+
+    url:
+        "articles/employee-central/business-rules-triggers-scenarios-worked-examples.html",
+
+    date: "December 2026",
+
+    readTime: "12 min read",
+
+    featured: false
+},
+    {
     title: "Events and Event Reasons in SAP SuccessFactors Employee Central: Hire, Data Change, Termination and Derivation",
 
     description:
