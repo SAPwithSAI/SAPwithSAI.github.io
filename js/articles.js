@@ -1,5 +1,22 @@
 const articles = [
     {
+    title: "Workflows in SAP SuccessFactors Employee Central: Approvers, Dynamic Roles, Triggers and Troubleshooting",
+
+    description:
+        "Learn how workflows work in SAP SuccessFactors Employee Central: the workflow foundation object, approvers, contributors and CC roles, dynamic roles and groups, triggering a workflow with a business rule, delegation, escalation and troubleshooting.",
+
+    category: "Employee Central",
+
+    date: "December 2026",
+
+    readTime: "11 min read",
+
+    featured: false,
+
+    url:
+        "articles/employee-central/workflows.html"
+},
+    {
     title: "Business Rules in SAP SuccessFactors Employee Central: Triggers, Scenarios and Worked Examples",
 
     category: "Employee Central",
