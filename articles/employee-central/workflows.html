@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workflows in SAP SuccessFactors Employee Central: Approvers, Dynamic Roles, Triggers and Troubleshooting | SAPwithSAI</title>
+
+    <meta name="description"
+        content="Learn how workflows work in SAP SuccessFactors Employee Central: the workflow foundation object, approvers, contributors and CC roles, dynamic roles and groups, triggering a workflow with a business rule, delegation, escalation and troubleshooting.">
+
+    <meta name="author" content="SAPwithSAI">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://sapwithsai.github.io/articles/employee-central/workflows.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Workflows in SAP SuccessFactors Employee Central: Approvers, Dynamic Roles, Triggers and Troubleshooting | SAPwithSAI">
+    <meta property="og:description"
+        content="Learn how to configure and troubleshoot approval workflows in SAP SuccessFactors Employee Central.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SAPwithSAI">
+    <meta property="og:url" content="https://sapwithsai.github.io/articles/employee-central/workflows.html">
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/theme.js"></script>
+
+    <!-- Article Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Workflows in SAP SuccessFactors Employee Central: Approvers, Dynamic Roles, Triggers and Troubleshooting",
+        "description": "Learn how to configure and troubleshoot approval workflows in SAP SuccessFactors Employee Central.",
+        "author": { "@type": "Organization", "name": "SAPwithSAI" },
+        "publisher": { "@type": "Organization", "name": "SAPwithSAI" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://sapwithsai.github.io/articles/employee-central/workflows.html"
+        }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <!-- Social sharing image -->
+    <meta property="og:image" content="https://sapwithsai.github.io/assets/images/sapwithsai-community.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">
+            SAPwith<span>SAI</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../blog.html">Blog</a>
+            <a href="../../employee-central.html">Employee Central</a>
+            <a href="../../cpi.html">SAP CPI</a>
+            <a href="../../interview-prep.html">Interview Prep</a>
+            <a href="../../about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+
+<main>
+
+    <article class="blog-article">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span>›</span>
+            <a href="../../employee-central.html">Employee Central</a>
+            <span>›</span>
+            <span>Workflows</span>
+        </div>
+
+
+        <!-- Article Header -->
+        <div class="article-header">
+
+            <div class="article-category">EMPLOYEE CENTRAL</div>
+
+            <h1>Workflows in SAP SuccessFactors Employee Central: Approvers, Dynamic Roles, Triggers and Troubleshooting</h1>
+
+            <p class="article-intro">
+                A workflow sends a data change for approval before it is saved.
+                This article explains the two halves of every workflow, who
+                approves and when it starts, the types of participants, how
+                dynamic roles pick people, and what to check when a request
+                goes to the wrong person.
+            </p>
+
+            <div class="article-meta">
+                <span>December 2026</span>
+                <span>•</span>
+                <span>11 min read</span>
+                <span>•</span>
+                <span>SAPwithSAI</span>
+            </div>
+
+        </div>
+
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+
+            <h3>In this article</h3>
+
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-workflow">What is a Workflow?</a></li>
+                <li><a href="#who-and-when">The Two Halves: Who and When</a></li>
+                <li><a href="#participants">Approvers, Contributors and CC Roles</a></li>
+                <li><a href="#approver-types">Types of Approvers</a></li>
+                <li><a href="#dynamic-roles">Dynamic Roles and Dynamic Groups</a></li>
+                <li><a href="#build-steps">Step by Step: Building a Workflow</a></li>
+                <li><a href="#features">Skip, Delegation, Escalation and Emails</a></li>
+                <li><a href="#requests">Managing Workflow Requests</a></li>
+                <li><a href="#other-objects">Workflows for Foundation Objects and MDF Objects</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#example">Real-World Example</a></li>
+                <li><a href="#consultant">What Consultants Should Consider</a></li>
+                <li><a href="#common-mistakes">Common Mistakes</a></li>
+                <li><a href="#interview-questions">Interview Questions</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+        </div>
+
+
+        <!-- Article Content -->
+        <div class="article-content">
+
+            <h2 id="introduction">Introduction</h2>
+
+            <p>
+                This is the last article of the learning path, and it uses
+                almost everything you have learned. Workflows depend on
+                <a href="business-rules-triggers-scenarios-worked-examples.html">business
+                rules</a> to start, on
+                <a href="events-and-event-reasons.html">event reasons</a> to
+                know what is changing, on
+                <a href="foundation-objects-configuration.html">foundation
+                objects</a> to store their configuration, and on
+                <a href="role-based-permissions-rbp.html">permissions</a> to
+                control who can act.
+            </p>
+
+
+            <h2 id="what-is-workflow">What is a Workflow?</h2>
+
+            <p>
+                A workflow is an approval route. When an employee or an HR
+                user changes something that needs a check, such as a
+                transfer, a salary change or an address, the change does not
+                become final immediately. It waits until the right people have
+                approved it.
+            </p>
+
+            <div class="info-box">
+                <strong>Simple Definition</strong>
+                <p>
+                    A workflow decides who must approve a change, and in what
+                    order, before the change is saved.
+                </p>
+            </div>
+
+
+            <h2 id="who-and-when">The Two Halves: Who and When</h2>
+
+            <p>
+                Every workflow has two halves, and beginners often build only
+                one:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Half</th>
+                            <th>Question</th>
+                            <th>Where it is built</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Who</strong></td>
+                            <td>Who approves, and in which steps?</td>
+                            <td>The <strong>Workflow foundation object</strong>, in Manage Organization, Pay and Job Structures.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>When</strong></td>
+                            <td>Which changes start the workflow?</td>
+                            <td>A <strong>business rule</strong> (scenario Trigger Workflows), assigned on the onSave trigger, or a workflow linked to an event reason.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                A workflow record with no rule pointing to it never runs,
+                and a rule that points to an empty or wrong workflow sends
+                requests to nobody. Always check both.
+            </p>
+
+
+            <h2 id="participants">Approvers, Contributors and CC Roles</h2>
+
+            <ul>
+                <li><strong>Approver:</strong> an active participant in a step, who approves, rejects or sends the request back.</li>
+                <li><strong>Contributor:</strong> adds comments to help the process, but does not approve.</li>
+                <li><strong>CC Role:</strong> a passive participant who is notified when the request is completed.</li>
+            </ul>
+
+            <p>
+                A workflow can have as many steps as you need, but think
+                about how many are enough. Every step slows the process and
+                creates a place for the request to get stuck.
+            </p>
+
+
+            <h2 id="approver-types">Types of Approvers</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Meaning</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Role</strong></td>
+                            <td>A relationship to the employee, taken from employee data.</td>
+                            <td>The employee's manager, or the manager's manager</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dynamic Role</strong></td>
+                            <td>A person, position or group chosen by foundation data of the employee.</td>
+                            <td>The HR partner for the employee's business unit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dynamic Group</strong></td>
+                            <td>A pool of people where only one needs to approve.</td>
+                            <td>Any member of the HR operations team</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Position</strong></td>
+                            <td>Whoever holds a specific position (Article 08).</td>
+                            <td>The holder of "Plant Head, Pune"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Person</strong></td>
+                            <td>A specific named user, mainly used for CC roles.</td>
+                            <td>The payroll administrator</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="dynamic-roles">Dynamic Roles and Dynamic Groups</h2>
+
+            <p>
+                A <strong>dynamic role</strong> lets you choose different
+                approvers depending on the data of the employee. For example,
+                promotion requests in the business unit Manufacturing go to
+                one HR partner, and those in Finance go to another. You
+                define the role once, and add the assignments in a table.
+            </p>
+
+            <div class="warning-box">
+                <strong>Be Careful</strong>
+                <p>
+                    If two assignments in a dynamic role match the same
+                    conditions, the system picks the first match. So do not
+                    create overlapping assignments unless you mean it.
+                </p>
+            </div>
+
+            <p>
+                A <strong>dynamic group</strong> is a pool. The request goes to
+                the whole pool and any one member can take it, using the
+                "Assign to me" feature, so that only one person handles it.
+            </p>
+
+
+            <h2 id="build-steps">Step by Step: Building a Workflow</h2>
+
+            <p>
+                We will build an approval for job transfers.
+            </p>
+
+            <ol>
+                <li><strong>Create any dynamic role you need.</strong> For example "HR Partner" by business unit, with its assignments.</li>
+                <li>Open <strong>Manage Organization, Pay and Job Structures</strong>, choose <strong>Create New</strong> and select <strong>Workflow</strong>.</li>
+                <li>Enter the <strong>workflow ID</strong>, name and description.</li>
+                <li>Add each <strong>step</strong>. For every step, choose the approver type and role, the context (whose data decides the approver), and the routing.</li>
+                <li>Add contributors and CC roles if needed.</li>
+                <li>Save the workflow.</li>
+                <li>Open <strong>Configure Business Rules</strong> and create a rule with the scenario <strong>Trigger Workflows</strong>. In the IF, check when approval is needed, and in the THEN, select the workflow.</li>
+                <li>In <strong>Manage Business Configuration</strong>, assign the rule to the right element as an <strong>onSave</strong> rule.</li>
+                <li>Test by changing a record as a normal user, and watch the request arrive.</li>
+            </ol>
+
+            <p>
+                For a simple case, you can also link a workflow to an event
+                reason (Article 22), so that every change with that reason is
+                approved.
+            </p>
+
+            <div class="info-box">
+                <strong>Permissions</strong>
+                <p>
+                    Administrators who build workflows need the Manage
+                    Foundation Objects, Manage Foundation Object Types and
+                    Manage Workflows permissions in their role.
+                </p>
+            </div>
+
+
+            <h2 id="features">Skip, Delegation, Escalation and Emails</h2>
+
+            <ul>
+                <li><strong>Approver skip:</strong> if the same single approver appears in consecutive steps, the system can skip the duplicate, so people do not approve twice.</li>
+                <li><strong>Delegation:</strong> an approver can hand requests to a delegate, and automatic delegation routes new eligible requests to the delegate for a period.</li>
+                <li><strong>Reminders and escalation:</strong> a workflow can remind an approver after a number of days, and can escalate a stalled request to someone else. Escalation needs an extra field added to the workflow object and its own escalation records. Some approver types, such as dynamic roles and positions, are not supported as escalation targets.</li>
+                <li><strong>Email notifications:</strong> the system can notify people about actions such as pending, approved, sent back, rejected, canceled and skipped requests, and for contributors and CC roles. The standard emails can be customised.</li>
+            </ul>
+
+
+            <h2 id="requests">Managing Workflow Requests</h2>
+
+            <ul>
+                <li><strong>My Workflow Requests:</strong> where users see requests they started or need to act on. More filters appear if the role has the Professional Edition Manage Workflow Requests permission.</li>
+                <li><strong>Manage Workflow Requests:</strong> where an administrator can see all requests, and can, if permitted, change approvers on a request that is stuck.</li>
+            </ul>
+
+
+            <h2 id="other-objects">Workflows for Foundation Objects and MDF Objects</h2>
+
+            <h3>Foundation objects</h3>
+
+            <p>
+                You can also approve changes to foundation objects such as a
+                location. The rule is attached as an onSave trigger to the
+                object in the Corporate Data Model, and the workflow fires
+                when the object is created, changed or deleted. Note the
+                limits: you cannot trigger only on a change, the approvers are
+                limited to dynamic groups and positions, and CC roles can be a
+                person, an external email address, a dynamic group or a
+                position.
+            </p>
+
+            <h3>MDF objects</h3>
+
+            <p>
+                Custom objects from Article 18 can use workflows too, either
+                by selecting the workflow routing in the object definition, or
+                through a rule triggered on onInit, onSave or a field's
+                onChange event. The object needs a subject user, so the system
+                can work out the approvers.
+            </p>
+
+
+            <h2 id="troubleshooting">Troubleshooting</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Check</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>No workflow starts.</td>
+                            <td>Is the Trigger Workflows rule assigned on onSave, and is its IF condition true? Does it point to an existing workflow?</td>
+                        </tr>
+                        <tr>
+                            <td>A request goes to the wrong approver.</td>
+                            <td>Check the dynamic role assignments for overlaps (the first match wins), and the context of the approver.</td>
+                        </tr>
+                        <tr>
+                            <td>An approver step disappears.</td>
+                            <td>Approver skip removes the same single approver in consecutive steps. Also, a person who is the subject user can be replaced.</td>
+                        </tr>
+                        <tr>
+                            <td>A request is stuck.</td>
+                            <td>Look in Manage Workflow Requests for an invalid or missing approver, and fix it.</td>
+                        </tr>
+                        <tr>
+                            <td>The user cannot see the request.</td>
+                            <td>Check the filters in My Workflow Requests, and the user's permissions.</td>
+                        </tr>
+                        <tr>
+                            <td>No email arrives.</td>
+                            <td>Check the notification settings for that action in the workflow configuration.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="example">Real-World Example</h2>
+
+            <p>
+                At Sunrise Manufacturing, HR wants every transfer to be
+                approved by the manager's manager, and then by the HR partner
+                of the business unit, with the payroll administrator on copy.
+                Meena creates a dynamic role for the HR partner, builds a
+                workflow with two steps and a CC role, and writes a Trigger
+                Workflows rule that checks whether the location changed.
+            </p>
+
+            <p>
+                In testing, Rahul starts a transfer, but no request appears.
+                Meena checks the list: the workflow exists, and the rule is
+                correct, but she had assigned it to an onChange trigger. She
+                moves it to onSave on the job information element, and the
+                request now arrives. Later, a transfer in Pune goes to the
+                wrong HR partner, and she finds two assignments in the dynamic
+                role for the same business unit. She removes the duplicate.
+            </p>
+
+
+            <h2 id="consultant">What Consultants Should Consider</h2>
+
+            <h3>Draw the Approval Flow First</h3>
+
+            <p>
+                Sketch each process, who approves what, and for which
+                amounts or countries, and agree it with HR before building.
+            </p>
+
+            <h3>Keep Steps Few</h3>
+
+            <p>
+                More steps mean slower processes. Use CC roles for people who
+                only need to know.
+            </p>
+
+            <h3>Plan for Absence</h3>
+
+            <p>
+                Decide how delegation, skip and escalation should work, so
+                requests do not wait for someone on leave.
+            </p>
+
+            <h3>Test with Real Users</h3>
+
+            <p>
+                Test with the real types of user and real relationships, for
+                example a manager who is also the subject of the change, or
+                a missing manager.
+            </p>
+
+
+            <h2 id="common-mistakes">Common Mistakes</h2>
+
+            <ul>
+                <li>Building the workflow but not the rule that triggers it.</li>
+                <li>Assigning the trigger rule to onChange instead of onSave.</li>
+                <li>Overlapping assignments in a dynamic role.</li>
+                <li>Too many approval steps.</li>
+                <li>No plan for absent approvers.</li>
+                <li>Expecting a workflow for a foundation object to fire only on change.</li>
+            </ul>
+
+
+            <h2 id="interview-questions">Workflow Interview Questions</h2>
+
+            <h3>What are the two parts of a workflow configuration?</h3>
+
+            <p>
+                The workflow foundation object, which defines who approves,
+                and the business rule, which defines when it starts.
+            </p>
+
+            <h3>What is the difference between an approver, a contributor and a CC role?</h3>
+
+            <p>
+                An approver approves or rejects. A contributor comments. A CC
+                role is notified when the request is completed.
+            </p>
+
+            <h3>What is a dynamic role?</h3>
+
+            <p>
+                A role whose approvers are chosen from a table, based on
+                foundation data of the employee, such as business unit.
+            </p>
+
+            <h3>Which rule scenario triggers workflows?</h3>
+
+            <p>
+                Trigger Workflows, which can be assigned only to the onSave
+                trigger.
+            </p>
+
+            <h3>Where do you see and manage stuck workflow requests?</h3>
+
+            <p>
+                In Manage Workflow Requests.
+            </p>
+
+
+            <h2 id="faqs">Frequently Asked Questions</h2>
+
+            <h3>Can a workflow have more than one approver in a step?</h3>
+
+            <p>
+                Yes, for example through a dynamic group, where any member can
+                take the request.
+            </p>
+
+            <h3>Can I change an approver on a request that is already running?</h3>
+
+            <p>
+                Administrators with the right permission can do this in Manage
+                Workflow Requests.
+            </p>
+
+            <h3>Does a workflow delay a change to the system?</h3>
+
+            <p>
+                The change waits for approval. Only after the last approval is
+                it saved.
+            </p>
+
+
+            <h2 id="conclusion">Conclusion</h2>
+
+            <p>
+                A workflow is the combination of who approves, built as a
+                workflow foundation object with steps and roles, and when it
+                starts, built as a business rule or an event reason link. Use
+                dynamic roles for flexible routing, plan for absence, and
+                test with real users.
+            </p>
+
+            <p>
+                Congratulations. You have reached the end of the Employee
+                Central learning path. From cloud basics to workflows, you
+                now have a full picture of how Employee Central is built,
+                configured and secured. Revisit the articles whenever a
+                project raises a question, and keep practising in a test
+                instance.
+            </p>
+
+
+            <!-- Series Box -->
+            <div class="series-box">
+
+                <strong>Phase 6: Process Configuration</strong>
+
+                <ol start="21">
+                    <li><a href="effective-dating.html">Effective Dating</a></li>
+                    <li><a href="events-and-event-reasons.html">Events and Event Reasons</a></li>
+                    <li><a href="business-rules-triggers-scenarios-worked-examples.html">Business Rules</a></li>
+                    <li class="current">Workflows</li>
+                </ol>
+
+                <p class="series-next">
+                    You have completed the learning path. Explore the
+                    <a href="../../employee-central.html">Employee Central page</a>
+                    or continue with <a href="../../cpi.html">SAP CPI</a>.
+                </p>
+
+            </div>
+
+
+            <!-- Author Box -->
+            <div class="author-box">
+                <strong>SAPwithSAI</strong>
+                <p>
+                    Practical SAP SuccessFactors Employee Central and SAP CPI
+                    learning for consultants.
+                </p>
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a class="logo" href="../../index.html" aria-label="SAPwithSAI home">SAPwith<span>SAI</span></a>
+            <p>Learn SAP. Build your expertise.</p>
+        </div>
+
+        <div>
+            <p>© 2026 SAPwithSAI. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <p class="footer-disclaimer">
+        SAPwithSAI is an independent learning site and is not affiliated with or
+        endorsed by SAP SE. SAP and SAP SuccessFactors are trademarks or
+        registered trademarks of SAP SE.
+    </p>
+
+</footer>
+
+
+<!-- Back To Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+
+<script>
+
+    const progressBar = document.getElementById("reading-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", function () {
+
+        const scrollTop = window.scrollY;
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / documentHeight) * 100;
+        progressBar.style.width = progress + "%";
+
+        if (scrollTop > 500) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+</script>
+
+<script>
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>
